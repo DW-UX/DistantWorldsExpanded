@@ -584,7 +584,7 @@ namespace DistantWorlds
             Bitmap bitmap = null;
             try
             {
-                bitmap = ((!(main_0.double_0 > 500.0)) ? new Bitmap(AreaMaximum.Width + 1, AreaMaximum.Height + 1, PixelFormat.Format32bppArgb) : new Bitmap(AreaMaximum.Width + 1, AreaMaximum.Height + 1, PixelFormat.Format32bppPArgb));
+                bitmap = ((!(main_0._zoomFactor > 500.0)) ? new Bitmap(AreaMaximum.Width + 1, AreaMaximum.Height + 1, PixelFormat.Format32bppArgb) : new Bitmap(AreaMaximum.Width + 1, AreaMaximum.Height + 1, PixelFormat.Format32bppPArgb));
                 using Graphics graphics = Graphics.FromImage(bitmap);
                 DrawPanel(graphics, 0, 0);
                 return bitmap;

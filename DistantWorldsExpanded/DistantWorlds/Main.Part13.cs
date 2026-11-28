@@ -173,7 +173,7 @@ namespace DistantWorlds
             int_23 = 100;
             habitatList_0 = new HabitatList();
             dremNtuMsv = 100;
-            double_0 = 1.0;
+            _zoomFactor = 1.0;
             int_27 = 10;
             int_28 = -1;
             bool_19 = true;
@@ -428,7 +428,7 @@ namespace DistantWorlds
                 {
                     return;
                 }
-                double num = double_0;
+                double num = _zoomFactor;
                 double val = (double)(e.Delta * -1) / 120.0 * ((double)_Game.MainViewZoomSpeed / 100.0);
                 val = Math.Max(-0.85, Math.Min(val, 0.85));
                 num += num * val;
@@ -445,7 +445,7 @@ namespace DistantWorlds
                 int int_2 = point.Y;
                 GetMouseWorldCoorinates(ref int_, ref int_2);
                 bool flag = true;
-                if (num == double_0)
+                if (num == _zoomFactor)
                 {
                     flag = false;
                 }
@@ -498,12 +498,12 @@ namespace DistantWorlds
                             }
                             break;
                     }
-                    if ((double_0 >= 500.0 && num < 500.0) || (double_0 <= 500.0 && num > 500.0))
+                    if ((_zoomFactor >= 500.0 && num < 500.0) || (_zoomFactor <= 500.0 && num > 500.0))
                     {
                         itemListCollectionPanel_0.NeedsRefresh = true;
                     }
-                    double_0 = num - 0.001;
-                    mainView.double_14 = num;
+                    _zoomFactor = num - 0.001;
+                    mainView._zoomFactor = num;
                 }
             }
             WuVtIlwpRt();
@@ -511,21 +511,21 @@ namespace DistantWorlds
 
         internal void method_4(double double_7)
         {
-            mainView.double_14 = double_7;
-            if (double_0 != double_7)
+            mainView._zoomFactor = double_7;
+            if (_zoomFactor != double_7)
             {
-                if ((double_0 >= 500.0 && double_7 < 500.0) || (double_0 <= 500.0 && double_7 > 500.0))
+                if ((_zoomFactor >= 500.0 && double_7 < 500.0) || (_zoomFactor <= 500.0 && double_7 > 500.0))
                 {
                     itemListCollectionPanel_0.NeedsRefresh = true;
                 }
                 ZoomStatus = ZoomStatus.Zooming;
-                double_0 = double_7;
+                _zoomFactor = double_7;
                 method_5();
                 if (!mainView.bool_9)
                 {
                     mainView.method_14(_Game.StarFieldSize);
                 }
-                picSystem.RegenNebulae(double_0);
+                picSystem.RegenNebulae(_zoomFactor);
                 method_149();
                 mainView.bool_0 = true;
             }

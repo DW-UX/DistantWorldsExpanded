@@ -2531,7 +2531,7 @@ namespace DistantWorlds {
                 {
                     int_62 = int_13;
                     int_63 = int_14;
-                    double_6 = double_0;
+                    double_6 = _zoomFactor;
                     object_6 = _Game.SelectedObject;
                     UeqnAxbxfb = UhvLmNjli7;
                     method_4(3500.0);
@@ -2621,7 +2621,7 @@ namespace DistantWorlds {
             {
                 int_62 = int_13;
                 int_63 = int_14;
-                double_6 = double_0;
+                double_6 = _zoomFactor;
                 object_6 = _Game.SelectedObject;
                 UeqnAxbxfb = UhvLmNjli7;
                 method_4(double_3);

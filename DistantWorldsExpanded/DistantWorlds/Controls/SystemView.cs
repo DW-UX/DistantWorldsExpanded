@@ -132,7 +132,7 @@ namespace DistantWorlds.Controls
             {
                 bitmap_1 = main_0.PrecacheScaledBitmap(backgroundSource, 500, 500, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
             }
-            RegenNebulae(main_0.double_0);
+            RegenNebulae(main_0._zoomFactor);
             galaxy_0 = galaxy;
             int_1 = galaxy_0.Habitats.Count - 1;
             for (int i = int_0 + 1; i < galaxy_0.Habitats.Count; i++)
@@ -169,7 +169,7 @@ namespace DistantWorlds.Controls
             bitmap_4 = null;
             if (main_0 != null)
             {
-                RegenNebulae(main_0.double_0);
+                RegenNebulae(main_0._zoomFactor);
             }
         }
 
@@ -324,7 +324,7 @@ namespace DistantWorlds.Controls
                 }
                 if (main_0 != null)
                 {
-                    bitmap_4 = method_1(main_0.double_0);
+                    bitmap_4 = method_1(main_0._zoomFactor);
                 }
             }
         }
@@ -386,13 +386,13 @@ namespace DistantWorlds.Controls
             }
             if (bool_0)
             {
-                if (main_0.double_0 < 100.0)
+                if (main_0._zoomFactor < 100.0)
                 {
                     method_5(bool_0, int_0, e.Graphics, int_2, bool_1, bool_2, bool_4, string_0);
                 }
                 else
                 {
-                    method_9(main_0.int_13, main_0.int_14, base.ClientRectangle.Width, base.ClientRectangle.Height, main_0.double_0, e.Graphics);
+                    method_9(main_0.int_13, main_0.int_14, base.ClientRectangle.Width, base.ClientRectangle.Height, main_0._zoomFactor, e.Graphics);
                 }
             }
             else
@@ -406,14 +406,14 @@ namespace DistantWorlds.Controls
             double num = 0.0;
             if (bool_8)
             {
-                if (main_0.double_0 < 10.0)
+                if (main_0._zoomFactor < 10.0)
                 {
                     num = int_4;
                 }
                 else
                 {
                     int num2 = 100 - int_4;
-                    num = main_0.double_0 * 10.0 - (double)num2;
+                    num = main_0._zoomFactor * 10.0 - (double)num2;
                 }
             }
             else
@@ -490,8 +490,8 @@ namespace DistantWorlds.Controls
                             {
                                 int num11 = base.ClientRectangle.Width / 2;
                                 int num12 = base.ClientRectangle.Height / 2;
-                                int num13 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0.double_0));
-                                int num14 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0.double_0));
+                                int num13 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0._zoomFactor));
+                                int num14 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0._zoomFactor));
                                 graphics_0.SmoothingMode = SmoothingMode.None;
                                 Rectangle rect = new Rectangle(num11 - num13 / 2, num12 - num14 / 2, num13, num14);
                                 
@@ -657,7 +657,7 @@ namespace DistantWorlds.Controls
         private void method_6(Graphics graphics_0, double double_3, Empire empire_0, List<Creature> creature_0)
         {
             double maxWidth = UiScale.S(10.0);
-            double num = main_0.CalculateCreatureZoomFactor(main_0.double_0, out maxWidth);
+            double num = main_0.CalculateCreatureZoomFactor(main_0._zoomFactor, out maxWidth);
             num = double_3;
             maxWidth /= 10.0;
             int num2 = (int)((double)base.ClientRectangle.Width * double_3);
@@ -696,11 +696,11 @@ namespace DistantWorlds.Controls
 
         private void method_7(Graphics graphics_0, double double_3, Empire empire_0)
         {
-            int num = (int)((double)base.ClientRectangle.Width * main_0.double_0);
+            int num = (int)((double)base.ClientRectangle.Width * main_0._zoomFactor);
             num += Galaxy.MaxSolarSystemSize * 2;
             BuiltObjectList builtObjectsAtLocation = galaxy_0.GetBuiltObjectsAtLocation(main_0.int_13, main_0.int_14, num);
             double maxWidth = 10.0;
-            double num2 = main_0.CalculateShipZoomFactor(main_0.double_0, out maxWidth);
+            double num2 = main_0.CalculateShipZoomFactor(main_0._zoomFactor, out maxWidth);
             num2 = double_3;
             maxWidth /= 10.0;
             int num3 = (int)((double)base.ClientRectangle.Width * double_3);
@@ -870,7 +870,7 @@ namespace DistantWorlds.Controls
             int num10 = galaxy_0.ResolveSector(int_3, int_10).Y;
             float num11 = 0f;
             graphics_0.SmoothingMode = SmoothingMode.AntiAlias;
-            num11 = ((!(main_0.double_0 < 6000.0)) ? UiScale.S(2f) : UiScale.S(2f));
+            num11 = ((!(main_0._zoomFactor < 6000.0)) ? UiScale.S(2f) : UiScale.S(2f));
             bool flag = false;
             bool flag2 = false;
             int y = 0;
@@ -918,8 +918,8 @@ namespace DistantWorlds.Controls
             }
             int num16 = int_5 / 2;
             int num17 = int_6 / 2;
-            int num18 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0.double_0));
-            int num19 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0.double_0));
+            int num18 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0._zoomFactor));
+            int num19 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0._zoomFactor));
             Rectangle rect2 = new Rectangle(num16 - num18 / 2, num17 - num19 / 2, num18, num19);
             using (SolidBrush brush = new SolidBrush(Color.FromArgb(24, main_0.color_7)))
             {

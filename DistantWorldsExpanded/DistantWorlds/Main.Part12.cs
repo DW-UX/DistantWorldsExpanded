@@ -2908,8 +2908,8 @@ namespace DistantWorlds
             lstMessages.ClearItems();
             int_13 = (int)_Game.ViewX;
             int_14 = (int)_Game.ViewY;
-            double_0 = _Game.ZoomFactor;
-            mainView.double_14 = _Game.ZoomFactor;
+            _zoomFactor = _Game.ZoomFactor;
+            mainView._zoomFactor = _Game.ZoomFactor;
             method_208(_Game.SelectedObject);
             method_258(gameOptions_0, _Game.PlayerEmpire);
             dateTime_1 = _Game.LastSystemMapUpdate;
@@ -3258,13 +3258,13 @@ namespace DistantWorlds
                     {
                         mainView.method_149(bitmap_177, ref bitmap_180, bitmap_188);
                     }
-                    double num = Math.Max(10000.0, double_0);
+                    double num = Math.Max(10000.0, _zoomFactor);
                     double double_ = 1.0 + num / 10000.0;
                     if (!gameOptions_0.CleanGalaxyView)
                     {
                         mainView.method_148(ref bitmap_177, ref bitmap_181, _Game.Galaxy, double_);
                     }
-                    if (mainView.bool_11 && mainView.bool_12)
+                    if (mainView.bool_11 && mainView._texturesLoaded)
                     {
                         if (texture2D_3 == null || texture2D_3.IsDisposed)
                         {
@@ -4109,7 +4109,7 @@ namespace DistantWorlds
                 _Game.Galaxy.CharacterImageChanged -= method_364;
                 _Game.ViewX = int_13;
                 _Game.ViewY = int_14;
-                _Game.ZoomFactor = double_0;
+                _Game.ZoomFactor = _zoomFactor;
                 _Game.LastSystemMapUpdate = dateTime_1;
                 _Game.LastInfoPanelUpdate = dateTime_2;
                 base.Enabled = false;
@@ -4404,19 +4404,19 @@ namespace DistantWorlds
             int int_2 = 0;
             if (point.X == 0 || point.X == 1)
             {
-                int_ = (int)((double)_Game.MainViewScrollSpeed * double_0) * -1;
+                int_ = (int)((double)_Game.MainViewScrollSpeed * _zoomFactor) * -1;
             }
             if (point.Y == 0 || point.Y == 1)
             {
-                int_2 = (int)((double)_Game.MainViewScrollSpeed * double_0) * -1;
+                int_2 = (int)((double)_Game.MainViewScrollSpeed * _zoomFactor) * -1;
             }
             if (point.X == base.Width - 1 || point.X == base.Width - 2)
             {
-                int_ = (int)((double)_Game.MainViewScrollSpeed * double_0);
+                int_ = (int)((double)_Game.MainViewScrollSpeed * _zoomFactor);
             }
             if (point.Y == base.Height - 1 || point.Y == base.Height - 2)
             {
-                int_2 = (int)((double)_Game.MainViewScrollSpeed * double_0);
+                int_2 = (int)((double)_Game.MainViewScrollSpeed * _zoomFactor);
             }
             return method_204(int_, int_2);
         }
@@ -4429,23 +4429,23 @@ namespace DistantWorlds
             }
             if (method_100(0) && !method_470())
             {
-                method_204(0, (int)((double)_Game.MainViewScrollSpeed * double_0) * -1);
+                method_204(0, (int)((double)_Game.MainViewScrollSpeed * _zoomFactor) * -1);
             }
             if (method_100(1) && !method_470())
             {
-                method_204(0, (int)((double)_Game.MainViewScrollSpeed * double_0));
+                method_204(0, (int)((double)_Game.MainViewScrollSpeed * _zoomFactor));
             }
             if (method_100(2) && !method_470())
             {
-                method_204((int)((double)_Game.MainViewScrollSpeed * double_0) * -1, 0);
+                method_204((int)((double)_Game.MainViewScrollSpeed * _zoomFactor) * -1, 0);
             }
             if (method_100(3) && !method_470())
             {
-                method_204((int)((double)_Game.MainViewScrollSpeed * double_0), 0);
+                method_204((int)((double)_Game.MainViewScrollSpeed * _zoomFactor), 0);
             }
             if (method_100(4) && !method_470())
             {
-                double num = double_0;
+                double num = _zoomFactor;
                 num += num * ((double)_Game.MainViewZoomSpeed / 100.0);
                 if (num < double_4)
                 {
@@ -4455,11 +4455,11 @@ namespace DistantWorlds
                 {
                     num = double_5;
                 }
-                mainView.double_14 = num;
+                mainView._zoomFactor = num;
             }
             if (method_100(5) && !method_470())
             {
-                double num2 = double_0;
+                double num2 = _zoomFactor;
                 num2 -= num2 * ((double)_Game.MainViewZoomSpeed / 100.0);
                 if (num2 < double_4)
                 {
@@ -4469,7 +4469,7 @@ namespace DistantWorlds
                 {
                     num2 = double_5;
                 }
-                mainView.double_14 = num2;
+                mainView._zoomFactor = num2;
             }
             if (method_100(6))
             {

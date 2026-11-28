@@ -3558,7 +3558,7 @@ namespace DistantWorlds
                 else if (obj is Habitat)
                 {
                     Habitat habitat = (Habitat)obj;
-                    if (double_0 <= 1.0 && habitat.Category == HabitatCategoryType.Star)
+                    if (_zoomFactor <= 1.0 && habitat.Category == HabitatCategoryType.Star)
                     {
                         int_13 = (int)habitat.Xpos;
                         int_14 = (int)habitat.Ypos;
@@ -3610,7 +3610,7 @@ namespace DistantWorlds
             }
             foreach (BuiltObject item in builtObjectList_1)
             {
-                if (item.ShipGroup != null && item.ShipGroup.LeadShip == item && double_0 > 100.0)
+                if (item.ShipGroup != null && item.ShipGroup.LeadShip == item && _zoomFactor > 100.0)
                 {
                     Bitmap image2 = new Bitmap(32, 15, PixelFormat.Format32bppPArgb);
                     using (Graphics graphics2 = Graphics.FromImage(image2))
@@ -4079,8 +4079,8 @@ namespace DistantWorlds
             mainView.method_3();
             int_13 = (int)_Game.ViewX;
             int_14 = (int)_Game.ViewY;
-            double_0 = _Game.ZoomFactor;
-            mainView.double_14 = _Game.ZoomFactor;
+            _zoomFactor = _Game.ZoomFactor;
+            mainView._zoomFactor = _Game.ZoomFactor;
             method_208(_Game.SelectedObject);
             method_258(gameOptions_0, _Game.PlayerEmpire);
             dateTime_1 = _Game.LastSystemMapUpdate;
@@ -4384,7 +4384,7 @@ namespace DistantWorlds
                 _Game.Galaxy.CharacterImageChanged -= method_364;
                 _Game.ViewX = int_13;
                 _Game.ViewY = int_14;
-                _Game.ZoomFactor = double_0;
+                _Game.ZoomFactor = _zoomFactor;
                 _Game.LastSystemMapUpdate = dateTime_1;
                 _Game.LastInfoPanelUpdate = dateTime_2;
                 base.Enabled = false;
@@ -4515,7 +4515,7 @@ namespace DistantWorlds
                     _Game.Galaxy.CharacterImageChanged -= method_364;
                     _Game.ViewX = int_13;
                     _Game.ViewY = int_14;
-                    _Game.ZoomFactor = double_0;
+                    _Game.ZoomFactor = _zoomFactor;
                     _Game.LastSystemMapUpdate = dateTime_1;
                     _Game.LastInfoPanelUpdate = dateTime_2;
                     base.Enabled = false;

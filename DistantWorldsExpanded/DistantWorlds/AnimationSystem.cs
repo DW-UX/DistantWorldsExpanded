@@ -36,7 +36,7 @@ namespace DistantWorlds
       AnimationList animationList = new AnimationList();
       foreach (Animation animation_0 in (List<Animation>) this.animationList_0)
       {
-        Rectangle rectangle_0 = this.mainView_0.method_34((int) animation_0.Xpos, (int) animation_0.Ypos, animation_0.Width, animation_0.Height, this.mainView_0.main_0.double_0);
+        Rectangle rectangle_0 = this.mainView_0.method_34((int) animation_0.Xpos, (int) animation_0.Ypos, animation_0.Width, animation_0.Height, this.mainView_0.main_0._zoomFactor);
         if (this.method_0(graphics, animation_0, rectangle_0, time))
           animationList.Add(animation_0);
       }
@@ -67,8 +67,8 @@ namespace DistantWorlds
       }
       int num2 = (bitmap_7.Width - width) / 2;
       int num3 = (bitmap_7.Height - height) / 2;
-      int num4 = (int) ((double) num2 / this.mainView_0.main_0.double_0);
-      int num5 = (int) ((double) num3 / this.mainView_0.main_0.double_0);
+      int num4 = (int) ((double) num2 / this.mainView_0.main_0._zoomFactor);
+      int num5 = (int) ((double) num3 / this.mainView_0.main_0._zoomFactor);
       rectangle_0 = new Rectangle(rectangle_0.X - num4, rectangle_0.Y - num5, rectangle_0.Width + num4 * 2, rectangle_0.Height + num5 * 2);
       Rectangle srcRect = new Rectangle(0, 0, bitmap_7.Width, bitmap_7.Height);
       graphics_0.InterpolationMode = InterpolationMode.Low;
@@ -89,7 +89,7 @@ namespace DistantWorlds
       AnimationList animationList = new AnimationList();
       foreach (Animation animation_0 in (List<Animation>) this.animationList_0)
       {
-        Rectangle rectangle_0 = this.mainView_0.method_34((int) animation_0.Xpos, (int) animation_0.Ypos, animation_0.Width, animation_0.Height, this.mainView_0.main_0.double_0);
+        Rectangle rectangle_0 = this.mainView_0.method_34((int) animation_0.Xpos, (int) animation_0.Ypos, animation_0.Width, animation_0.Height, this.mainView_0.main_0._zoomFactor);
         if (this.method_1(spriteBatch, animation_0, rectangle_0, time))
           animationList.Add(animation_0);
       }

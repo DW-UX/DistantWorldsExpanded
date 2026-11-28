@@ -1285,7 +1285,7 @@ namespace DistantWorlds
 
         private void btnZoomIn_Click(object sender, EventArgs e)
         {
-            double num = double_0;
+            double num = _zoomFactor;
             num -= num * ((double)_Game.MainViewZoomSpeed / 100.0);
             if (num < double_4)
             {
@@ -1301,7 +1301,7 @@ namespace DistantWorlds
 
         private void btnZoomOut_Click(object sender, EventArgs e)
         {
-            double num = double_0;
+            double num = _zoomFactor;
             num += num * ((double)_Game.MainViewZoomSpeed / 100.0);
             if (num < double_4)
             {
@@ -2626,7 +2626,7 @@ namespace DistantWorlds
             if (builtObject_8.Owner == _Game.PlayerEmpire && builtObject_8.SubRole != BuiltObjectSubRole.ColonyShip)
             {
                 object obj = method_143(int_15, int_16, bool_28: true);
-                if (double_0 > 100.0)
+                if (_zoomFactor > 100.0)
                 {
                     toolStripMenuItem2 = method_324();
                     if (toolStripMenuItem2 != null)
@@ -3060,7 +3060,7 @@ namespace DistantWorlds
             toolStripMenuItem.DropDownItemClicked += actionMenu_ItemClicked;
             ToolStripMenuItem toolStripMenuItem2 = null;
             object obj = method_143(int_15, int_16, bool_28: true);
-            if (double_0 > 100.0)
+            if (_zoomFactor > 100.0)
             {
                 toolStripMenuItem2 = method_324();
                 if (toolStripMenuItem2 != null)
@@ -3233,7 +3233,7 @@ namespace DistantWorlds
             {
                 ShipGroup shipGroup = (ShipGroup)_Game.SelectedObject;
                 object obj = method_143(int_15, int_16, bool_28: true);
-                if (double_0 > 100.0)
+                if (_zoomFactor > 100.0)
                 {
                     toolStripMenuItem = method_324();
                     if (toolStripMenuItem != null)
@@ -3729,7 +3729,7 @@ namespace DistantWorlds
                         num10 += item2.AssaultStrength;
                     }
                     object obj2 = method_143(int_15, int_16, bool_28: true);
-                    if (double_0 > 100.0)
+                    if (_zoomFactor > 100.0)
                     {
                         toolStripMenuItem = method_324();
                         if (toolStripMenuItem != null)
@@ -4154,7 +4154,7 @@ namespace DistantWorlds
                     else
                     {
                         object obj3 = method_143(int_15, int_16, bool_28: true);
-                        if (double_0 > 100.0)
+                        if (_zoomFactor > 100.0)
                         {
                             if (builtObject6.UnbuiltComponentCount <= 0)
                             {

@@ -2160,7 +2160,7 @@ namespace DistantWorlds {
                 {
                     method_157(_Game.SelectedObject);
                 }
-                if (double_0 != 1.0)
+                if (_zoomFactor != 1.0)
                 {
                     method_4(1.0);
                 }
