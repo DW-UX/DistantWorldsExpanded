@@ -51,8 +51,8 @@ namespace DistantWorlds {
                 bool_28 = true;
                 float val = 1f;
                 double num = 2.0;
-                float val2 = (float)((double)bitmap_226.Width / num / Math.Sqrt(double_0));
-                float val3 = (float)((double)bitmap_226.Width / num / Math.Sqrt(double_0));
+                float val2 = (float)((double)bitmap_226.Width / num / Math.Sqrt(_zoomFactor));
+                float val3 = (float)((double)bitmap_226.Width / num / Math.Sqrt(_zoomFactor));
                 val2 = Math.Max(val, val2);
                 val3 = Math.Max(val, val3);
                 bitmap_226 = ((graphicsQuality_0 != GraphicsQuality.Low) ? PrecacheScaledBitmap(bitmap_226, (int)(val2 + 0.5f), (int)(val3 + 0.5f)) : PrecacheScaledBitmap(bitmap_226, (int)(val2 + 0.5f), (int)(val3 + 0.5f), InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.HighSpeed));
@@ -165,7 +165,7 @@ namespace DistantWorlds {
             graphics.SmoothingMode = SmoothingMode.None;
             Rectangle srcRect = new Rectangle(0, 0, bitmap_226.Width, bitmap_226.Height);
             Rectangle destRect = new Rectangle(0, 0, bitmap_225.Width, bitmap_225.Height);
-            SolidBrush brush = new SolidBrush(Color.Black);
+            using SolidBrush brush = new SolidBrush(Color.Black);
             graphics.FillRectangle(brush, new Rectangle(0, 0, bitmap_225.Width, UiScale.S(1)));
             graphics.FillRectangle(brush, new Rectangle(0, 0, UiScale.S(1), bitmap_225.Height));
             graphics.FillRectangle(brush, new Rectangle(bitmap_225.Width - UiScale.S(1), 0, UiScale.S(1), bitmap_225.Height));
@@ -511,7 +511,7 @@ namespace DistantWorlds {
             int num2 = mainView.Width + 25000;
             int num3 = -25000;
             int num4 = mainView.Height + 25000;
-            int num5 = (int)((double)base.ClientRectangle.Width * double_0);
+            int num5 = (int)((double)base.ClientRectangle.Width * _zoomFactor);
             num5 += Galaxy.MaxSolarSystemSize * 2;
             BuiltObjectList builtObjectsAtLocation = _Game.Galaxy.GetBuiltObjectsAtLocation(int_13, int_14, num5);
             for (int i = 0; i < builtObjectsAtLocation.Count; i++)
@@ -923,8 +923,8 @@ namespace DistantWorlds {
                     {
                         int num10 = gradientPanel_0.ClientRectangle.Width / 2;
                         int num11 = gradientPanel_0.ClientRectangle.Height / 2;
-                        int num12 = mainView.ClientRectangle.Width / (int)((double)int_65 / double_0);
-                        int num13 = mainView.ClientRectangle.Height / (int)((double)int_65 / double_0);
+                        int num12 = mainView.ClientRectangle.Width / (int)((double)int_65 / _zoomFactor);
+                        int num13 = mainView.ClientRectangle.Height / (int)((double)int_65 / _zoomFactor);
                         graphics_3.DrawLine(pen_2, num10 - num12 / 2, num11 - num13 / 2, num10 + num12 / 2, num11 - num13 / 2);
                         graphics_3.DrawLine(pen_2, num10 - num12 / 2, num11 - num13 / 2, num10 - num12 / 2, num11 + num13 / 2);
                         graphics_3.DrawLine(pen_2, num10 + num12 / 2, num11 - num13 / 2, num10 + num12 / 2, num11 + num13 / 2);
@@ -1341,47 +1341,46 @@ namespace DistantWorlds {
         private object method_145(int int_64, int int_65, bool bool_28, out BuiltObjectList builtObjectList_1)
         {
             builtObjectList_1 = null;
-            if (double_0 > 100.0)
+            if (_zoomFactor > 100.0)
             {
                 if (_Game.PlayerEmpire != null)
                 {
                     int num = 10;
-                    if (double_0 < 400.0)
+                    if (_zoomFactor < 400.0)
                     {
-                        num = (int)((double)num * Math.Sqrt(400.0 / double_0));
+                        num = (int)((double)num * Math.Sqrt(400.0 / _zoomFactor));
                     }
-                    if (double_0 > 4000.0)
+                    if (_zoomFactor > 4000.0)
                     {
-                        num = (int)((double)num / (double_0 / 4000.0));
+                        num = (int)((double)num / (_zoomFactor / 4000.0));
                     }
                     if (num < 6)
                     {
                         num = 6;
                     }
                     int num2 = 10;
-                    if (double_0 < 400.0)
+                    if (_zoomFactor < 400.0)
                     {
-                        num2 = (int)((double)num2 * Math.Sqrt(400.0 / double_0));
+                        num2 = (int)((double)num2 * Math.Sqrt(400.0 / _zoomFactor));
                     }
-                    if (double_0 > 4000.0)
+                    if (_zoomFactor > 4000.0)
                     {
-                        num2 = (int)((double)num2 / (double_0 / 4000.0));
+                        num2 = (int)((double)num2 / (_zoomFactor / 4000.0));
                     }
                     if (num2 < 6)
                     {
                         num2 = 6;
                     }
-                    double num3 = (double)num * double_0;
-                    double num4 = (double)num2 * double_0;
-                    int num5 = (int)((double)mainView.ClientRectangle.Width * double_0);
+                    double num3 = (double)num * _zoomFactor;
+                    double num4 = (double)num2 * _zoomFactor;
+                    int num5 = (int)((double)mainView.ClientRectangle.Width * _zoomFactor);
                     num5 += Galaxy.MaxSolarSystemSize * 2;
-                    List<BuiltObject[]> builtObjectsAtLocationByArrays = _Game.Galaxy.GetBuiltObjectsAtLocationByArrays(int_64, int_65, num5);
+                    List<List<BuiltObject>> builtObjectsAtLocationByArrays = _Game.Galaxy.GetBuiltObjectsAtLocationByArrays(int_64, int_65, num5);
                     double num6 = double.MaxValue;
                     ShipGroup shipGroup = null;
                     for (int i = 0; i < builtObjectsAtLocationByArrays.Count; i++)
                     {
-                        int num7 = builtObjectsAtLocationByArrays[i].Length;
-                        for (int j = 0; j < num7; j++)
+                        for (int j = 0; j < builtObjectsAtLocationByArrays[i].Count; j++)
                         {
                             BuiltObject builtObject = builtObjectsAtLocationByArrays[i][j];
                             if (builtObject != null && builtObject.ShipGroup != null && builtObject.ShipGroup.LeadShip == builtObject && (_Game.GodMode || _Game.PlayerEmpire.IsObjectVisibleToThisEmpire(builtObject)))
@@ -1419,14 +1418,13 @@ namespace DistantWorlds {
                             }
                         }
                     }
-                    if (double_0 <= 10000.0 || bool_28)
+                    if (_zoomFactor <= 10000.0 || bool_28)
                     {
                         num6 = double.MaxValue;
                         BuiltObject result = null;
                         for (int l = 0; l < builtObjectsAtLocationByArrays.Count; l++)
                         {
-                            int num9 = builtObjectsAtLocationByArrays[l].Length;
-                            for (int m = 0; m < num9; m++)
+                            for (int m = 0; m < builtObjectsAtLocationByArrays[l].Count; m++)
                             {
                                 BuiltObject builtObject2 = builtObjectsAtLocationByArrays[l][m];
                                 if (builtObject2 == null || (!_Game.GodMode && !_Game.PlayerEmpire.IsObjectVisibleToThisEmpire(builtObject2)))
@@ -1489,7 +1487,7 @@ namespace DistantWorlds {
                                 val = (int)systemInfo.SystemStar.NovaProgression;
                             }
                             double num12 = _Game.Galaxy.CalculateDistance(habitat.Xpos, habitat.Ypos, int_64, int_65);
-                            if ((int)num12 <= val + (int)(5.0 * double_0))
+                            if ((int)num12 <= val + (int)(5.0 * _zoomFactor))
                             {
                                 return systemInfo;
                             }
@@ -1509,7 +1507,7 @@ namespace DistantWorlds {
                     CreatureList creatureList = new CreatureList();
                     if (num15 <= (double)(Galaxy.MaxSolarSystemSize + 5000))
                     {
-                        creatureList.AddRange(ListHelper.ToArrayThreadSafe(_Game.Galaxy.Systems[habitat2.SystemIndex].Creatures));
+                        creatureList.AddRange(_Game.Galaxy.Systems[habitat2.SystemIndex].Creatures.CloneThreadSafe());
                     }
                     else
                     {
@@ -1519,15 +1517,15 @@ namespace DistantWorlds {
                             GalaxyLocation galaxyLocation = galaxyLocationList[num16];
                             if (galaxyLocation != null && galaxyLocation.RelatedCreatures != null)
                             {
-                                creatureList.AddRange(ListHelper.ToArrayThreadSafe(galaxyLocation.RelatedCreatures));
+                                creatureList.AddRange(galaxyLocation.RelatedCreatures.CloneThreadSafe());
                             }
                         }
                     }
                     if (creatureList.Count > 0)
                     {
                         double maxWidth = 0.0;
-                        double num17 = CalculateCreatureZoomFactor(double_0, out maxWidth);
-                        num13 = double_0 / num17;
+                        double num17 = CalculateCreatureZoomFactor(_zoomFactor, out maxWidth);
+                        num13 = _zoomFactor / num17;
                         for (int num18 = 0; num18 < creatureList.Count; num18++)
                         {
                             Creature creature2 = creatureList[num18];
@@ -1540,7 +1538,7 @@ namespace DistantWorlds {
                                 int num21 = (int)((double)bitmap_10[creature2.PictureRef][0].Height * d * num13);
                                 int num22 = (int)creature2.Xpos;
                                 int num23 = (int)creature2.Ypos;
-                                int num24 = (int)(double_0 * 1.3);
+                                int num24 = (int)(_zoomFactor * 1.3);
                                 int num25 = num22 - num20 / 2 - num24;
                                 int num26 = num22 + num20 / 2 + num24;
                                 int num27 = num23 - num21 / 2 - num24;
@@ -1558,25 +1556,24 @@ namespace DistantWorlds {
                 {
                     return creature;
                 }
-                int num29 = (int)((double)mainView.ClientRectangle.Width * double_0);
+                int num29 = (int)((double)mainView.ClientRectangle.Width * _zoomFactor);
                 num29 += Galaxy.MaxSolarSystemSize * 2;
-                List<BuiltObject[]> builtObjectsAtLocationByArrays2 = _Game.Galaxy.GetBuiltObjectsAtLocationByArrays(int_64, int_65, num29);
+                List<List<BuiltObject>> builtObjectsAtLocationByArrays2 = _Game.Galaxy.GetBuiltObjectsAtLocationByArrays(int_64, int_65, num29);
                 double maxWidth2 = 0.0;
-                double num30 = CalculateShipZoomFactor(double_0, out maxWidth2);
-                num13 = double_0 / num30;
+                double num30 = CalculateShipZoomFactor(_zoomFactor, out maxWidth2);
+                num13 = _zoomFactor / num30;
                 BuiltObject builtObject3 = null;
                 int num31 = 536870911;
                 for (int num32 = 0; num32 < builtObjectsAtLocationByArrays2.Count; num32++)
                 {
-                    int num33 = builtObjectsAtLocationByArrays2[num32].Length;
-                    for (int num34 = 0; num34 < num33; num34++)
+                    for (int num34 = 0; num34 < builtObjectsAtLocationByArrays2[num32].Count; num34++)
                     {
                         BuiltObject builtObject4 = builtObjectsAtLocationByArrays2[num32][num34];
                         if (builtObject4 == null)
                         {
                             continue;
                         }
-                        if (double_0 < 50.0 && builtObject4.Fighters != null && builtObject4.Fighters.Count > 0)
+                        if (_zoomFactor < 50.0 && builtObject4.Fighters != null && builtObject4.Fighters.Count > 0)
                         {
                             for (int num35 = 0; num35 < builtObject4.Fighters.Count; num35++)
                             {
@@ -1590,7 +1587,7 @@ namespace DistantWorlds {
                                     int num38 = (int)((double)bitmap_6[fighter.PictureRef].Height * d2 * num13);
                                     int num39 = (int)fighter.Xpos;
                                     int num40 = (int)fighter.Ypos;
-                                    int num41 = (int)(double_0 * 1.3);
+                                    int num41 = (int)(_zoomFactor * 1.3);
                                     int num42 = num39 - num37 / 2 - num41;
                                     int num43 = num39 + num37 / 2 + num41;
                                     int num44 = num40 - num38 / 2 - num41;
@@ -1628,7 +1625,7 @@ namespace DistantWorlds {
                         }
                         int num49 = (int)builtObject4.Xpos;
                         int num50 = (int)builtObject4.Ypos;
-                        int num51 = (int)(double_0 * 1.3);
+                        int num51 = (int)(_zoomFactor * 1.3);
                         int num52 = num49 - num47 / 2 - num51;
                         int num53 = num49 + num47 / 2 + num51;
                         int num54 = num50 - num48 / 2 - num51;
@@ -1685,7 +1682,7 @@ namespace DistantWorlds {
 
         private Habitat method_146(double double_7, double double_8)
         {
-            if (double_0 <= 100.0)
+            if (_zoomFactor <= 100.0)
             {
                 Habitat habitat = _Game.Galaxy.FindNearestSystemGasCloudAsteroid(double_7, double_8);
                 Habitat habitat2 = null;
@@ -1870,27 +1867,27 @@ namespace DistantWorlds {
             int_65 = (int)((double)(int_65 - mainView.Height / 2) * double_7) + int_14;
         }
 
-        private void method_151(ref int int_64, ref int int_65)
+        internal void GetMouseWorldCoorinates(ref int int_64, ref int int_65)
         {
-            int_64 = (int)((double)(int_64 - mainView.Width / 2) * double_0) + int_13;
-            int_65 = (int)((double)(int_65 - mainView.Height / 2) * double_0) + int_14;
+            int_64 = (int)((double)(int_64 - mainView.Width / 2) * _zoomFactor) + int_13;
+            int_65 = (int)((double)(int_65 - mainView.Height / 2) * _zoomFactor) + int_14;
         }
 
         private void picSystem_MouseUp(object sender, MouseEventArgs e)
         {
-            if (double_0 < 100.0)
+            if (_zoomFactor < 100.0)
             {
                 if (int_28 >= 0)
                 {
                     double num = 0.0;
-                    if (double_0 < 10.0)
+                    if (_zoomFactor < 10.0)
                     {
                         num = int_35;
                     }
                     else
                     {
                         int num2 = 100 - int_35;
-                        num = double_0 * 10.0 - (double)num2;
+                        num = _zoomFactor * 10.0 - (double)num2;
                     }
                     int_13 += (e.X - picSystem.Width / 2) * (int)num;
                     int_14 += (e.Y - picSystem.Height / 2) * (int)num;
@@ -1900,7 +1897,7 @@ namespace DistantWorlds {
             else
             {
                 double num3 = 0.0;
-                num3 = ((!(double_0 < 3500.0)) ? (double_0 * 10.0) : 35000.0);
+                num3 = ((!(_zoomFactor < 3500.0)) ? (_zoomFactor * 10.0) : 35000.0);
                 int_13 += (int)((double)(e.X - picSystem.Width / 2) * num3);
                 int_14 += (int)((double)(e.Y - picSystem.Height / 2) * num3);
                 mainView.ClearMain();
@@ -2047,8 +2044,10 @@ namespace DistantWorlds {
 
         private void method_153(string string_30)
         {
-            graphics_2.DrawString(string_30, font_2, new SolidBrush(Color.Black), new PointF(UiScale.S(9f), UiScale.S(9f)));
-            graphics_2.DrawString(string_30, font_2, new SolidBrush(Color.White), new PointF(UiScale.S(8f), UiScale.S(8f)));
+                using Brush brush1 = new SolidBrush(Color.Black);
+                using Brush brush2 = new SolidBrush(Color.White);
+            graphics_2.DrawString(string_30, font_2,brush1 , new PointF(UiScale.S(9f), UiScale.S(9f)));
+            graphics_2.DrawString(string_30, font_2, brush2, new PointF(UiScale.S(8f), UiScale.S(8f)));
         }
 
         private void gmapMain_MouseDoubleClick(object sender, MouseEventArgs e)
@@ -5064,7 +5063,7 @@ namespace DistantWorlds {
                 string_20 = string.Empty;
                 int_13 += int_64;
                 int_14 += int_65;
-                if (double_0 > 30.0)
+                if (_zoomFactor > 30.0)
                 {
                     method_149();
                 }

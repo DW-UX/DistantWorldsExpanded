@@ -132,7 +132,7 @@ namespace DistantWorlds.Controls
             {
                 bitmap_1 = main_0.PrecacheScaledBitmap(backgroundSource, 500, 500, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
             }
-            RegenNebulae(main_0.double_0);
+            RegenNebulae(main_0._zoomFactor);
             galaxy_0 = galaxy;
             int_1 = galaxy_0.Habitats.Count - 1;
             for (int i = int_0 + 1; i < galaxy_0.Habitats.Count; i++)
@@ -169,7 +169,7 @@ namespace DistantWorlds.Controls
             bitmap_4 = null;
             if (main_0 != null)
             {
-                RegenNebulae(main_0.double_0);
+                RegenNebulae(main_0._zoomFactor);
             }
         }
 
@@ -324,7 +324,7 @@ namespace DistantWorlds.Controls
                 }
                 if (main_0 != null)
                 {
-                    bitmap_4 = method_1(main_0.double_0);
+                    bitmap_4 = method_1(main_0._zoomFactor);
                 }
             }
         }
@@ -386,13 +386,13 @@ namespace DistantWorlds.Controls
             }
             if (bool_0)
             {
-                if (main_0.double_0 < 100.0)
+                if (main_0._zoomFactor < 100.0)
                 {
                     method_5(bool_0, int_0, e.Graphics, int_2, bool_1, bool_2, bool_4, string_0);
                 }
                 else
                 {
-                    method_9(main_0.int_13, main_0.int_14, base.ClientRectangle.Width, base.ClientRectangle.Height, main_0.double_0, e.Graphics);
+                    method_9(main_0.int_13, main_0.int_14, base.ClientRectangle.Width, base.ClientRectangle.Height, main_0._zoomFactor, e.Graphics);
                 }
             }
             else
@@ -406,14 +406,14 @@ namespace DistantWorlds.Controls
             double num = 0.0;
             if (bool_8)
             {
-                if (main_0.double_0 < 10.0)
+                if (main_0._zoomFactor < 10.0)
                 {
                     num = int_4;
                 }
                 else
                 {
                     int num2 = 100 - int_4;
-                    num = main_0.double_0 * 10.0 - (double)num2;
+                    num = main_0._zoomFactor * 10.0 - (double)num2;
                 }
             }
             else
@@ -490,11 +490,13 @@ namespace DistantWorlds.Controls
                             {
                                 int num11 = base.ClientRectangle.Width / 2;
                                 int num12 = base.ClientRectangle.Height / 2;
-                                int num13 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0.double_0));
-                                int num14 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0.double_0));
+                                int num13 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0._zoomFactor));
+                                int num14 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0._zoomFactor));
                                 graphics_0.SmoothingMode = SmoothingMode.None;
                                 Rectangle rect = new Rectangle(num11 - num13 / 2, num12 - num14 / 2, num13, num14);
-                                graphics_0.FillRectangle(new SolidBrush(Color.FromArgb(48, main_0.color_7)), rect);
+                                
+                using Brush brush = new SolidBrush(Color.FromArgb(48, main_0.color_7));
+                                graphics_0.FillRectangle(brush, rect);
                                 graphics_0.DrawRectangle(main_0.pen_2, rect);
                                 graphics_0.SmoothingMode = SmoothingMode.AntiAlias;
                             }
@@ -608,24 +610,26 @@ namespace DistantWorlds.Controls
                 }
             }
             if (systemVisibilityStatus == SystemVisibilityStatus.Unexplored && galaxy_0.Habitats[int_3].Category != HabitatCategoryType.GasCloud)
-            {
-                SizeF sizeF = graphics_0.MeasureString("(" + TextResolver.GetText("Not Explored") + ")", main_0.font_2, UiScale.S(300), StringFormat.GenericTypographic);
+            {using StringFormat format = StringFormat.GenericTypographic;
+                SizeF sizeF = graphics_0.MeasureString("(" + TextResolver.GetText("Not Explored") + ")", main_0.font_2, UiScale.S(300), format);
                 int num15 = (int)sizeF.Width;
                 int num16 = (int)sizeF.Height;
                 Point point = new Point(base.ClientRectangle.Width / 2 - num15 / 2, base.ClientRectangle.Height / 3 * 2 - num16 / 2);
-                graphics_0.DrawString(point: new Point(point.X + UiScale.S(1), point.Y + UiScale.S(1)), s: "(" + TextResolver.GetText("Not Explored") + ")", font: main_0.font_2, brush: new SolidBrush(Color.Black));
-                graphics_0.DrawString("(" + TextResolver.GetText("Not Explored") + ")", main_0.font_2, new SolidBrush(Color.FromArgb(128, 128, 128, 128)), point);
+                using Brush brush1 = new SolidBrush(Color.Black);
+                using Brush brush2 = new SolidBrush(Color.FromArgb(128, 128, 128, 128));
+                graphics_0.DrawString(point: new Point(point.X + UiScale.S(1), point.Y + UiScale.S(1)), s: "(" + TextResolver.GetText("Not Explored") + ")", font: main_0.font_2, brush: brush1);
+                graphics_0.DrawString("(" + TextResolver.GetText("Not Explored") + ")", main_0.font_2, brush2, point);
             }
             if (bool_7)
             {
                 method_7(graphics_0, num, main_0._Game.PlayerEmpire);
-                Creature[] array = null;
+                List<Creature> array = null;
                 if (galaxy_0.Habitats[int_3].SystemIndex < galaxy_0.Systems.Count)
                 {
                     SystemInfo systemInfo = galaxy_0.Systems[galaxy_0.Habitats[int_3].SystemIndex];
                     if (systemInfo != null)
                     {
-                        array = ListHelper.ToArrayThreadSafe(systemInfo.Creatures);
+                        array = systemInfo.Creatures.CloneThreadSafe();
                     }
                 }
                 if (array == null)
@@ -633,7 +637,7 @@ namespace DistantWorlds.Controls
                     GalaxyLocationList galaxyLocationList = galaxy_0.DetermineGalaxyLocationsAtPoint(main_0.int_13, main_0.int_14, GalaxyLocationType.RestrictedArea);
                     if (galaxyLocationList != null && galaxyLocationList.Count == 1 && galaxyLocationList[0].RelatedCreatures != null && galaxyLocationList[0].RelatedCreatures.Count > 0)
                     {
-                        array = ListHelper.ToArrayThreadSafe(galaxyLocationList[0].RelatedCreatures);
+                        array = galaxyLocationList[0].RelatedCreatures.CloneThreadSafe();
                     }
                 }
                 if (array != null)
@@ -643,15 +647,17 @@ namespace DistantWorlds.Controls
             }
             if (!string.IsNullOrEmpty(string_1) && systemVisibilityStatus != SystemVisibilityStatus.Unexplored)
             {
-                graphics_0.DrawString(string_1, main_0.font_2, new SolidBrush(Color.Black), new PointF(UiScale.S(9f), UiScale.S(9f)));
-                graphics_0.DrawString(string_1, main_0.font_2, new SolidBrush(Color.White), new PointF(UiScale.S(8f), UiScale.S(8f)));
+                using Brush brush1 = new SolidBrush(Color.Black);
+                using Brush brush2 = new SolidBrush(Color.White);
+                graphics_0.DrawString(string_1, main_0.font_2, brush1, new PointF(UiScale.S(9f), UiScale.S(9f)));
+                graphics_0.DrawString(string_1, main_0.font_2, brush2, new PointF(UiScale.S(8f), UiScale.S(8f)));
             }
         }
 
-        private void method_6(Graphics graphics_0, double double_3, Empire empire_0, Creature[] creature_0)
+        private void method_6(Graphics graphics_0, double double_3, Empire empire_0, List<Creature> creature_0)
         {
             double maxWidth = UiScale.S(10.0);
-            double num = main_0.CalculateCreatureZoomFactor(main_0.double_0, out maxWidth);
+            double num = main_0.CalculateCreatureZoomFactor(main_0._zoomFactor, out maxWidth);
             num = double_3;
             maxWidth /= 10.0;
             int num2 = (int)((double)base.ClientRectangle.Width * double_3);
@@ -690,11 +696,11 @@ namespace DistantWorlds.Controls
 
         private void method_7(Graphics graphics_0, double double_3, Empire empire_0)
         {
-            int num = (int)((double)base.ClientRectangle.Width * main_0.double_0);
+            int num = (int)((double)base.ClientRectangle.Width * main_0._zoomFactor);
             num += Galaxy.MaxSolarSystemSize * 2;
             BuiltObjectList builtObjectsAtLocation = galaxy_0.GetBuiltObjectsAtLocation(main_0.int_13, main_0.int_14, num);
             double maxWidth = 10.0;
-            double num2 = main_0.CalculateShipZoomFactor(main_0.double_0, out maxWidth);
+            double num2 = main_0.CalculateShipZoomFactor(main_0._zoomFactor, out maxWidth);
             num2 = double_3;
             maxWidth /= 10.0;
             int num3 = (int)((double)base.ClientRectangle.Width * double_3);
@@ -864,7 +870,7 @@ namespace DistantWorlds.Controls
             int num10 = galaxy_0.ResolveSector(int_3, int_10).Y;
             float num11 = 0f;
             graphics_0.SmoothingMode = SmoothingMode.AntiAlias;
-            num11 = ((!(main_0.double_0 < 6000.0)) ? UiScale.S(2f) : UiScale.S(2f));
+            num11 = ((!(main_0._zoomFactor < 6000.0)) ? UiScale.S(2f) : UiScale.S(2f));
             bool flag = false;
             bool flag2 = false;
             int y = 0;
@@ -912,8 +918,8 @@ namespace DistantWorlds.Controls
             }
             int num16 = int_5 / 2;
             int num17 = int_6 / 2;
-            int num18 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0.double_0));
-            int num19 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0.double_0));
+            int num18 = (int)((double)main_0.mainView.ClientRectangle.Width / (num / main_0._zoomFactor));
+            int num19 = (int)((double)main_0.mainView.ClientRectangle.Height / (num / main_0._zoomFactor));
             Rectangle rect2 = new Rectangle(num16 - num18 / 2, num17 - num19 / 2, num18, num19);
             using (SolidBrush brush = new SolidBrush(Color.FromArgb(24, main_0.color_7)))
             {

@@ -129,7 +129,7 @@ namespace DistantWorlds.Controls
                 return;
             }
             rectangleF_ = method_123(rectangleF_, 2f);
-            float val = ((float)main_0.double_0 - 1600f) / 1000f;
+            float val = ((float)main_0._zoomFactor - 1600f) / 1000f;
             val = Math.Min(1f, Math.Max(0f, val));
             int num = 500;
             _ = rectangleF_.Height / rectangleF_.Width;
@@ -259,7 +259,7 @@ namespace DistantWorlds.Controls
                         rectangleF2.Y = 0f;
                     }
                     System.Drawing.Rectangle galaxySection = new System.Drawing.Rectangle((int)rectangleF2.X, (int)rectangleF2.Y, (int)rectangleF2.Width, (int)rectangleF2.Height);
-                    double systemInfluenceSizeFactor = 1.0 + main_0.double_0 / 10000.0;
+                    double systemInfluenceSizeFactor = 1.0 + main_0._zoomFactor / 10000.0;
                     Bitmap bitmap5 = null;
                     if (main_0.gameOptions_0.MapOverlayEmpireTerritory)
                     {
@@ -483,8 +483,8 @@ namespace DistantWorlds.Controls
             {
                 int num = 25;
                 int num2 = 15;
-                num = (int)(25.0 / main_0.double_0);
-                num2 = (int)(15.0 / main_0.double_0);
+                num = (int)(25.0 / main_0._zoomFactor);
+                num2 = (int)(15.0 / main_0._zoomFactor);
                 if (num < 15)
                 {
                     num = 15;
@@ -504,8 +504,8 @@ namespace DistantWorlds.Controls
         {
             int num = 25;
             int num2 = 15;
-            num = (int)(25.0 / main_0.double_0);
-            num2 = (int)(15.0 / main_0.double_0);
+            num = (int)(25.0 / main_0._zoomFactor);
+            num2 = (int)(15.0 / main_0._zoomFactor);
             if (num < 15)
             {
                 num = 15;
@@ -654,21 +654,21 @@ namespace DistantWorlds.Controls
             num = Math.Min(300.0, 10.0 * Math.Sqrt(fighterWeapon_0.RawDamage));
             double num2 = num / (double)texture2D_61.Height;
             _ = texture2D_61.Width;
-            num2 /= main_0.double_0;
+            num2 /= main_0._zoomFactor;
             double num3 = num2;
             double num4 = num2;
             double num5 = fighterWeapon_0.Heading;
             double num6 = fighterWeapon_0.X;
             double num7 = fighterWeapon_0.Y;
             double num8 = galaxy_0.CalculateDistance(stellarObject_0.Xpos, stellarObject_0.Ypos, fighterWeapon_0.X, fighterWeapon_0.Y);
-            num8 /= main_0.double_0;
+            num8 /= main_0._zoomFactor;
             if (num8 < num)
             {
                 double num9 = num / num8;
                 num3 /= num9;
             }
-            double num10 = (num6 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2);
-            double num11 = (num7 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2);
+            double num10 = (num6 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2);
+            double num11 = (num7 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2);
             int_11 = (int)num10;
             int_12 = (int)num11;
             float_0 = (float)num3;
@@ -680,15 +680,15 @@ namespace DistantWorlds.Controls
         {
             double num = Math.Min(8.0, Math.Max(0.5, Math.Sqrt(Math.Max(0.5, fighterWeapon_0.Power)) / 2.5));
             double num2 = Math.Min(3.0, Math.Max(0.7, Math.Sqrt(Math.Max(0.5, fighterWeapon_0.Power)) / 3.0));
-            num2 /= main_0.double_0;
-            num /= main_0.double_0;
+            num2 /= main_0._zoomFactor;
+            num /= main_0._zoomFactor;
             double num3 = (double)fighterWeapon_0.Heading * -1.0;
             double num4 = fighterWeapon_0.X;
             double num5 = fighterWeapon_0.Y;
             int num6 = (int)((double)bitmap_7.Width * num);
             int num7 = (int)((double)bitmap_7.Height * num2);
             double num8 = galaxy_0.CalculateDistance(fighter_0.Xpos, fighter_0.Ypos, fighterWeapon_0.X, fighterWeapon_0.Y);
-            num8 /= main_0.double_0;
+            num8 /= main_0._zoomFactor;
             if (num8 < (double)num6)
             {
                 num6 = (int)num8;
@@ -714,8 +714,8 @@ namespace DistantWorlds.Controls
                 graphics.DrawImage(bitmap_7, destRect, srcRect, GraphicsUnit.Pixel);
             }
             bitmap = method_218(bitmap, (float)num3, GraphicsQuality.Medium);
-            double num13 = (num4 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2);
-            double num14 = (num5 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2);
+            double num13 = (num4 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2);
+            double num14 = (num5 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2);
             int_11 = (int)(num13 - (double)bitmap.Width / 2.0);
             int_12 = (int)(num14 - (double)bitmap.Height / 2.0);
             Math.Cos((double)fighterWeapon_0.Heading + Math.PI);
@@ -731,8 +731,8 @@ namespace DistantWorlds.Controls
             double num = galaxy_0.CalculateDistance(stellarObject_0.Xpos, stellarObject_0.Ypos, target.Xpos, target.Ypos);
             double num2 = num / (double)bitmap_7.Width;
             double num3 = 1.0;
-            num2 /= main_0.double_0;
-            num3 /= main_0.double_0;
+            num2 /= main_0._zoomFactor;
+            num3 /= main_0._zoomFactor;
             int num4 = Math.Max(1, (int)((double)bitmap_7.Width * num2));
             int num5 = Math.Max(1, (int)((double)bitmap_7.Height * num3));
             System.Drawing.Rectangle srcRect = new System.Drawing.Rectangle(0, 0, bitmap_7.Width, bitmap_7.Height);
@@ -747,8 +747,8 @@ namespace DistantWorlds.Controls
             bitmap = method_218(bitmap, (float)num6, GraphicsQuality.Medium);
             double num7 = Math.Min(stellarObject_0.Xpos, target.Xpos);
             double num8 = Math.Min(stellarObject_0.Ypos, target.Ypos);
-            double num9 = (num7 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2);
-            double num10 = (num8 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2);
+            double num9 = (num7 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2);
+            double num10 = (num8 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2);
             int_11 = (int)num9;
             int_12 = (int)num10;
             return bitmap;
@@ -780,7 +780,7 @@ namespace DistantWorlds.Controls
         private void method_161(Texture2D texture2D_61, StellarObject stellarObject_0, Weapon weapon_0, double double_15, double double_16, out int int_11, out int int_12, out float float_0, out float float_1, out float float_2, bool bool_13)
         {
             double num = double_15 / (double)texture2D_61.Height;
-            num /= main_0.double_0;
+            num /= main_0._zoomFactor;
             double num2 = num;
             double num3 = num;
             double num4 = weapon_0.Heading;
@@ -789,15 +789,15 @@ namespace DistantWorlds.Controls
             if (!bool_13)
             {
                 double num7 = galaxy_0.CalculateDistance(stellarObject_0.Xpos, stellarObject_0.Ypos, weapon_0.X, weapon_0.Y);
-                num7 /= main_0.double_0;
+                num7 /= main_0._zoomFactor;
                 if (num7 < double_15)
                 {
                     double num8 = double_15 / num7;
                     num2 /= num8;
                 }
             }
-            double num9 = (num5 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2);
-            double num10 = (num6 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2);
+            double num9 = (num5 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2);
+            double num10 = (num6 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2);
             int_11 = (int)num9;
             int_12 = (int)num10;
             float_0 = (float)num2;
@@ -814,8 +814,8 @@ namespace DistantWorlds.Controls
         {
             double num = Math.Min(8.0, Math.Max(0.5, Math.Sqrt(Math.Max(0.5, weapon_0.Power)) / 2.5));
             double num2 = Math.Min(3.0, Math.Max(0.7, Math.Sqrt(Math.Max(0.5, weapon_0.Power)) / 3.0));
-            num2 /= main_0.double_0;
-            num /= main_0.double_0;
+            num2 /= main_0._zoomFactor;
+            num /= main_0._zoomFactor;
             if (weapon_0.Component.Type == ComponentType.WeaponRailGun)
             {
                 num2 /= 2.5;
@@ -839,7 +839,7 @@ namespace DistantWorlds.Controls
             if (!bool_13)
             {
                 double num8 = galaxy_0.CalculateDistance(stellarObject_0.Xpos, stellarObject_0.Ypos, weapon_0.X, weapon_0.Y);
-                num8 /= main_0.double_0;
+                num8 /= main_0._zoomFactor;
                 if (num8 < (double)num6)
                 {
                     num6 = (int)num8;
@@ -866,8 +866,8 @@ namespace DistantWorlds.Controls
                 graphics.DrawImage(bitmap_7, destRect, srcRect, GraphicsUnit.Pixel);
             }
             bitmap = method_218(bitmap, (float)num3, GraphicsQuality.Medium);
-            double num13 = (num4 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2);
-            double num14 = (num5 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2);
+            double num13 = (num4 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2);
+            double num14 = (num5 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2);
             int_11 = (int)(num13 - (double)bitmap.Width / 2.0);
             int_12 = (int)(num14 - (double)bitmap.Height / 2.0);
             return bitmap;
@@ -886,7 +886,7 @@ namespace DistantWorlds.Controls
                 {
                     double double_ = 0.0;
                     double double_2 = 0.0;
-                    method_90(int_11, int_12, main_0.double_0, out double_, out double_2);
+                    method_90(int_11, int_12, main_0._zoomFactor, out double_, out double_2);
                     fighter_0.Weapons[i].SoundEffectPlayed = true;
                     main_0.method_0(main_0.EffectsPlayer.ResolveFighterWeapon(fighter_0.Specification.WeaponSoundEffectFilename, fighter_0.Weapons[i].Type, double_, double_2));
                 }
@@ -941,15 +941,15 @@ namespace DistantWorlds.Controls
                         }
                     case ComponentCategoryType.WeaponTorpedo:
                         {
-                            float num4 = (float)(((double)fighterWeapon.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);
-                            float num5 = (float)(((double)fighterWeapon.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0) + (float)(base.Height / 2);
+                            float num4 = (float)(((double)fighterWeapon.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor) + (float)(base.Width / 2);
+                            float num5 = (float)(((double)fighterWeapon.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor) + (float)(base.Height / 2);
                             int num6 = -1;
                             double num7 = 0.0;
                             double num8 = fighterWeapon.Power;
                             double num9 = -1000.0;
                             float val = (float)(num8 / 9.0) + 5f;
                             val = Math.Min(val, 18f);
-                            float num10 = val / (float)main_0.double_0;
+                            float num10 = val / (float)main_0._zoomFactor;
                             if (num10 < 1f)
                             {
                                 num10 = 1f;
@@ -1020,7 +1020,7 @@ namespace DistantWorlds.Controls
                 {
                     double double_ = 0.0;
                     double double_2 = 0.0;
-                    method_90(int_11, int_12, main_0.double_0, out double_, out double_2);
+                    method_90(int_11, int_12, main_0._zoomFactor, out double_, out double_2);
                     fighter_0.Weapons[i].SoundEffectPlayed = true;
                     main_0.method_0(main_0.EffectsPlayer.ResolveFighterWeapon(fighter_0.Specification.WeaponSoundEffectFilename, fighter_0.Weapons[i].Type, double_, double_2));
                 }
@@ -1065,8 +1065,8 @@ namespace DistantWorlds.Controls
                         }
                     case ComponentCategoryType.WeaponTorpedo:
                         {
-                            float num4 = (float)(((double)fighterWeapon.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);
-                            float num5 = (float)(((double)fighterWeapon.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0) + (float)(base.Height / 2);
+                            float num4 = (float)(((double)fighterWeapon.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor) + (float)(base.Width / 2);
+                            float num5 = (float)(((double)fighterWeapon.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor) + (float)(base.Height / 2);
                             int num6 = -1;
                             double num7 = 0.0;
                             double num8 = fighterWeapon.Power;
@@ -1074,7 +1074,7 @@ namespace DistantWorlds.Controls
                             float num10 = (float)(num8 / 0.75) + 5f;
                             num10 = ((fighterWeapon.Type != ComponentType.WeaponMissile) ? ((float)(num8 / 4.0) + 7f) : ((float)(num8 / 0.6) + 5f));
                             num10 = Math.Min(num10, 18f);
-                            float num11 = num10 / (float)main_0.double_0;
+                            float num11 = num10 / (float)main_0._zoomFactor;
                             if (num11 < 1f)
                             {
                                 num11 = 1f;
@@ -1157,7 +1157,7 @@ namespace DistantWorlds.Controls
             {
                 double double_ = 0.0;
                 double double_2 = 0.0;
-                method_90(int_11, int_12, main_0.double_0, out double_, out double_2);
+                method_90(int_11, int_12, main_0._zoomFactor, out double_, out double_2);
                 weapon_0.SoundEffectPlayed = true;
                 main_0.method_0(main_0.EffectsPlayer.ResolveWeapon(weapon_0.Component, double_, double_2));
             }
@@ -1211,8 +1211,8 @@ namespace DistantWorlds.Controls
                 case ComponentType.WeaponTorpedo:
                 case ComponentType.WeaponMissile:
                     {
-                        float num4 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);
-                        float num5 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0) + (float)(base.Height / 2);
+                        float num4 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor) + (float)(base.Width / 2);
+                        float num5 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor) + (float)(base.Height / 2);
                         int num11 = -1;
                         double num12 = 0.0;
                         double num13 = weapon_0.Power;
@@ -1246,7 +1246,7 @@ namespace DistantWorlds.Controls
                         }
                         float val = (float)(num13 / 7.0) + 7f;
                         val = Math.Min(val, 18f);
-                        float num9 = val / (float)main_0.double_0;
+                        float num9 = val / (float)main_0._zoomFactor;
                         if (num9 < 1f)
                         {
                             num9 = 1f;
@@ -1336,12 +1336,12 @@ namespace DistantWorlds.Controls
                             if (num19 < (double)weapon_0.Range * 1.2)
                             {
                                 method_177(graphics_0);
-                                if (main_0.double_0 < 2.0)
+                                if (main_0._zoomFactor < 2.0)
                                 {
                                     pen_7.Width = 3f;
                                     pen_8.Width = 1f;
                                 }
-                                else if (main_0.double_0 < 5.0)
+                                else if (main_0._zoomFactor < 5.0)
                                 {
                                     pen_7.Width = 2f;
                                     pen_8.Width = 1f;
@@ -1351,8 +1351,8 @@ namespace DistantWorlds.Controls
                                     pen_7.Width = 1f;
                                     pen_8.Width = 0f;
                                 }
-                                int x = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                                int y = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                                int x = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                                int y = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                                 double num20 = weapon_0.HeadingMissFactor;
                                 if (!weapon_0.WillHitTarget)
                                 {
@@ -1360,8 +1360,8 @@ namespace DistantWorlds.Controls
                                 }
                                 double num21 = weapon_0.X;
                                 double num22 = weapon_0.Y;
-                                int x2 = (int)((num21 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                                int y2 = (int)((num22 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                                int x2 = (int)((num21 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                                int y2 = (int)((num22 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                                 graphics_0.DrawLine(pen_7, x, y, x2, y2);
                                 graphics_0.DrawLine(pen_8, x, y, x2, y2);
                                 if (weapon_0.DistanceTravelled <= 3f && weapon_0.WillHitTarget && target is BuiltObject)
@@ -1386,12 +1386,12 @@ namespace DistantWorlds.Controls
                                 break;
                             }
                             method_177(graphics_0);
-                            if (main_0.double_0 < 2.0)
+                            if (main_0._zoomFactor < 2.0)
                             {
                                 pen_5.Width = 3f;
                                 pen_6.Width = 1f;
                             }
-                            else if (main_0.double_0 < 5.0)
+                            else if (main_0._zoomFactor < 5.0)
                             {
                                 pen_5.Width = 2f;
                                 pen_6.Width = 1f;
@@ -1401,8 +1401,8 @@ namespace DistantWorlds.Controls
                                 pen_5.Width = 1f;
                                 pen_6.Width = 0f;
                             }
-                            int x3 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                            int y3 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                            int x3 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                            int y3 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                             double num24 = weapon_0.HeadingMissFactor;
                             if (!weapon_0.WillHitTarget)
                             {
@@ -1410,8 +1410,8 @@ namespace DistantWorlds.Controls
                             }
                             double num25 = target2.Xpos + num24 * num23;
                             double num26 = target2.Ypos + num24 * num23;
-                            int x4 = (int)((num25 - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                            int y4 = (int)((num26 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                            int x4 = (int)((num25 - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                            int y4 = (int)((num26 - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                             graphics_0.DrawLine(pen_5, x3, y3, x4, y4);
                             graphics_0.DrawLine(pen_6, x3, y3, x4, y4);
                             if (weapon_0.DistanceTravelled <= 3f && weapon_0.WillHitTarget && target2 is BuiltObject)
@@ -1481,9 +1481,9 @@ namespace DistantWorlds.Controls
                                 bitmap = main_0.edLqkLkgAx[3];
                                 break;
                         }
-                        float num4 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);
-                        float num5 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0) + (float)(base.Height / 2);
-                        float num6 = (float)((double)weapon_0.DistanceTravelled / main_0.double_0);
+                        float num4 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor) + (float)(base.Width / 2);
+                        float num5 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor) + (float)(base.Height / 2);
+                        float num6 = (float)((double)weapon_0.DistanceTravelled / main_0._zoomFactor);
                         float num7 = num5 - num6;
                         float num8 = num4 - num6;
                         float num9 = (float)((double)num6 * 2.0);
@@ -1516,7 +1516,7 @@ namespace DistantWorlds.Controls
             {
                 double double_ = 0.0;
                 double double_2 = 0.0;
-                method_90(int_11, int_12, main_0.double_0, out double_, out double_2);
+                method_90(int_11, int_12, main_0._zoomFactor, out double_, out double_2);
                 weapon_0.SoundEffectPlayed = true;
                 main_0.method_0(main_0.EffectsPlayer.ResolveWeapon(weapon_0.Component, double_, double_2));
             }
@@ -1587,8 +1587,8 @@ namespace DistantWorlds.Controls
                 case ComponentType.WeaponSuperTorpedo:
                 case ComponentType.WeaponSuperMissile:
                     {
-                        float num9 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);
-                        float num10 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0) + (float)(base.Height / 2);
+                        float num9 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor) + (float)(base.Width / 2);
+                        float num10 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor) + (float)(base.Height / 2);
                         int num43 = -1;
                         double num44 = 0.0;
                         double num45 = weapon_0.Power;
@@ -1639,7 +1639,7 @@ namespace DistantWorlds.Controls
                             num47 = (float)(num45 / 3.0) + 7f;
                         }
                         num47 = Math.Min(num47, val4);
-                        float num14 = num47 / (float)main_0.double_0;
+                        float num14 = num47 / (float)main_0._zoomFactor;
                         if (num14 < 1f)
                         {
                             num14 = 1f;
@@ -1697,24 +1697,24 @@ namespace DistantWorlds.Controls
                         }
                         val3 = Math.Max(0, Math.Min(255, val3));
                         int num37 = 5;
-                        num37 = ((main_0.double_0 < 2.0) ? 5 : ((!(main_0.double_0 < 5.0)) ? 1 : 3));
-                        int x3 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                        int y3 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
-                        int num38 = (int)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                        int num39 = (int)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                        num37 = ((main_0._zoomFactor < 2.0) ? 5 : ((!(main_0._zoomFactor < 5.0)) ? 1 : 3));
+                        int x3 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                        int y3 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
+                        int num38 = (int)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                        int num39 = (int)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                         int alpha = (int)((double)val3 * 0.6);
                         System.Drawing.Color color6 = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(alpha, 0, 176, 164), System.Drawing.Color.FromArgb(alpha, 0, 64, 56), dateTime_5);
                         XnaDrawingHelper.DrawLine(spriteBatch_2, x3, y3, num38, num39, color6, num37);
                         GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(alpha, 0, 255, 240), System.Drawing.Color.FromArgb(alpha, 0, 96, 88), dateTime_5);
                         XnaDrawingHelper.DrawLine(spriteBatch_2, x3, y3, num38, num39, color6, 1);
-                        int num40 = (int)((double)weapon_0.DamageLoss * 2.0 / main_0.double_0);
+                        int num40 = (int)((double)weapon_0.DamageLoss * 2.0 / main_0._zoomFactor);
                         int int_15 = num38 - num40 / 2;
                         int int_16 = num39 - num40 / 2;
                         System.Drawing.Color color_ = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(val3, 0, 0, 108), System.Drawing.Color.FromArgb(val3, 54, 0, 108), dateTime_5);
                         double num41 = (double)dateTime_5.Second + (double)dateTime_5.Millisecond / 1000.0;
                         double double_3 = Math.PI / 10.0 * (num41 % 20.0);
                         method_118(spriteBatch_2, int_15, int_16, num40, num40, texture2D_12[0], dateTime_5, double_3, color_);
-                        int num42 = (int)((double)weapon_0.BombardDamage * 2.0 / main_0.double_0);
+                        int num42 = (int)((double)weapon_0.BombardDamage * 2.0 / main_0._zoomFactor);
                         int int_17 = num38 - num42 / 2;
                         int int_18 = num39 - num42 / 2;
                         method_117(spriteBatch_2, int_17, int_18, num42, num42, texture2D_13, dateTime_5, 25, 0.0, 0.0, System.Drawing.Color.FromArgb(val3, 255, 255, 255));
@@ -1763,8 +1763,8 @@ namespace DistantWorlds.Controls
                             double num16 = galaxy_0.CalculateDistance(stellarObject_0.Xpos, stellarObject_0.Ypos, target.Xpos, target.Ypos);
                             if (num16 < (double)weapon_0.Range * 1.2)
                             {
-                                int num17 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                                int num18 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                                int num17 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                                int num18 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                                 double num19 = weapon_0.HeadingMissFactor;
                                 if (!weapon_0.WillHitTarget)
                                 {
@@ -1773,8 +1773,8 @@ namespace DistantWorlds.Controls
                                 float firingAngle = (float)Galaxy.DetermineAngle(stellarObject_0.Xpos, stellarObject_0.Ypos, weapon_0.X, weapon_0.Y);
                                 _ = base.Width / 2;
                                 _ = base.Height / 2;
-                                float num20 = (float)(num16 / main_0.double_0 / (double)texture2D2.Width);
-                                float num21 = (float)(1.0 / main_0.double_0);
+                                float num20 = (float)(num16 / main_0._zoomFactor / (double)texture2D2.Width);
+                                float num21 = (float)(1.0 / main_0._zoomFactor);
                                 SizeF scaleFactor = new SizeF(num20, num21);
                                 System.Drawing.Color color3 = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(144, 255, 255, 255), System.Drawing.Color.FromArgb(255, 255, 255, 255), dateTime_5);
                                 XnaDrawingHelper.DrawTextureStretchedBeam(spriteBatch_2, texture2D2, num17, num18, firingAngle, scaleFactor, color3);
@@ -1791,8 +1791,8 @@ namespace DistantWorlds.Controls
                             double num22 = galaxy_0.CalculateDistance(stellarObject_0.Xpos, stellarObject_0.Ypos, target2.Xpos, target2.Ypos);
                             if (num22 < (double)weapon_0.Range * 1.2)
                             {
-                                int num23 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                                int num24 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                                int num23 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                                int num24 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                                 double num25 = weapon_0.HeadingMissFactor;
                                 if (!weapon_0.WillHitTarget)
                                 {
@@ -1801,8 +1801,8 @@ namespace DistantWorlds.Controls
                                 float firingAngle2 = (float)Galaxy.DetermineAngle(stellarObject_0.Xpos, stellarObject_0.Ypos, target2.Xpos, target2.Ypos);
                                 _ = base.Width / 2;
                                 _ = base.Height / 2;
-                                float num26 = (float)(num22 / main_0.double_0 / (double)texture2D2.Width);
-                                float num27 = (float)(1.0 / main_0.double_0);
+                                float num26 = (float)(num22 / main_0._zoomFactor / (double)texture2D2.Width);
+                                float num27 = (float)(1.0 / main_0._zoomFactor);
                                 SizeF scaleFactor2 = new SizeF(num26, num27);
                                 System.Drawing.Color color4 = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(144, 255, 255, 255), System.Drawing.Color.FromArgb(255, 255, 255, 255), dateTime_5);
                                 XnaDrawingHelper.DrawTextureStretchedBeam(spriteBatch_2, texture2D2, num23, num24, firingAngle2, scaleFactor2, color4);
@@ -1845,8 +1845,8 @@ namespace DistantWorlds.Controls
                         {
                             break;
                         }
-                        int num29 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                        int num30 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                        int num29 = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                        int num30 = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                         double num31 = weapon_0.HeadingMissFactor;
                         if (!weapon_0.WillHitTarget)
                         {
@@ -1855,8 +1855,8 @@ namespace DistantWorlds.Controls
                         float firingAngle3 = (float)Galaxy.DetermineAngle(stellarObject_0.Xpos, stellarObject_0.Ypos, target3.Xpos, target3.Ypos);
                         _ = base.Width / 2;
                         _ = base.Height / 2;
-                        float num32 = (float)(num28 / main_0.double_0 / (double)texture2D2.Width);
-                        float num33 = (float)(1.0 / main_0.double_0);
+                        float num32 = (float)(num28 / main_0._zoomFactor / (double)texture2D2.Width);
+                        float num33 = (float)(1.0 / main_0._zoomFactor);
                         SizeF scaleFactor3 = new SizeF(num32, num33);
                         System.Drawing.Color color5 = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(144, 255, 255, 255), System.Drawing.Color.FromArgb(255, 255, 255, 255), dateTime_5);
                         XnaDrawingHelper.DrawTextureStretchedBeam(spriteBatch_2, texture2D2, num29, num30, firingAngle3, scaleFactor3, color5);
@@ -1902,18 +1902,18 @@ namespace DistantWorlds.Controls
                         }
                         val = Math.Max(0, Math.Min(255, val));
                         int num8 = 5;
-                        num8 = ((main_0.double_0 < 2.0) ? 5 : ((!(main_0.double_0 < 5.0)) ? 1 : 3));
-                        int x = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                        int y = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
-                        int x2 = (int)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0 + (double)(base.Width / 2));
-                        int y2 = (int)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0 + (double)(base.Height / 2));
+                        num8 = ((main_0._zoomFactor < 2.0) ? 5 : ((!(main_0._zoomFactor < 5.0)) ? 1 : 3));
+                        int x = (int)((stellarObject_0.Xpos - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                        int y = (int)((stellarObject_0.Ypos - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
+                        int x2 = (int)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor + (double)(base.Width / 2));
+                        int y2 = (int)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor + (double)(base.Height / 2));
                         System.Drawing.Color color2 = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(val, 144, 0, 176), System.Drawing.Color.FromArgb(val, 48, 0, 64), dateTime_5);
                         XnaDrawingHelper.DrawLine(spriteBatch_2, x, y, x2, y2, color2, num8);
                         GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(val, 232, 0, 255), System.Drawing.Color.FromArgb(val, 80, 0, 96), dateTime_5);
                         XnaDrawingHelper.DrawLine(spriteBatch_2, x, y, x2, y2, color2, 1);
-                        float num9 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);
-                        float num10 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0.double_0) + (float)(base.Height / 2);
-                        float num11 = (float)((double)weapon_0.DistanceTravelled / main_0.double_0);
+                        float num9 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0._zoomFactor) + (float)(base.Width / 2);
+                        float num10 = (float)((weapon_0.Y - (double)(main_0.int_14 + main_0.vhadzRiecM)) / main_0._zoomFactor) + (float)(base.Height / 2);
+                        float num11 = (float)((double)weapon_0.DistanceTravelled / main_0._zoomFactor);
                         float num12 = num10 - num11;
                         float num13 = num9 - num11;
                         float num14 = (float)((double)num11 * 2.0);
@@ -1939,7 +1939,7 @@ namespace DistantWorlds.Controls
                 }
                 num = ((num2 <= 1000) ? ((double)Math.Abs(1000 - num2) / 1000.0) : ((double)(num2 - 1000) / 1000.0));
                 float num3 = 0.07f + (float)(num / 35.0);
-                int num4 = (int)(26.0 / main_0.double_0);
+                int num4 = (int)(26.0 / main_0._zoomFactor);
                 int_11 -= num4;
                 int_12 -= num4;
                 int_13 += num4 * 2;
@@ -1965,7 +1965,7 @@ namespace DistantWorlds.Controls
                 }
                 num = ((num2 <= 1000) ? ((double)Math.Abs(1000 - num2) / 1000.0) : ((double)(num2 - 1000) / 1000.0));
                 float num3 = 0.6f + (float)(num * 0.20000000298023224);
-                int num4 = (int)(26.0 / main_0.double_0);
+                int num4 = (int)(26.0 / main_0._zoomFactor);
                 int_11 -= num4;
                 int_12 -= num4;
                 int_13 += num4 * 2;
@@ -2113,8 +2113,8 @@ namespace DistantWorlds.Controls
             }
             int num3 = width;
             int num4 = height;
-            num3 = (int)((double)num3 / main_0.double_0);
-            num4 = (int)((double)num4 / main_0.double_0);
+            num3 = (int)((double)num3 / main_0._zoomFactor);
+            num4 = (int)((double)num4 / main_0._zoomFactor);
             if (x + num3 > base.Width)
             {
                 num3 = base.Width;
@@ -2167,7 +2167,7 @@ namespace DistantWorlds.Controls
             if (flag && builtObject.Empire != null)
             {
                 result = builtObject.Empire.MainColor;
-                double val = Math.Max(0.6, main_0.double_0 / 3.0);
+                double val = Math.Max(0.6, main_0._zoomFactor / 3.0);
                 val = Math.Min(1.0, val);
                 if (builtObject.Empire.PirateEmpireBaseHabitat != null && builtObject.Empire.MainColor == System.Drawing.Color.FromArgb(1, 1, 1))
                 {
@@ -2180,13 +2180,15 @@ namespace DistantWorlds.Controls
 
         public void DrawShipSymbol(Graphics graphics, BuiltObject builtObject, System.Drawing.Color color, float x, float y, float width, float height, float originalWidth, float originalHeight, bool fillInterior, double zoomFactor)
         {
-            Pen pen = new Pen(color, 2f);
-            SolidBrush solidBrush = new SolidBrush(color);
+            Pen pen;
+            using SolidBrush solidBrush = new SolidBrush(color);
             if (fillInterior)
             {
                 System.Drawing.Color color2 = method_226(color, 64);
                 pen = new Pen(color2, 2f);
             }
+            else
+            { pen = new Pen(color, 2f); }
             if (zoomFactor <= 50.0 && builtObject.Owner == null && builtObject.Empire != galaxy_0.IndependentEmpire && builtObject.Empire != null)
             {
                 pen.DashStyle = DashStyle.Dot;
@@ -2651,8 +2653,8 @@ namespace DistantWorlds.Controls
             {
                 int explosionSize = explosion.ExplosionSize;
                 int num = explosionSize;
-                int int_ = (int)((double)((int)(habitat_1.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0.double_0) + base.Width / 2;
-                int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0.double_0) + base.Height / 2;
+                int int_ = (int)((double)((int)(habitat_1.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0._zoomFactor) + base.Width / 2;
+                int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
                 Bitmap bitmap = main_0.bitmap_19[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
@@ -2672,7 +2674,7 @@ namespace DistantWorlds.Controls
                 {
                     double double_16 = 0.0;
                     double double_17 = 0.0;
-                    method_90(int_, int_2, main_0.double_0, out double_16, out double_17);
+                    method_90(int_, int_2, main_0._zoomFactor, out double_16, out double_17);
                     main_0.method_0(main_0.EffectsPlayer.ResolveExplosion(explosion.ExplosionSize, double_16, double_17));
                     explosion.ExplosionSoundPlayed = true;
                     if (explosion.ExplosionSize > 150)
@@ -2698,8 +2700,8 @@ namespace DistantWorlds.Controls
             {
                 int explosionSize = explosion.ExplosionSize;
                 int num = explosionSize;
-                int int_ = (int)((double)((int)(habitat_1.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0.double_0) + base.Width / 2;
-                int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0.double_0) + base.Height / 2;
+                int int_ = (int)((double)((int)(habitat_1.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0._zoomFactor) + base.Width / 2;
+                int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
                 Texture2D texture = texture2D_8[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
@@ -2710,7 +2712,7 @@ namespace DistantWorlds.Controls
                 {
                     double double_16 = 0.0;
                     double double_17 = 0.0;
-                    method_90(int_, int_2, main_0.double_0, out double_16, out double_17);
+                    method_90(int_, int_2, main_0._zoomFactor, out double_16, out double_17);
                     main_0.method_0(main_0.EffectsPlayer.ResolveExplosion(explosion.ExplosionSize, double_16, double_17));
                     explosion.ExplosionSoundPlayed = true;
                     if (explosion.ExplosionSize > 150)
@@ -2741,8 +2743,8 @@ namespace DistantWorlds.Controls
             {
                 int explosionSize = explosion.ExplosionSize;
                 int num = explosionSize;
-                int int_ = (int)((double)((int)(stellarObject_0.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0.double_0) + base.Width / 2;
-                int int_2 = (int)((double)((int)(stellarObject_0.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0.double_0) + base.Height / 2;
+                int int_ = (int)((double)((int)(stellarObject_0.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0._zoomFactor) + base.Width / 2;
+                int int_2 = (int)((double)((int)(stellarObject_0.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
                 Bitmap bitmap = main_0.bitmap_19[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
@@ -2762,7 +2764,7 @@ namespace DistantWorlds.Controls
                 {
                     double double_16 = 0.0;
                     double double_17 = 0.0;
-                    method_90(int_, int_2, main_0.double_0, out double_16, out double_17);
+                    method_90(int_, int_2, main_0._zoomFactor, out double_16, out double_17);
                     main_0.method_0(main_0.EffectsPlayer.ResolveExplosion(explosion.ExplosionSize, double_16, double_17));
                     explosion.ExplosionSoundPlayed = true;
                     if (explosion.ExplosionSize > 150)
@@ -2794,8 +2796,8 @@ namespace DistantWorlds.Controls
             {
                 int explosionSize = explosion.ExplosionSize;
                 int num = explosionSize;
-                int int_ = (int)((double)((int)(stellarObject_0.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0.double_0) + base.Width / 2;
-                int int_2 = (int)((double)((int)(stellarObject_0.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0.double_0) + base.Height / 2;
+                int int_ = (int)((double)((int)(stellarObject_0.Xpos + (double)explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0._zoomFactor) + base.Width / 2;
+                int int_2 = (int)((double)((int)(stellarObject_0.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
                 Texture2D texture = texture2D_8[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
@@ -2806,7 +2808,7 @@ namespace DistantWorlds.Controls
                 {
                     double double_16 = 0.0;
                     double double_17 = 0.0;
-                    method_90(int_, int_2, main_0.double_0, out double_16, out double_17);
+                    method_90(int_, int_2, main_0._zoomFactor, out double_16, out double_17);
                     main_0.method_0(main_0.EffectsPlayer.ResolveExplosion(explosion.ExplosionSize, double_16, double_17));
                     explosion.ExplosionSoundPlayed = true;
                     if (explosion.ExplosionSize > 150)
@@ -2827,8 +2829,8 @@ namespace DistantWorlds.Controls
             }
             int explosionSize = habitat_1.Explosion.ExplosionSize;
             int num = explosionSize;
-            int int_ = (int)((double)((int)(habitat_1.Xpos + (double)habitat_1.Explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0.double_0) + base.Width / 2;
-            int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)habitat_1.Explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0.double_0) + base.Height / 2;
+            int int_ = (int)((double)((int)(habitat_1.Xpos + (double)habitat_1.Explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0._zoomFactor) + base.Width / 2;
+            int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)habitat_1.Explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
             explosionSize = (int)((double)explosionSize / double_15);
             num = (int)((double)num / double_15);
             Bitmap bitmap = null;
@@ -2843,7 +2845,7 @@ namespace DistantWorlds.Controls
             {
                 double double_16 = 0.0;
                 double double_17 = 0.0;
-                method_90(int_, int_2, main_0.double_0, out double_16, out double_17);
+                method_90(int_, int_2, main_0._zoomFactor, out double_16, out double_17);
                 main_0.method_0(main_0.EffectsPlayer.ResolvePlanetExplosion(habitat_1.Explosion.ExplosionSize, double_16, double_17));
                 habitat_1.Explosion.ExplosionSoundPlayed = true;
                 if (habitat_1.Explosion.ExplosionSize > 100)
@@ -2861,8 +2863,8 @@ namespace DistantWorlds.Controls
             }
             int explosionSize = habitat_1.Explosion.ExplosionSize;
             int num = explosionSize;
-            int int_ = (int)((double)((int)(habitat_1.Xpos + (double)habitat_1.Explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0.double_0) + base.Width / 2;
-            int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)habitat_1.Explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0.double_0) + base.Height / 2;
+            int int_ = (int)((double)((int)(habitat_1.Xpos + (double)habitat_1.Explosion.ExplosionOffsetX) - (main_0.int_13 + main_0.int_21 + explosionSize / 2)) / main_0._zoomFactor) + base.Width / 2;
+            int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)habitat_1.Explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
             explosionSize = (int)((double)explosionSize / double_15);
             num = (int)((double)num / double_15);
             Texture2D texture2D = null;
@@ -2887,7 +2889,7 @@ namespace DistantWorlds.Controls
             {
                 double double_16 = 0.0;
                 double double_17 = 0.0;
-                method_90(int_, int_2, main_0.double_0, out double_16, out double_17);
+                method_90(int_, int_2, main_0._zoomFactor, out double_16, out double_17);
                 main_0.method_0(main_0.EffectsPlayer.ResolvePlanetExplosion(habitat_1.Explosion.ExplosionSize, double_16, double_17));
                 habitat_1.Explosion.ExplosionSoundPlayed = true;
                 if (habitat_1.Explosion.ExplosionSize > 100)
@@ -2921,8 +2923,8 @@ namespace DistantWorlds.Controls
         {
             int num = 24;
             int num2 = 15;
-            num = (int)(24.0 / main_0.double_0);
-            num2 = (int)(15.0 / main_0.double_0);
+            num = (int)(24.0 / main_0._zoomFactor);
+            num2 = (int)(15.0 / main_0._zoomFactor);
             if (num < 15)
             {
                 num = 15;
@@ -3067,7 +3069,7 @@ namespace DistantWorlds.Controls
         private void method_211(float float_0, float float_1, float float_2, float float_3, Graphics graphics_0)
         {
             method_213();
-            Pen pen = new Pen(color_5, 5f);
+            using Pen pen = new Pen(color_5, 5f);
             pen.EndCap = LineCap.Round;
             pen.StartCap = LineCap.Round;
             double num = 0.0;
@@ -3120,7 +3122,7 @@ namespace DistantWorlds.Controls
             graphics_0.DrawArc(pen, rect, num5, 70f);
             graphics_0.DrawArc(pen, rect, num6, 70f);
             graphics_0.DrawArc(pen, rect, num7, 70f);
-            Pen pen2 = new Pen(color_6, 2f);
+            using Pen pen2 = new Pen(color_6, 2f);
             pen2.EndCap = LineCap.Round;
             pen2.StartCap = LineCap.Round;
             graphics_0.DrawArc(pen2, rect, num4, 70f);
@@ -3412,7 +3414,7 @@ namespace DistantWorlds.Controls
             for (int i = 0; i < galaxy_0.PlayerEmpire.LocationHints.Count; i++)
             {
                 System.Drawing.Point point = galaxy_0.PlayerEmpire.LocationHints[i];
-                method_228(graphics_0, main_0.double_0, point.X, point.Y, main_0.int_13, main_0.int_14, int_11, int_12, int_13, int_14);
+                method_228(graphics_0, main_0._zoomFactor, point.X, point.Y, main_0.int_13, main_0.int_14, int_11, int_12, int_13, int_14);
             }
             dateTime_4 = now;
         }
@@ -3450,7 +3452,7 @@ namespace DistantWorlds.Controls
             for (int i = 0; i < galaxy_0.PlayerEmpire.LocationHints.Count; i++)
             {
                 System.Drawing.Point point = galaxy_0.PlayerEmpire.LocationHints[i];
-                method_230(spriteBatch_2, main_0.double_0, point.X, point.Y, main_0.int_13, main_0.int_14, int_11, int_12, int_13, int_14);
+                method_230(spriteBatch_2, main_0._zoomFactor, point.X, point.Y, main_0.int_13, main_0.int_14, int_11, int_12, int_13, int_14);
             }
             dateTime_4 = now;
         }
@@ -3924,6 +3926,7 @@ namespace DistantWorlds.Controls
         {
             System.Drawing.Color color = System.Drawing.Color.FromArgb(96, 255, 0, 64);
             System.Drawing.Color color2 = System.Drawing.Color.FromArgb(96, 64, 0, 255);
+            HashSet<(double x, double y)> posturePoints = new HashSet<(double x, double y)>();
             for (int i = 0; i < empire_0.ShipGroups.Count; i++)
             {
                 ShipGroup shipGroup = empire_0.ShipGroups[i];
@@ -3944,26 +3947,41 @@ namespace DistantWorlds.Controls
                     }
                     float num2 = (float)((shipGroup.AttackPoint.Xpos - (double)int_13) / double_15);
                     float num3 = (float)((shipGroup.AttackPoint.Ypos - (double)int_14) / double_15);
-                    if (num > 0f && num2 + num > 0f && num2 - num < (float)int_11 && num3 + num > 0f && num3 - num < (float)int_12)
+                    var point = (shipGroup.AttackPoint.Xpos, shipGroup.AttackPoint.Ypos);
+                    if (!posturePoints.Contains(point) && num > 0f && num2 + num > 0f && num2 - num < (float)int_11 && num3 + num > 0f && num3 - num < (float)int_12)
                     {
                         RectangleF rectangleF = new RectangleF(num2 - num, num3 - num, num * 2f, num * 2f);
                         System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle((int)rectangleF.X, (int)rectangleF.Y, (int)rectangleF.Width, (int)rectangleF.Height);
                         XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D_17, rectangle, 0f, color);
                         XnaDrawingHelper.DrawCircle(spriteBatch_2, rectangle, 100, color, 1);
+                        posturePoints.Add(point);
                     }
                     if (shipGroup.GatherPoint != null)
                     {
+                        var pointG = (shipGroup.AttackPoint.Xpos, shipGroup.AttackPoint.Ypos);
+                        if(posturePoints.Contains(pointG))
+                            continue;
+                        // View rectangle in screen coordinates (adjust to your viewport size)
+                        int viewW = 0, viewH = 0;
+                        main_0.GetMouseWorldCoorinates(ref viewW, ref viewH);
                         float x = (float)((shipGroup.GatherPoint.Xpos - (double)int_13) / double_15);
                         float y = (float)((shipGroup.GatherPoint.Ypos - (double)int_14) / double_15);
-                        using (new Pen(color))
+                        //todo finish cliping of lines, get main view coord to clip with
+                        //if (Math.Max(x, num2) < 0 || Math.Min(x, num2) > viewW || Math.Max(y, num3) < 0 || Math.Min(y, num3) > viewH)
+                        //{ continue; }
+                        if (ClipLine(ref x, ref y, ref num2, ref num3, int_13, int_14, (float)(int_13 + this.Width * double_0), (float)(int_14 + this.Height * double_0)))
                         {
                             XnaDrawingHelper.DrawLine(spriteBatch_2, x, y, num2, num3, color, 3, dashed: true, texture2D_35);
+                            posturePoints.Add(pointG);
                         }
                     }
                 }
-                else if (shipGroup.Posture == FleetPosture.Defend && shipGroup.GatherPoint != null)
+                else if ( shipGroup.Posture == FleetPosture.Defend && shipGroup.GatherPoint != null)
                 {
                     float num4 = 0f;
+                        var pointG = (shipGroup.GatherPoint.Xpos, shipGroup.GatherPoint.Ypos);
+                    if(posturePoints.Contains(pointG))
+                        continue;
                     if (shipGroup.PostureRangeSquared > 2250000.0 && shipGroup.PostureRangeSquared < 3.4028234663852886E+38)
                     {
                         num4 = (float)(Math.Sqrt(shipGroup.PostureRangeSquared) / double_15);
@@ -3976,9 +3994,99 @@ namespace DistantWorlds.Controls
                         System.Drawing.Rectangle rectangle2 = new System.Drawing.Rectangle((int)rectangleF2.X, (int)rectangleF2.Y, (int)rectangleF2.Width, (int)rectangleF2.Height);
                         XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D_17, rectangle2, 0f, color2);
                         XnaDrawingHelper.DrawCircle(spriteBatch_2, rectangle2, 100, color2, 1);
+                        posturePoints.Add(pointG);
                     }
                 }
             }
+        }
+        public static bool ClipLine(ref float x0, ref float y0, ref float x1, ref float y1,
+                            float xmin, float ymin, float xmax, float ymax)
+        {
+            float dx = x1 - x0;
+            float dy = y1 - y0;
+            float t0 = 0f, t1 = 1f;
+            float t;
+
+            // Left edge: p = -dx, q = x0 - xmin
+            if (dx == 0f)
+            {
+                if (x0 < xmin) return false;
+            }
+            else
+            {
+                t = (xmin - x0) / dx;
+                if (dx > 0f)
+                {
+                    if (t > t1) return false;
+                    if (t > t0) t0 = t;
+                }
+                else
+                {
+                    if (t < t0) return false;
+                    if (t < t1) t1 = t;
+                }
+            }
+
+            // Right edge: p = dx, q = xmax - x0
+            if (dx == 0f)
+            {
+                if (x0 > xmax) return false;
+            }
+            else
+            {
+                t = (xmax - x0) / dx;
+                if (dx > 0f)
+                {
+                    if (t < t0) return false;
+                    if (t < t1) t1 = t;
+                }
+                else
+                {
+                    if (t > t1) return false;
+                    if (t > t0) t0 = t;
+                }
+            }
+
+            // Top edge: p = -dy, q = y0 - ymin
+            if (dy == 0f)
+            {
+                if (y0 < ymin) return false;
+            }
+            else
+            {
+                t = (ymin - y0) / dy;
+                if (dy > 0f) { if (t > t1) return false; if (t > t0) t0 = t; }
+                else { if (t < t0) return false; if (t < t1) t1 = t; }
+            }
+
+            // Bottom edge: p = dy, q = ymax - y0
+            if (dy == 0f)
+            {
+                if (y0 > ymax) return false;
+            }
+            else
+            {
+                t = (ymax - y0) / dy;
+                if (dy > 0f)
+                {
+                    if (t < t0) return false;
+                    if (t < t1) t1 = t;
+                }
+                else
+                {
+                    if (t > t1) return false;
+                    if (t > t0) t0 = t;
+                }
+            }
+
+            if (t0 > t1) return false;
+
+            float nx0 = x0 + t0 * dx;
+            float ny0 = y0 + t0 * dy;
+            float nx1 = x0 + t1 * dx;
+            float ny1 = y0 + t1 * dy;
+            x0 = nx0; y0 = ny0; x1 = nx1; y1 = ny1;
+            return true;
         }
 
         private void method_248(int int_11, int int_12, int int_13, int int_14, double double_15, Graphics graphics_0, int int_15)
@@ -4035,7 +4143,7 @@ namespace DistantWorlds.Controls
                 flag19 = main_0.gameOptions_0.MapOverlayResearchLocations;
                 flag20 = main_0.gameOptions_0.MapOverlayLongRangeScanners;
             }
-            Pen pen = new Pen(System.Drawing.Color.FromArgb(int_15, 112, 112, 112), 1.5f);
+            using Pen pen = new Pen(System.Drawing.Color.FromArgb(int_15, 112, 112, 112), 1.5f);
             pen.DashStyle = DashStyle.Dash;
             int num = (int)((double)Galaxy.SizeX / double_15);
             double double_16 = (double)int_13 * double_15;
@@ -4046,10 +4154,12 @@ namespace DistantWorlds.Controls
             int int_19 = 0;
             method_225(int_11, int_12, double_16, double_17, ref int_16, ref int_17, ref int_18, ref int_19);
             double num2 = (double)num / (double)Galaxy.SectorMaxX;
-            SizeF sizeF = graphics_0.MeasureString("H", font_3, 200, StringFormat.GenericTypographic);
+            SizeF sizeF;
+            using (StringFormat format = StringFormat.GenericTypographic)
+            { sizeF = graphics_0.MeasureString("H", font_3, 200, format); }
             float num3 = (float)(num2 / 2.0 - (double)sizeF.Width / 2.0);
             float num4 = (float)(num2 / 2.0 - (double)sizeF.Height / 2.0);
-            SolidBrush solidBrush = new SolidBrush(main_0.color_7);
+            using SolidBrush solidBrush = new SolidBrush(main_0.color_7);
             int num5 = galaxy_0.ResolveSector(int_16, int_12).X;
             int num6 = galaxy_0.ResolveSector(int_17, int_12).X;
             int num7 = galaxy_0.ResolveSector(int_11, int_18).Y;
@@ -4174,10 +4284,10 @@ namespace DistantWorlds.Controls
                             System.Drawing.Rectangle rect = new System.Drawing.Rectangle(num28, num30, sensorLongRange * 2, sensorLongRange * 2);
                             if (rectangle.IntersectsWith(rect))
                             {
-                                float num32 = (float)(((double)num28 - (double)int_16) / main_0.double_0);
-                                float num33 = (float)(((double)num29 - (double)int_16) / main_0.double_0);
-                                float num34 = (float)(((double)num30 - (double)int_18) / main_0.double_0);
-                                float num35 = (float)(((double)num31 - (double)int_18) / main_0.double_0);
+                                float num32 = (float)(((double)num28 - (double)int_16) / main_0._zoomFactor);
+                                float num33 = (float)(((double)num29 - (double)int_16) / main_0._zoomFactor);
+                                float num34 = (float)(((double)num30 - (double)int_18) / main_0._zoomFactor);
+                                float num35 = (float)(((double)num31 - (double)int_18) / main_0._zoomFactor);
                                 RectangleF rectangleF = new RectangleF(num32, num34, num33 - num32, num35 - num34);
                                 rectangleF.Inflate(rectangleF.Width * 0.1f, rectangleF.Width * 0.1f);
                                 System.Drawing.Color white = System.Drawing.Color.White;
@@ -4334,8 +4444,8 @@ namespace DistantWorlds.Controls
                 {
                     continue;
                 }
-                Pen pen7 = method_268(empire, flag, systemInfo, int_15);
-                Brush brush = method_269(empire, flag, systemInfo, int_15);
+                using Pen pen7 = method_268(empire, flag, systemInfo, int_15);
+                using Brush brush = method_269(empire, flag, systemInfo, int_15);
                 int val4 = (int)((double)systemInfo.SystemStar.Diameter / (double_15 / 70.0));
                 val4 = Math.Min(Math.Max(8, val4), 25);
                 if (systemInfo.SystemStar.Type == HabitatType.SuperNova)
@@ -4549,7 +4659,9 @@ namespace DistantWorlds.Controls
                         {
                             graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0.bitmap_55.Width, main_0.bitmap_55.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3 + num57), (int)(num37 - (float)(font.Height - 1)), (int)num58, (int)num58), image: main_0.bitmap_55, srcUnit: GraphicsUnit.Pixel);
                         }
-                        float num61 = graphics_0.MeasureString(name, font, 300, StringFormat.GenericDefault).Width;
+                        float num61;
+                        using StringFormat format = StringFormat.GenericTypographic;
+                        num61 = graphics_0.MeasureString(name, font, 300, format).Width;
                         if (systemInfo.HasRuins)
                         {
                             float num62 = num36 + val3 + 1f + (float)num56 + num61;
@@ -4567,7 +4679,8 @@ namespace DistantWorlds.Controls
                             int num65 = (int)num37 + 1;
                             System.Drawing.Point point_2 = new System.Drawing.Point(num59 + 0, num65);
                             string string_ = systemInfo.DominantEmpire.TotalStrategicValue.ToString("0,K");
-                            int num66 = (int)graphics_0.MeasureString(string_, Font, 200, StringFormat.GenericTypographic).Width;
+                            SizeF sizeF3 = graphics_0.MeasureString(string_, Font, 200, format);
+                            int num66 = (int)sizeF3.Width;
                             method_266(graphics_0, string_, Font, point_2);
                             num64 = 0 + num66;
                             num64 += 10;
@@ -4575,7 +4688,8 @@ namespace DistantWorlds.Controls
                             num64 += main_0.bitmap_37.Width;
                             point_2 = new System.Drawing.Point(num59 + num64, num65);
                             string string_2 = systemInfo.DominantEmpire.ColonyCount.ToString();
-                            int num67 = (int)graphics_0.MeasureString(string_2, Font, 200, StringFormat.GenericTypographic).Width;
+                            SizeF sizeF4 = graphics_0.MeasureString(string_2, Font, 200, format);
+                            int num67 = (int)sizeF4.Width;
                             method_266(graphics_0, string_2, Font, point_2);
                             num64 += num67;
                             num64 += 8;
@@ -4587,7 +4701,8 @@ namespace DistantWorlds.Controls
                             {
                                 string_3 = "?";
                             }
-                            _ = graphics_0.MeasureString(string_3, Font, 200, StringFormat.GenericTypographic).Width;
+                            // using(StringFormat format = StringFormat.GenericTypographic)
+                            // {graphics_0.MeasureString(string_3, Font, 200, format);}
                             method_266(graphics_0, string_3, Font, point_2);
                         }
                     }
@@ -4674,7 +4789,7 @@ namespace DistantWorlds.Controls
                 brush.Dispose();
                 pen7.Dispose();
             }
-            if (main_0.double_0 > 70.0 && main_0.double_0 <= main_0.double_5)
+            if (main_0._zoomFactor > 70.0 && main_0._zoomFactor <= main_0.double_5)
             {
                 for (int num70 = 0; num70 < galaxy_0.GalaxyLocations.Count; num70++)
                 {
@@ -4687,7 +4802,9 @@ namespace DistantWorlds.Controls
                         {
                             Font font2 = font_0;
                             font2 = ((galaxyLocation.Type == GalaxyLocationType.NebulaCloud) ? ((double_15 > 4000.0) ? font_2 : ((!(double_15 > 1000.0)) ? font_1 : font_0)) : ((double_15 > 4000.0) ? font_3 : ((!(double_15 > 1000.0)) ? font_0 : font_2)));
-                            SizeF sizeF2 = graphics_0.MeasureString(galaxyLocation.Name, font2, 250, StringFormat.GenericTypographic);
+                            SizeF sizeF2;
+                            using (StringFormat format = StringFormat.GenericTypographic)
+                            { sizeF2 = graphics_0.MeasureString(galaxyLocation.Name, font2, 250, format); }
                             int num73 = num71 - (int)(sizeF2.Width / 2f);
                             int num74 = num72 - (int)(sizeF2.Height / 2f);
                             if (galaxyLocation.Type != GalaxyLocationType.NebulaCloud)
@@ -4713,7 +4830,7 @@ namespace DistantWorlds.Controls
             for (int num77 = 0; num77 < list_29.Count; num77++)
             {
                 EventPing eventPing = list_29[num77];
-                method_231(now, graphics_0, main_0.double_0, eventPing.Point.X, eventPing.Point.Y, main_0.int_13, main_0.int_14, int_16, int_17, int_18, int_19);
+                method_231(now, graphics_0, main_0._zoomFactor, eventPing.Point.X, eventPing.Point.Y, main_0.int_13, main_0.int_14, int_16, int_17, int_18, int_19);
             }
             dateTime_3 = now;
             method_227(graphics_0, int_16, int_17, int_18, int_19);
@@ -4734,7 +4851,7 @@ namespace DistantWorlds.Controls
                     empireList.Add(diplomaticRelation.OtherEmpire);
                 }
             }
-            if (main_0.double_0 <= main_0.double_5)
+            if (main_0._zoomFactor <= main_0.double_5)
             {
                 for (int num79 = num9; num79 <= num10; num79++)
                 {
@@ -4901,7 +5018,7 @@ namespace DistantWorlds.Controls
                             }
                             if (builtObject3.SubRole == BuiltObjectSubRole.Outpost || builtObject3.SubRole == BuiltObjectSubRole.SmallSpacePort || builtObject3.SubRole == BuiltObjectSubRole.MediumSpacePort || builtObject3.SubRole == BuiltObjectSubRole.LargeSpacePort)
                             {
-                                DrawShipSymbol(graphics_0, builtObject3, ResolveShipSymbolColor(builtObject3), num82 - num84 / 2, num83 - num84 / 2, num84, num84, num84, num84, fillInterior: true, main_0.double_0);
+                                DrawShipSymbol(graphics_0, builtObject3, ResolveShipSymbolColor(builtObject3), num82 - num84 / 2, num83 - num84 / 2, num84, num84, num84, num84, fillInterior: true, main_0._zoomFactor);
                                 if (main_0._Game.SelectedObject == builtObject3)
                                 {
                                     num84 = (int)((double)num84 * 1.6);
@@ -4921,7 +5038,7 @@ namespace DistantWorlds.Controls
                             {
                                 continue;
                             }
-                            DrawShipSymbol(graphics_0, builtObject3, ResolveShipSymbolColor(builtObject3), num82 - num84 / 2, num83 - num84 / 2, num84, num84, num84, num84, fillInterior: true, main_0.double_0);
+                            DrawShipSymbol(graphics_0, builtObject3, ResolveShipSymbolColor(builtObject3), num82 - num84 / 2, num83 - num84 / 2, num84, num84, num84, num84, fillInterior: true, main_0._zoomFactor);
                             if (main_0._Game.SelectedObject == builtObject3)
                             {
                                 num84 = (int)((double)num84 * 1.6);
@@ -5001,15 +5118,15 @@ namespace DistantWorlds.Controls
                 {
                     num92 = 12;
                 }
-                SolidBrush solidBrush2 = new SolidBrush(color);
+                using SolidBrush solidBrush2 = new SolidBrush(color);
                 if (empire != null)
                 {
                     if (flag2)
                     {
                         method_256(graphics_0, solidBrush2, empire, double_15, num92, int_13, int_14, int_16, int_17, int_18, int_19, empire);
                     }
-                    SolidBrush solidBrush3 = new SolidBrush(color2);
-                    SolidBrush solidBrush4 = new SolidBrush(color3);
+                    using SolidBrush solidBrush3 = new SolidBrush(color2);
+                    using SolidBrush solidBrush4 = new SolidBrush(color3);
                     for (int num93 = 0; num93 < galaxy_0.Empires.Count; num93++)
                     {
                         Empire empire5 = galaxy_0.Empires[num93];
@@ -5144,7 +5261,7 @@ namespace DistantWorlds.Controls
             Vector2 vector = spriteFont_0.MeasureString("H");
             float num6 = (float)(num5 / 2.0 - (double)vector.X / 2.0);
             float num7 = (float)(num5 / 2.0 - (double)vector.Y / 2.0);
-            SolidBrush solidBrush = new SolidBrush(main_0.color_7);
+            using SolidBrush solidBrush = new SolidBrush(main_0.color_7);
             int num8 = galaxy_0.ResolveSector(int_16, int_12).X;
             int num9 = galaxy_0.ResolveSector(int_17, int_12).X;
             int num10 = galaxy_0.ResolveSector(int_11, int_18).Y;
@@ -5264,8 +5381,7 @@ namespace DistantWorlds.Controls
                     }
                     if (systemInfo.DominantEmpire.Empire.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars.Count > 0)
                     {
-                        Habitat[] array = ListHelper.ToArrayThreadSafe(systemInfo.DominantEmpire.Empire.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars);
-                        foreach (Habitat habitat2 in array)
+                        foreach (Habitat habitat2 in systemInfo.DominantEmpire.Empire.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars.CloneThreadSafe())
                         {
                             if (habitatList.Contains(habitat2) || habitat2 == null)
                             {
@@ -5314,10 +5430,9 @@ namespace DistantWorlds.Controls
                             {
                                 continue;
                             }
-                            ListHelper.ToArrayThreadSafe(empire2.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars);
-                            for (int num31 = 0; num31 < empire2.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars.Count; num31++)
+                            foreach (var item in empire2.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars.CloneThreadSafe())
                             {
-                                Habitat habitat4 = empire2.SystemVisibility[systemInfo.SystemStar.SystemIndex].ReciprocalLinkSystemStars[num31];
+                                Habitat habitat4 = item;
                                 if (habitatList.Contains(habitat4) || habitat4 == null)
                                 {
                                     continue;
@@ -5355,8 +5470,8 @@ namespace DistantWorlds.Controls
                 {
                     continue;
                 }
-                Pen pen = method_268(empire, flag2, systemInfo, int_15);
-                SolidBrush solidBrush2 = method_269(empire, flag2, systemInfo, int_15);
+                using Pen pen = method_268(empire, flag2, systemInfo, int_15);
+                using SolidBrush solidBrush2 = method_269(empire, flag2, systemInfo, int_15);
                 int val4 = (int)((double)systemInfo.SystemStar.Diameter / (double_15 / 70.0));
                 val4 = Math.Min(Math.Max(8, val4), 25);
                 if (systemInfo.SystemStar.Type == HabitatType.SuperNova)
@@ -5742,7 +5857,7 @@ namespace DistantWorlds.Controls
                 solidBrush2.Dispose();
                 pen.Dispose();
             }
-            if (main_0.double_0 > 70.0 && main_0.double_0 <= main_0.double_5)
+            if (main_0._zoomFactor > 70.0 && main_0._zoomFactor <= main_0.double_5)
             {
                 for (int num54 = 0; num54 < galaxy_0.GalaxyLocations.Count; num54++)
                 {
@@ -5781,7 +5896,7 @@ namespace DistantWorlds.Controls
             EventPing[] array2 = ToArrayThreadSafe(list_29);
             foreach (EventPing eventPing in array2)
             {
-                method_232(spriteBatch_2, now, main_0.double_0, eventPing.Point.X, eventPing.Point.Y, main_0.int_13, main_0.int_14, int_16, int_17, int_18, int_19);
+                method_232(spriteBatch_2, now, main_0._zoomFactor, eventPing.Point.X, eventPing.Point.Y, main_0.int_13, main_0.int_14, int_16, int_17, int_18, int_19);
             }
             dateTime_3 = now;
             method_229(spriteBatch_2, int_16, int_17, int_18, int_19);
@@ -5802,7 +5917,7 @@ namespace DistantWorlds.Controls
                     empireList.Add(diplomaticRelation.OtherEmpire);
                 }
             }
-            if (main_0.double_0 <= main_0.double_5 && !flag)
+            if (main_0._zoomFactor <= main_0.double_5 && !flag)
             {
                 for (int num63 = num12; num63 <= num13; num63++)
                 {
@@ -5812,19 +5927,10 @@ namespace DistantWorlds.Controls
                         {
                             continue;
                         }
-                        BuiltObject[] array4 = ListHelper.ToArrayThreadSafe(galaxy_0.BuiltObjectIndex[num63][num64]);
-                        for (int num65 = 0; num65 < array4.Length; num65++)
+                        foreach (var item in galaxy_0.BuiltObjectIndex[num63][num64].CloneThreadSafe())
                         {
-                            BuiltObject builtObject = null;
-                            if (array4.Length > num65)
-                            {
-                                builtObject = array4[num65];
-                                if (builtObject == null || builtObject.HasBeenDestroyed)
-                                {
-                                    builtObject = null;
-                                }
-                            }
-                            if (builtObject == null)
+                            BuiltObject builtObject = item;
+                            if (builtObject == null || builtObject.HasBeenDestroyed)
                             {
                                 continue;
                             }
@@ -5833,11 +5939,9 @@ namespace DistantWorlds.Controls
                             bool flag31 = false;
                             if (builtObject.Empire == empire)
                             {
-                                _ = builtObject.Empire.MainColor;
                             }
                             else if (builtObject.Empire != null && builtObject.Empire.PirateEmpireBaseHabitat != null)
                             {
-                                _ = builtObject.Empire.MainColor;
                                 flag30 = true;
                                 if (builtObject.Empire.MainColor == System.Drawing.Color.FromArgb(1, 1, 1))
                                 {
@@ -5846,12 +5950,10 @@ namespace DistantWorlds.Controls
                             }
                             else if (empireList.Contains(builtObject.Empire))
                             {
-                                _ = builtObject.Empire.MainColor;
                                 flag30 = true;
                             }
                             else if (builtObject.Empire != null)
                             {
-                                _ = builtObject.Empire.MainColor;
                             }
                             switch (builtObject.SubRole)
                             {
@@ -6058,7 +6160,7 @@ namespace DistantWorlds.Controls
             }
             if (double_15 > num16 && !flag)
             {
-                BuiltObject[] array5 = ListHelper.ToArrayThreadSafe(empire.KnownPirateBases);
+                List<BuiltObject> array5 = empire.KnownPirateBases.CloneThreadSafe();
                 if (main_0._Game.GodMode)
                 {
                     BuiltObjectList builtObjectList3 = new BuiltObjectList();
@@ -6070,7 +6172,7 @@ namespace DistantWorlds.Controls
                             builtObjectList3.Add(empire4.PirateEmpireBaseHabitat.BasesAtHabitat[0]);
                         }
                     }
-                    array5 = ListHelper.ToArrayThreadSafe(builtObjectList3);
+                    array5 = builtObjectList3.CloneThreadSafe();
                 }
                 foreach (BuiltObject builtObject3 in array5)
                 {
@@ -6136,15 +6238,15 @@ namespace DistantWorlds.Controls
                 {
                     num82 = 12;
                 }
-                SolidBrush solidBrush3 = new SolidBrush(color2);
+                using SolidBrush solidBrush3 = new SolidBrush(color2);
                 if (empire != null)
                 {
                     if (flag3)
                     {
                         method_258(spriteBatch_2, solidBrush3, empire, double_15, num82, int_13, int_14, int_16, int_17, int_18, int_19, empire);
                     }
-                    SolidBrush solidBrush4 = new SolidBrush(color3);
-                    SolidBrush solidBrush5 = new SolidBrush(color4);
+                    using SolidBrush solidBrush4 = new SolidBrush(color3);
+                    using SolidBrush solidBrush5 = new SolidBrush(color4);
                     Empire[] array6 = ListHelper.ToArrayThreadSafe(galaxy_0.Empires);
                     foreach (Empire empire5 in array6)
                     {
@@ -6324,13 +6426,17 @@ namespace DistantWorlds.Controls
             list.Add(new PointF(float_0 + (float)int_11 / 2f, float_1 + num));
             graphics_0.FillPolygon(solidBrush, list.ToArray());
             graphics_0.DrawPolygon(pen, list.ToArray());
-            if (main_0.double_0 < 6000.0)
+            if (main_0._zoomFactor < 6000.0)
             {
                 System.Drawing.Color color3 = method_263(color);
                 string s = shipGroup_1.Ships.Count.ToString();
-                float num2 = float_0 + ((float)int_11 - graphics_0.MeasureString(s, font_3, 100, StringFormat.GenericTypographic).Width) / 2f;
+                SizeF sizeF5;
+                using StringFormat format = StringFormat.GenericTypographic;
+                sizeF5 = graphics_0.MeasureString(s, font_3, 100, format);
+                float num2 = float_0 + ((float)int_11 - sizeF5.Width) / 2f;
                 float num3 = float_1 + (float)int_11 * 0.1f;
-                graphics_0.DrawString(point: new PointF(num2, num3), s: s, font: font_3, brush: new SolidBrush(color3), format: StringFormat.GenericTypographic);
+                using Brush brush = new SolidBrush(color3);
+                graphics_0.DrawString(point: new PointF(num2, num3), s: s, font: font_3, brush: brush, format: format);
             }
             pen?.Dispose();
             solidBrush?.Dispose();
@@ -6452,7 +6558,7 @@ namespace DistantWorlds.Controls
             int num3 = (int)float_0 - num2 / 2;
             int num4 = (int)float_1 - int_11 / 2;
             XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num3, num4, num2, int_11), spriteBatch: spriteBatch_2, texture: texture2D_52, rotationAngle: 0f, tintColor: color);
-            if (main_0.double_0 < 6000.0)
+            if (main_0._zoomFactor < 6000.0)
             {
                 System.Drawing.Color color2 = method_263(color);
                 string text = shipGroup_1.Ships.Count.ToString();
@@ -6479,7 +6585,7 @@ namespace DistantWorlds.Controls
             list.Add(new PointF(float_0 + (float)int_11, float_1));
             list.Add(new PointF(float_0 + (float)int_11 / 2f, float_1 + num));
             XnaDrawingHelper.DrawPolygon(spriteBatch_2, list.ToArray(), color, 2);
-            if (main_0.double_0 < 6000.0)
+            if (main_0._zoomFactor < 6000.0)
             {
                 System.Drawing.Color color2 = method_263(color_);
                 string text = shipGroup_1.Ships.Count.ToString();
@@ -6584,10 +6690,12 @@ namespace DistantWorlds.Controls
             float num4 = num3 / 2f;
             float num5 = num3 * 0.17f;
             float num6 = num3 * 0.83f;
+
+            using Brush brush = new SolidBrush(pen_11.Color);
             switch (builtObjectRole_0)
             {
                 case BuiltObjectRole.Military:
-                    graphics_0.FillRectangle(new SolidBrush(pen_11.Color), num + num4 - 1f, num2 + num4 - 1f, 2f, 2f);
+                    graphics_0.FillRectangle(brush, num + num4 - 1f, num2 + num4 - 1f, 2f, 2f);
                     break;
                 case BuiltObjectRole.Exploration:
                     graphics_0.DrawLine(pen_11, num + num5, num2 + num5, num + num6, num2 + num6);
@@ -6626,23 +6734,28 @@ namespace DistantWorlds.Controls
                 graphicsPath.AddEllipse(rect);
                 using (new Region(graphicsPath))
                 {
-                    Bitmap bitmap2 = new Bitmap(num, num, PixelFormat.Format32bppPArgb);
+                    using Bitmap bitmap2 = new Bitmap(num, num, PixelFormat.Format32bppPArgb);
+                    Bitmap bitmap3;
                     using (Graphics graphics = Graphics.FromImage(bitmap2))
                     {
-                        SolidBrush brush = new SolidBrush(systemInfo_1.DominantEmpire.Empire.SecondaryColor);
+                        using SolidBrush brush = new SolidBrush(systemInfo_1.DominantEmpire.Empire.SecondaryColor);
                         System.Drawing.Rectangle rect2 = new System.Drawing.Rectangle(0, 0, num, num);
                         graphics.FillRectangle(brush, rect2);
                         graphics.DrawImage(systemInfo_1.DominantEmpire.Empire.LargeFlagPicture, 0, (num - num2) / 2, num, num2);
                         if (int_11 < 255)
                         {
-                            bitmap2 = method_16(bitmap2, (float)int_11 / 255f);
+                            bitmap3 = method_16(bitmap2, (float)int_11 / 255f);
                         }
+                        else
+                        { bitmap3 = bitmap2; }
                     }
-                    TextureBrush brush2 = new TextureBrush(bitmap2);
+                    using TextureBrush brush2 = new TextureBrush(bitmap3);
                     using Graphics graphics2 = Graphics.FromImage(bitmap);
                     graphics2.InterpolationMode = InterpolationMode.High;
                     graphics2.SmoothingMode = SmoothingMode.AntiAlias;
                     graphics2.FillPath(brush2, graphicsPath);
+                    bitmap2.Dispose();
+                    bitmap3.Dispose();
                 }
             }
             return main_0.PrecacheScaledBitmap(bitmap, rectangle_5.Width, rectangle_5.Height);

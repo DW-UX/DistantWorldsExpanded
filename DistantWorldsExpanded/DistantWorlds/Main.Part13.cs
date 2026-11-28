@@ -173,7 +173,7 @@ namespace DistantWorlds
             int_23 = 100;
             habitatList_0 = new HabitatList();
             dremNtuMsv = 100;
-            double_0 = 1.0;
+            _zoomFactor = 1.0;
             int_27 = 10;
             int_28 = -1;
             bool_19 = true;
@@ -239,6 +239,29 @@ namespace DistantWorlds
             color_40 = Color.FromArgb(22, 21, 26);
             color_41 = Color.FromArgb(51, 54, 61);
             color_42 = Color.FromArgb(67, 67, 77);
+            solidBrush_6?.Dispose();
+            solidBrush_7?.Dispose();
+            solidBrush_8?.Dispose();
+            solidBrush_9?.Dispose();
+            solidBrush_10?.Dispose();
+            solidBrush_11?.Dispose();
+            solidBrush_12?.Dispose();
+            solidBrush_13?.Dispose();
+            solidBrush_14?.Dispose();
+            solidBrush_15?.Dispose();
+            solidBrush_16?.Dispose();
+            solidBrush_17?.Dispose();
+            solidBrush_18?.Dispose();
+            solidBrush_19?.Dispose();
+            solidBrush_20?.Dispose();
+            solidBrush_21?.Dispose();
+            solidBrush_22?.Dispose();
+            solidBrush_23?.Dispose();
+            solidBrush_23?.Dispose();
+            solidBrush_24?.Dispose();
+            solidBrush_25?.Dispose();
+            solidBrush_26?.Dispose();
+            solidBrush_27?.Dispose();
             solidBrush_6 = new SolidBrush(Color.Yellow);
             solidBrush_7 = new SolidBrush(Color.FromArgb(64, 64, 64));
             solidBrush_8 = new SolidBrush(Color.OrangeRed);
@@ -263,6 +286,11 @@ namespace DistantWorlds
             solidBrush_27 = new SolidBrush(Color.Black);
             hatchBrush_0 = new HatchBrush(HatchStyle.Cross, Color.FromArgb(192, 192, 192), Color.FromArgb(1, 1, 1));
             pen_9 = new Pen(Color.Black);
+            hatchBrush_1?.Dispose();
+            hatchBrush_2?.Dispose();
+            hatchBrush_3?.Dispose();
+            hatchBrush_4?.Dispose();
+            hatchBrush_5?.Dispose();
             hatchBrush_1 = new HatchBrush(HatchStyle.Percent10, Color.FromArgb(40, 40, 96), Color.Transparent);
             hatchBrush_2 = new HatchBrush(HatchStyle.Percent25, Color.FromArgb(24, 24, 48), Color.Transparent);
             hatchBrush_3 = new HatchBrush(HatchStyle.DiagonalCross, Color.FromArgb(0, 0, 64), Color.Black);
@@ -400,7 +428,7 @@ namespace DistantWorlds
                 {
                     return;
                 }
-                double num = double_0;
+                double num = _zoomFactor;
                 double val = (double)(e.Delta * -1) / 120.0 * ((double)_Game.MainViewZoomSpeed / 100.0);
                 val = Math.Max(-0.85, Math.Min(val, 0.85));
                 num += num * val;
@@ -415,9 +443,9 @@ namespace DistantWorlds
                 Point point = PointToClient(MouseHelper.GetCursorPosition());
                 int int_ = point.X;
                 int int_2 = point.Y;
-                method_151(ref int_, ref int_2);
+                GetMouseWorldCoorinates(ref int_, ref int_2);
                 bool flag = true;
-                if (num == double_0)
+                if (num == _zoomFactor)
                 {
                     flag = false;
                 }
@@ -470,12 +498,12 @@ namespace DistantWorlds
                             }
                             break;
                     }
-                    if ((double_0 >= 500.0 && num < 500.0) || (double_0 <= 500.0 && num > 500.0))
+                    if ((_zoomFactor >= 500.0 && num < 500.0) || (_zoomFactor <= 500.0 && num > 500.0))
                     {
                         itemListCollectionPanel_0.NeedsRefresh = true;
                     }
-                    double_0 = num - 0.001;
-                    mainView.double_14 = num;
+                    _zoomFactor = num - 0.001;
+                    mainView._zoomFactor = num;
                 }
             }
             WuVtIlwpRt();
@@ -483,21 +511,21 @@ namespace DistantWorlds
 
         internal void method_4(double double_7)
         {
-            mainView.double_14 = double_7;
-            if (double_0 != double_7)
+            mainView._zoomFactor = double_7;
+            if (_zoomFactor != double_7)
             {
-                if ((double_0 >= 500.0 && double_7 < 500.0) || (double_0 <= 500.0 && double_7 > 500.0))
+                if ((_zoomFactor >= 500.0 && double_7 < 500.0) || (_zoomFactor <= 500.0 && double_7 > 500.0))
                 {
                     itemListCollectionPanel_0.NeedsRefresh = true;
                 }
                 ZoomStatus = ZoomStatus.Zooming;
-                double_0 = double_7;
+                _zoomFactor = double_7;
                 method_5();
                 if (!mainView.bool_9)
                 {
                     mainView.method_14(_Game.StarFieldSize);
                 }
-                picSystem.RegenNebulae(double_0);
+                picSystem.RegenNebulae(_zoomFactor);
                 method_149();
                 mainView.bool_0 = true;
             }

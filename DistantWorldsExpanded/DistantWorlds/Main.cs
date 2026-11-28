@@ -2977,7 +2977,7 @@ namespace DistantWorlds
 
         private int int_26;
 
-        internal double double_0;
+        internal double _zoomFactor;
 
         internal int int_27;
 
