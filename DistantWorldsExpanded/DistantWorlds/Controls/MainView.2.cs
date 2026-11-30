@@ -919,7 +919,7 @@ namespace DistantWorlds.Controls
                     case ComponentCategoryType.WeaponBeam:
                         {
                             Bitmap bitmap2 = null;
-                            bitmap2 = ((fighterWeapon.SpecialImageIndex < 0 || fighterWeapon.SpecialImageIndex >= main_0.bitmap_13.Length) ? main_0.bitmap_13[0] : main_0.bitmap_13[fighterWeapon.SpecialImageIndex]);
+                            bitmap2 = ((fighterWeapon.SpecialImageIndex < 0 || fighterWeapon.SpecialImageIndex >= main_0.beamEffectImg.Length) ? main_0.beamEffectImg[0] : main_0.beamEffectImg[fighterWeapon.SpecialImageIndex]);
                             int int_13 = 0;
                             int int_14 = 0;
                             using (Bitmap bitmap3 = method_157(bitmap2, fighter_0, fighterWeapon, out int_13, out int_14))
@@ -963,11 +963,11 @@ namespace DistantWorlds.Controls
                                 switch (fighterWeapon.Type)
                                 {
                                     case ComponentType.WeaponTorpedo:
-                                        num6 = ((fighterWeapon.SpecialImageIndex >= 0 && fighterWeapon.SpecialImageIndex < main_0.bitmap_12.Length) ? fighterWeapon.SpecialImageIndex : 0);
+                                        num6 = ((fighterWeapon.SpecialImageIndex >= 0 && fighterWeapon.SpecialImageIndex < main_0.torpedoEffectImg.Length) ? fighterWeapon.SpecialImageIndex : 0);
                                         num7 = Math.PI;
                                         break;
                                     case ComponentType.WeaponMissile:
-                                        num6 = ((fighterWeapon.SpecialImageIndex >= 0 && fighterWeapon.SpecialImageIndex < main_0.bitmap_12.Length) ? fighterWeapon.SpecialImageIndex : 0);
+                                        num6 = ((fighterWeapon.SpecialImageIndex >= 0 && fighterWeapon.SpecialImageIndex < main_0.torpedoEffectImg.Length) ? fighterWeapon.SpecialImageIndex : 0);
                                         num7 = 0.0;
                                         num9 = fighterWeapon.Heading;
                                         num9 *= -1.0;
@@ -981,9 +981,9 @@ namespace DistantWorlds.Controls
                             {
                                 float_ = (float)num9;
                             }
-                            using (Bitmap bitmap = method_218(main_0.bitmap_12[num6], float_, GraphicsQuality.High))
+                            using (Bitmap bitmap = method_218(main_0.torpedoEffectImg[num6], float_, GraphicsQuality.High))
                             {
-                                double num15 = num14 * ((double)bitmap.Width / (double)main_0.bitmap_12[num6].Width);
+                                double num15 = num14 * ((double)bitmap.Width / (double)main_0.torpedoEffectImg[num6].Width);
                                 float num16 = (float)((double)num10 * num15);
                                 float num17 = (float)((double)num11 * num15);
                                 num12 += (num10 - num16) / 2f;
@@ -1260,11 +1260,11 @@ namespace DistantWorlds.Controls
                             switch (weapon_0.Component.Type)
                             {
                                 case ComponentType.WeaponTorpedo:
-                                    num11 = ((weapon_0.Component.SpecialImageIndex >= 0 && weapon_0.Component.SpecialImageIndex < main_0.bitmap_12.Length) ? weapon_0.Component.SpecialImageIndex : 0);
+                                    num11 = ((weapon_0.Component.SpecialImageIndex >= 0 && weapon_0.Component.SpecialImageIndex < main_0.torpedoEffectImg.Length) ? weapon_0.Component.SpecialImageIndex : 0);
                                     num12 = Math.PI;
                                     break;
                                 case ComponentType.WeaponMissile:
-                                    num11 = ((weapon_0.Component.SpecialImageIndex >= 0 && weapon_0.Component.SpecialImageIndex < main_0.bitmap_12.Length) ? weapon_0.Component.SpecialImageIndex : 0);
+                                    num11 = ((weapon_0.Component.SpecialImageIndex >= 0 && weapon_0.Component.SpecialImageIndex < main_0.torpedoEffectImg.Length) ? weapon_0.Component.SpecialImageIndex : 0);
                                     num12 = 0.0;
                                     num14 = weapon_0.Heading;
                                     num14 *= -1.0;
@@ -1278,9 +1278,9 @@ namespace DistantWorlds.Controls
                         {
                             float_ = (float)num14;
                         }
-                        using (Bitmap bitmap2 = method_218(main_0.bitmap_12[num11], float_, GraphicsQuality.High))
+                        using (Bitmap bitmap2 = method_218(main_0.torpedoEffectImg[num11], float_, GraphicsQuality.High))
                         {
-                            double num16 = num15 * ((double)bitmap2.Width / (double)main_0.bitmap_12[num11].Width);
+                            double num16 = num15 * ((double)bitmap2.Width / (double)main_0.torpedoEffectImg[num11].Width);
                             float num17 = (float)((double)num9 * num16);
                             float num18 = (float)((double)num10 * num16);
                             num8 += (num9 - num17) / 2f;
@@ -1317,10 +1317,10 @@ namespace DistantWorlds.Controls
                             case ComponentType.WeaponIonCannon:
                             case ComponentType.WeaponSuperBeam:
                             case ComponentType.WeaponRailGun:
-                                bitmap_ = ((component.SpecialImageIndex < 0 || component.SpecialImageIndex >= main_0.bitmap_13.Length) ? main_0.bitmap_13[0] : main_0.bitmap_13[component.SpecialImageIndex]);
+                                bitmap_ = ((component.SpecialImageIndex < 0 || component.SpecialImageIndex >= main_0.beamEffectImg.Length) ? main_0.beamEffectImg[0] : main_0.beamEffectImg[component.SpecialImageIndex]);
                                 break;
                             case ComponentType.AssaultPod:
-                                bitmap_ = main_0.bitmap_15[0];
+                                bitmap_ = main_0.hyperDenyEffectImg[0];
                                 break;
                         }
                         int int_13 = 0;
@@ -1472,13 +1472,13 @@ namespace DistantWorlds.Controls
                         switch (component.Type)
                         {
                             case ComponentType.WeaponAreaDestruction:
-                                bitmap = ((weapon_0.Component.ComponentID != 19) ? main_0.edLqkLkgAx[2] : main_0.edLqkLkgAx[0]);
+                                bitmap = ((weapon_0.Component.ComponentID != 19) ? main_0.areaEffectImg[2] : main_0.areaEffectImg[0]);
                                 break;
                             case ComponentType.WeaponSuperArea:
-                                bitmap = main_0.edLqkLkgAx[1];
+                                bitmap = main_0.areaEffectImg[1];
                                 break;
                             case ComponentType.WeaponIonPulse:
-                                bitmap = main_0.edLqkLkgAx[3];
+                                bitmap = main_0.areaEffectImg[3];
                                 break;
                         }
                         float num4 = (float)((weapon_0.X - (double)(main_0.int_13 + main_0.int_21)) / main_0.double_0) + (float)(base.Width / 2);

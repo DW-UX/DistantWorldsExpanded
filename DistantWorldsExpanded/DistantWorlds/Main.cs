@@ -2245,17 +2245,17 @@ namespace DistantWorlds
 
         internal Texture2D[][] texture2D_0;
 
-        internal Bitmap[] bitmap_12;
+        internal Bitmap[] torpedoEffectImg;
 
-        internal Bitmap[] bitmap_13;
+        internal Bitmap[] beamEffectImg;
 
-        internal Bitmap[] edLqkLkgAx;
+        internal Bitmap[] areaEffectImg;
 
         internal Bitmap[] bitmap_14;
 
-        internal Bitmap[] bitmap_15;
+        internal Bitmap[] hyperDenyEffectImg;
 
-        internal Bitmap[] bitmap_16;
+        internal Bitmap[] troopWeaponEffectImg;
 
         internal Bitmap bitmap_17;
 

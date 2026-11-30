@@ -51,6 +51,17 @@ internal static class Class5
             }
         }) { IsBackground = true, Name = "GC Watcher Thread"};
         try {
+            //var types = typeof(Game).Assembly.GetTypes().Where(t => t.IsDefined(typeof(SerializableAttribute)));
+            //foreach (var t in types)
+            //{
+            //    bool iser = typeof(ISerializable).IsAssignableFrom(t);
+            //    bool hasCb = t.GetMethods(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+            //                  .Any(m => m.IsDefined(typeof(OnDeserializedAttribute)) || m.IsDefined(typeof(OnSerializingAttribute)));
+            //    var fields = t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+            //                  .Where(f => !f.IsNotSerialized).ToList();
+            //    var polyFields = fields.Where(f => f.FieldType.IsInterface || f.FieldType.IsAbstract || f.FieldType == typeof(object));
+            //    Console.WriteLine($"{t.FullName}: ISerializable={iser} callbacks={hasCb} fields={fields.Count} poly={polyFields.Count()}");
+            //}
             GCSettings.LatencyMode = GCLatencyMode.SustainedLowLatency;
             gcThread.Start();
             Application.EnableVisualStyles();

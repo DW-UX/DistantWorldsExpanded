@@ -51,10 +51,10 @@ namespace DistantWorlds
             string text = string_30 + "effects\\weapons\\";
             string text2 = string_31 + "effects\\weapons\\";
             List<Task> taskList = new List<Task>();
-            GraphicsHelper.DisposeImageArray(bitmap_12);
-            GraphicsHelper.DisposeImageArray(bitmap_13);
-            GraphicsHelper.DisposeImageArray(edLqkLkgAx);
-            GraphicsHelper.DisposeImageArray(bitmap_16);
+            GraphicsHelper.DisposeImageArray(torpedoEffectImg);
+            GraphicsHelper.DisposeImageArray(beamEffectImg);
+            GraphicsHelper.DisposeImageArray(areaEffectImg);
+            GraphicsHelper.DisposeImageArray(troopWeaponEffectImg);
             if (Directory.Exists(text2))
             {
                 string[] files = Directory.GetFiles(text2, "*.png");
@@ -65,36 +65,36 @@ namespace DistantWorlds
             }
             string[] files2 = Directory.GetFiles(text, "torpedo_*.png");
 
-            bitmap_12 = new Bitmap[files2.Length];
+            torpedoEffectImg = new Bitmap[files2.Length];
             for (int i = 0; i < files2.Length; i++)
             {
                 int localI = i;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_12[localI] = method_12(text + "torpedo_" + localI + ".png", bool_28: true);
-                    bitmap_12[localI].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                    torpedoEffectImg[localI] = method_12(text + "torpedo_" + localI + ".png", bool_28: true);
+                    torpedoEffectImg[localI].RotateFlip(RotateFlipType.Rotate90FlipNone);
                 }));
             }
             string[] files3 = Directory.GetFiles(text, "beam_*.png");
-            bitmap_13 = new Bitmap[files3.Length];
+            beamEffectImg = new Bitmap[files3.Length];
             for (int j = 0; j < files3.Length; j++)
             {
                 int localJ = j;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_13[localJ] = method_12(text + "beam_" + localJ + ".png", bool_28: true);
-                    bitmap_13[localJ].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                    beamEffectImg[localJ] = method_12(text + "beam_" + localJ + ".png", bool_28: true);
+                    beamEffectImg[localJ].RotateFlip(RotateFlipType.Rotate90FlipNone);
                 }));
             }
             string[] files4 = Directory.GetFiles(text, "area_*.png");
-            edLqkLkgAx = new Bitmap[files4.Length];
+            areaEffectImg = new Bitmap[files4.Length];
             for (int k = 0; k < files4.Length; k++)
             {
                 int localK = k;
                 taskList.Add(Task.Run(() =>
                 {
-                    edLqkLkgAx[localK] = method_12(text + "area_" + localK + ".png", bool_28: true);
-                    edLqkLkgAx[localK].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                    areaEffectImg[localK] = method_12(text + "area_" + localK + ".png", bool_28: true);
+                    areaEffectImg[localK].RotateFlip(RotateFlipType.Rotate90FlipNone);
                 }));
             }
             for (int l = 0; l < 1; l++)
@@ -107,20 +107,20 @@ namespace DistantWorlds
                 int localM = m;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_15[localM] = method_12(text + "AssaultPod_" + localM + ".png", bool_28: true);
-                    bitmap_15[localM].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                    hyperDenyEffectImg[localM] = method_12(text + "AssaultPod_" + localM + ".png", bool_28: true);
+                    hyperDenyEffectImg[localM].RotateFlip(RotateFlipType.Rotate90FlipNone);
                 }));
             }
             taskList.Add(Task.Run(() =>
             {
-                bitmap_16[0] = method_12(text + "Troop_Infantry_0.png", bool_28: true);
-                bitmap_16[0].RotateFlip(RotateFlipType.Rotate90FlipNone);
-                bitmap_16[1] = method_12(text + "Troop_Armored_0.png", bool_28: true);
-                bitmap_16[1].RotateFlip(RotateFlipType.Rotate90FlipNone);
-                bitmap_16[2] = method_12(text + "Troop_Artillery_0.png", bool_28: true);
-                bitmap_16[2].RotateFlip(RotateFlipType.Rotate90FlipNone);
-                bitmap_16[3] = method_12(text + "Troop_SpecialForces_0.png", bool_28: true);
-                bitmap_16[3].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                troopWeaponEffectImg[0] = method_12(text + "Troop_Infantry_0.png", bool_28: true);
+                troopWeaponEffectImg[0].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                troopWeaponEffectImg[1] = method_12(text + "Troop_Armored_0.png", bool_28: true);
+                troopWeaponEffectImg[1].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                troopWeaponEffectImg[2] = method_12(text + "Troop_Artillery_0.png", bool_28: true);
+                troopWeaponEffectImg[2].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                troopWeaponEffectImg[3] = method_12(text + "Troop_SpecialForces_0.png", bool_28: true);
+                troopWeaponEffectImg[3].RotateFlip(RotateFlipType.Rotate90FlipNone);
             }));
             Task.WaitAll(taskList.ToArray());
         }
@@ -1512,7 +1512,7 @@ namespace DistantWorlds
             pnlEmpireDetailInfo.Kickstart(base.ClientSize);
             ctlBuiltObjectComponents.InitializeImages(bitmap_21, bitmap_22);
             ctlColonyPopulation.InitializeImages(raceImageCache_0.GetRaceImages());
-            pnlColonyInvasionContainer.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, bitmap_8, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, bitmap_103, bitmap_104, bitmap_16[0], bitmap_16[1], bitmap_16[2], bitmap_16[3], Application.StartupPath, gameOptions_0.CustomizationSetName);
+            pnlColonyInvasionContainer.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, bitmap_8, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, bitmap_103, bitmap_104, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, gameOptions_0.CustomizationSetName);
             LoadUiChromeButtons(string_30, string_31);
         }
 
@@ -2019,7 +2019,7 @@ namespace DistantWorlds
             ctlCharacterSummary.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
             cmbEditBuiltObjectFleet.InitializeImages(builtObjectImageCache_0.GetImagesSmall());
             cmbTroopFilter.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
-            pnlColonyInvasionContainer.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, bitmap_8, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, bitmap_103, bitmap_104, bitmap_16[0], bitmap_16[1], bitmap_16[2], bitmap_16[3], Application.StartupPath, string.Empty);
+            pnlColonyInvasionContainer.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, bitmap_8, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, bitmap_103, bitmap_104, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, string.Empty);
             int num6 = mainView.Size.Height - (pnlDetailInfo.Height + UiScale.S(45)) + UiScale.S(1);
             btnCycleColoniesBack.Location = new Point(UiScale.S(10), num6 + UiScale.S(30));
             btnCycleColoniesBack.BringToFront();

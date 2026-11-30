@@ -2092,16 +2092,16 @@ namespace DistantWorlds.Controls
                     }
                 }
             }
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_12, ref texture2D_1);
-            method_80(main_0.bitmap_12);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_13, ref texture2D_2);
-            method_80(main_0.bitmap_13);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.edLqkLkgAx, ref texture2D_3);
-            method_80(main_0.edLqkLkgAx);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.torpedoEffectImg, ref texture2D_1);
+            method_80(main_0.torpedoEffectImg);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.beamEffectImg, ref texture2D_2);
+            method_80(main_0.beamEffectImg);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.areaEffectImg, ref texture2D_3);
+            method_80(main_0.areaEffectImg);
             XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_14, ref texture2D_4);
             method_80(main_0.bitmap_14);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_15, ref texture2D_5);
-            method_80(main_0.bitmap_15);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.hyperDenyEffectImg, ref texture2D_5);
+            method_80(main_0.hyperDenyEffectImg);
             XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_18, ref texture2D_7);
             method_80(main_0.bitmap_18);
             for (int k = 0; k < texture2D_8.Length; k++)

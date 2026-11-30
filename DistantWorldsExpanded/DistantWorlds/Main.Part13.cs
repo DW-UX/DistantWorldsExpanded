@@ -129,12 +129,12 @@ namespace DistantWorlds
             sveqhmNacy = new int[10];
             bitmap_11 = new Bitmap[10][];
             texture2D_0 = new Texture2D[10][];
-            bitmap_12 = new Bitmap[8];
-            bitmap_13 = new Bitmap[9];
-            edLqkLkgAx = new Bitmap[4];
+            torpedoEffectImg = new Bitmap[8];
+            beamEffectImg = new Bitmap[9];
+            areaEffectImg = new Bitmap[4];
             bitmap_14 = new Bitmap[1];
-            bitmap_15 = new Bitmap[1];
-            bitmap_16 = new Bitmap[4];
+            hyperDenyEffectImg = new Bitmap[1];
+            troopWeaponEffectImg = new Bitmap[4];
             bitmap_18 = new Bitmap[2];
             bitmap_19 = new Bitmap[20][];
             bitmap_20 = new Bitmap[120];
