@@ -73,7 +73,8 @@ namespace DistantWorlds {
             SizeF sizeF = SizeF.Empty;
             using (Graphics graphics = panel_1.CreateGraphics())
             {
-                sizeF = graphics.MeasureString(string_30, font_9, panel_1.Width, StringFormat.GenericDefault);
+                using(StringFormat format = StringFormat.GenericDefault)
+                sizeF = graphics.MeasureString(string_30, font_9, panel_1.Width,format);
             }
             Label label = new Label();
             label.Size = new Size(panel_1.Width, (int)sizeF.Height + UiScale.S(2));
@@ -2530,7 +2531,7 @@ namespace DistantWorlds {
                 {
                     int_62 = int_13;
                     int_63 = int_14;
-                    double_6 = double_0;
+                    double_6 = _zoomFactor;
                     object_6 = _Game.SelectedObject;
                     UeqnAxbxfb = UhvLmNjli7;
                     method_4(3500.0);
@@ -2620,7 +2621,7 @@ namespace DistantWorlds {
             {
                 int_62 = int_13;
                 int_63 = int_14;
-                double_6 = double_0;
+                double_6 = _zoomFactor;
                 object_6 = _Game.SelectedObject;
                 UeqnAxbxfb = UhvLmNjli7;
                 method_4(double_3);
@@ -4900,7 +4901,7 @@ namespace DistantWorlds {
             {
                 int xCoord = coord.X;
                 int yCoord = coord.Y;
-                method_151(ref xCoord, ref yCoord);
+                GetMouseWorldCoorinates(ref xCoord, ref yCoord);
                 double energyCollection = 0;
                 Habitat nearestSystem = this._Game.Galaxy.FastFindNearestSystem(xCoord, yCoord);
                 int currentCollectionValue = 0;

@@ -485,8 +485,10 @@ namespace DistantWorlds
             lblDiplomacyTalkTitle.BackColor = Color.Transparent;
             string name = empire_5.Name;
             lblDiplomacyTalkTitle.Text = name;
-            Graphics graphics = lblDiplomacyTalkTitle.CreateGraphics();
-            int num = UiScale.S(55) + (int)graphics.MeasureString(name, lblDiplomacyTalkTitle.Font, UiScale.S(410), StringFormat.GenericDefault).Width;
+            using Graphics graphics = lblDiplomacyTalkTitle.CreateGraphics();
+            int num;
+            using(StringFormat format = StringFormat.GenericDefault)
+            {num = UiScale.S(55) + (int)graphics.MeasureString(name, lblDiplomacyTalkTitle.Font, UiScale.S(410), format).Width;}
             int num2 = (pnlDiplomacyTalkPanel.Width - num) / 2;
             picFlag.Size = new Size(UiScale.S(50), UiScale.S(30));
             picFlag.Location = new Point(num2, UiScale.S(8));
@@ -551,8 +553,10 @@ namespace DistantWorlds
                 lblDiplomacyTalkTitle.BackColor = Color.Transparent;
                 string name = empire_5.Name;
                 lblDiplomacyTalkTitle.Text = name;
-                Graphics graphics = lblDiplomacyTalkTitle.CreateGraphics();
-                int num = UiScale.S(55) + (int)graphics.MeasureString(name, lblDiplomacyTalkTitle.Font, UiScale.S(410), StringFormat.GenericDefault).Width;
+                using Graphics graphics = lblDiplomacyTalkTitle.CreateGraphics();
+                int num;
+                using(StringFormat format = StringFormat.GenericDefault)
+                num = UiScale.S(55) + (int)graphics.MeasureString(name, lblDiplomacyTalkTitle.Font, UiScale.S(410), format).Width;
                 int num2 = (pnlDiplomacyTalkPanel.Width - num) / 2;
                 picFlag.Size = new Size(UiScale.S(50), UiScale.S(30));
                 picFlag.Location = new Point(num2, UiScale.S(8));
@@ -653,8 +657,10 @@ namespace DistantWorlds
                 lblDiplomacyTalkTitle.BackColor = Color.Transparent;
                 string name = empire_5.Name;
                 lblDiplomacyTalkTitle.Text = name;
-                Graphics graphics = lblDiplomacyTalkTitle.CreateGraphics();
-                int num = UiScale.S(55) + (int)graphics.MeasureString(name, lblDiplomacyTalkTitle.Font, UiScale.S(410), StringFormat.GenericDefault).Width;
+                using Graphics graphics = lblDiplomacyTalkTitle.CreateGraphics();
+                int num;
+                using(StringFormat format = StringFormat.GenericDefault)
+                {num = UiScale.S(55) + (int)graphics.MeasureString(name, lblDiplomacyTalkTitle.Font, UiScale.S(410), format).Width;}
                 int num2 = (pnlDiplomacyTalkPanel.Width - num) / 2;
                 picFlag.Size = new Size(UiScale.S(50), UiScale.S(30));
                 picFlag.Location = new Point(num2, UiScale.S(8));
@@ -1279,7 +1285,7 @@ namespace DistantWorlds
 
         private void btnZoomIn_Click(object sender, EventArgs e)
         {
-            double num = double_0;
+            double num = _zoomFactor;
             num -= num * ((double)_Game.MainViewZoomSpeed / 100.0);
             if (num < double_4)
             {
@@ -1295,7 +1301,7 @@ namespace DistantWorlds
 
         private void btnZoomOut_Click(object sender, EventArgs e)
         {
-            double num = double_0;
+            double num = _zoomFactor;
             num += num * ((double)_Game.MainViewZoomSpeed / 100.0);
             if (num < double_4)
             {
@@ -2620,7 +2626,7 @@ namespace DistantWorlds
             if (builtObject_8.Owner == _Game.PlayerEmpire && builtObject_8.SubRole != BuiltObjectSubRole.ColonyShip)
             {
                 object obj = method_143(int_15, int_16, bool_28: true);
-                if (double_0 > 100.0)
+                if (_zoomFactor > 100.0)
                 {
                     toolStripMenuItem2 = method_324();
                     if (toolStripMenuItem2 != null)
@@ -3054,7 +3060,7 @@ namespace DistantWorlds
             toolStripMenuItem.DropDownItemClicked += actionMenu_ItemClicked;
             ToolStripMenuItem toolStripMenuItem2 = null;
             object obj = method_143(int_15, int_16, bool_28: true);
-            if (double_0 > 100.0)
+            if (_zoomFactor > 100.0)
             {
                 toolStripMenuItem2 = method_324();
                 if (toolStripMenuItem2 != null)
@@ -3227,7 +3233,7 @@ namespace DistantWorlds
             {
                 ShipGroup shipGroup = (ShipGroup)_Game.SelectedObject;
                 object obj = method_143(int_15, int_16, bool_28: true);
-                if (double_0 > 100.0)
+                if (_zoomFactor > 100.0)
                 {
                     toolStripMenuItem = method_324();
                     if (toolStripMenuItem != null)
@@ -3723,7 +3729,7 @@ namespace DistantWorlds
                         num10 += item2.AssaultStrength;
                     }
                     object obj2 = method_143(int_15, int_16, bool_28: true);
-                    if (double_0 > 100.0)
+                    if (_zoomFactor > 100.0)
                     {
                         toolStripMenuItem = method_324();
                         if (toolStripMenuItem != null)
@@ -4148,7 +4154,7 @@ namespace DistantWorlds
                     else
                     {
                         object obj3 = method_143(int_15, int_16, bool_28: true);
-                        if (double_0 > 100.0)
+                        if (_zoomFactor > 100.0)
                         {
                             if (builtObject6.UnbuiltComponentCount <= 0)
                             {

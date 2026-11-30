@@ -250,8 +250,7 @@ namespace DistantWorlds
                                     fighterSpecification = builtObject.Empire.Research.IdentifyLatestFighterSpecification();
                                     fighterSpecification2 = builtObject.Empire.Research.IdentifyLatestBomberSpecification();
                                 }
-                                Fighter[] array = ListHelper.ToArrayThreadSafe(builtObject.Fighters);
-                                foreach (Fighter fighter2 in array)
+                                foreach (Fighter fighter2 in builtObject.Fighters.CloneThreadSafe())
                                 {
                                     if (fighter2.Specification == null)
                                     {
@@ -586,8 +585,7 @@ namespace DistantWorlds
                                         fighterSpecification3 = builtObject.Empire.Research.IdentifyLatestFighterSpecification();
                                         fighterSpecification4 = builtObject.Empire.Research.IdentifyLatestBomberSpecification();
                                     }
-                                    Fighter[] array2 = ListHelper.ToArrayThreadSafe(builtObject.Fighters);
-                                    foreach (Fighter fighter3 in array2)
+                                    foreach (Fighter fighter3 in builtObject.Fighters.CloneThreadSafe())
                                     {
                                         if (fighter3.Specification == null)
                                         {
@@ -1188,7 +1186,7 @@ namespace DistantWorlds
                     {
                         int_ = actionMenu.Left;
                         int_2 = actionMenu.Top;
-                        method_151(ref int_, ref int_2);
+                        GetMouseWorldCoorinates(ref int_, ref int_2);
                     }
                     else if (!shipAction_1.Position.IsEmpty)
                     {
@@ -3500,7 +3498,7 @@ namespace DistantWorlds
             Point point = PointToClient(MouseHelper.GetCursorPosition());
             int int_ = point.X;
             int int_2 = point.Y;
-            method_151(ref int_, ref int_2);
+            GetMouseWorldCoorinates(ref int_, ref int_2);
             if (itemListCollectionPanel_0.CheckClick(e.Location, e.Button, isDoubleClick: true))
             {
                 return;
@@ -3560,7 +3558,7 @@ namespace DistantWorlds
                 else if (obj is Habitat)
                 {
                     Habitat habitat = (Habitat)obj;
-                    if (double_0 <= 1.0 && habitat.Category == HabitatCategoryType.Star)
+                    if (_zoomFactor <= 1.0 && habitat.Category == HabitatCategoryType.Star)
                     {
                         int_13 = (int)habitat.Xpos;
                         int_14 = (int)habitat.Ypos;
@@ -3612,7 +3610,7 @@ namespace DistantWorlds
             }
             foreach (BuiltObject item in builtObjectList_1)
             {
-                if (item.ShipGroup != null && item.ShipGroup.LeadShip == item && double_0 > 100.0)
+                if (item.ShipGroup != null && item.ShipGroup.LeadShip == item && _zoomFactor > 100.0)
                 {
                     Bitmap image2 = new Bitmap(32, 15, PixelFormat.Format32bppPArgb);
                     using (Graphics graphics2 = Graphics.FromImage(image2))
@@ -3686,7 +3684,7 @@ namespace DistantWorlds
                 Point point = PointToClient(MouseHelper.GetCursorPosition());
                 int int_ = point.X;
                 int int_2 = point.Y;
-                method_151(ref int_, ref int_2);
+                GetMouseWorldCoorinates(ref int_, ref int_2);
                 if (selectionMenu.Items == null || selectionMenu.Items.Count == 0)
                 {
                     VxFuqrlDb8(int_, int_2);
@@ -4081,8 +4079,8 @@ namespace DistantWorlds
             mainView.method_3();
             int_13 = (int)_Game.ViewX;
             int_14 = (int)_Game.ViewY;
-            double_0 = _Game.ZoomFactor;
-            mainView.double_14 = _Game.ZoomFactor;
+            _zoomFactor = _Game.ZoomFactor;
+            mainView._zoomFactor = _Game.ZoomFactor;
             method_208(_Game.SelectedObject);
             method_258(gameOptions_0, _Game.PlayerEmpire);
             dateTime_1 = _Game.LastSystemMapUpdate;
@@ -4386,7 +4384,7 @@ namespace DistantWorlds
                 _Game.Galaxy.CharacterImageChanged -= method_364;
                 _Game.ViewX = int_13;
                 _Game.ViewY = int_14;
-                _Game.ZoomFactor = double_0;
+                _Game.ZoomFactor = _zoomFactor;
                 _Game.LastSystemMapUpdate = dateTime_1;
                 _Game.LastInfoPanelUpdate = dateTime_2;
                 base.Enabled = false;
@@ -4517,7 +4515,7 @@ namespace DistantWorlds
                     _Game.Galaxy.CharacterImageChanged -= method_364;
                     _Game.ViewX = int_13;
                     _Game.ViewY = int_14;
-                    _Game.ZoomFactor = double_0;
+                    _Game.ZoomFactor = _zoomFactor;
                     _Game.LastSystemMapUpdate = dateTime_1;
                     _Game.LastInfoPanelUpdate = dateTime_2;
                     base.Enabled = false;
@@ -4841,8 +4839,9 @@ namespace DistantWorlds
             int num2 = 0;
             using (Graphics graphics = lblSaveLoadMessage.CreateGraphics())
             {
-                num = (int)graphics.MeasureString(string_30, font_2, UiScale.S(320), StringFormat.GenericTypographic).Width;
-                num2 = (int)graphics.MeasureString(string_30, font_2, UiScale.S(320), StringFormat.GenericTypographic).Height;
+                using(StringFormat format = StringFormat.GenericTypographic)
+                {num = (int)graphics.MeasureString(string_30, font_2, UiScale.S(320), format).Width;
+                num2 = (int)graphics.MeasureString(string_30, font_2, UiScale.S(320), format).Height;}
             }
             lblSaveLoadMessage.Size = new Size(num + UiScale.S(2), num2 + UiScale.S(2));
             lblSaveLoadMessage.Location = new Point((pnlSaveLoadProgress.Width - num) / 2, UiScale.S(13));

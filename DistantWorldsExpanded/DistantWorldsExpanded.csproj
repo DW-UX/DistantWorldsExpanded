@@ -4,7 +4,7 @@
 		<OutputType>WinExe</OutputType>
 		<RootNamespace>DistantWorlds</RootNamespace>
 		<AssemblyName>DistantWorlds</AssemblyName>
-		<TargetFramework>net9.0-windows</TargetFramework>
+		<TargetFramework>net10.0-windows</TargetFramework>
 		<UseWindowsForms>True</UseWindowsForms>
 		<DistantWorldsVersion>$(DistantWorldsVersion)</DistantWorldsVersion>
 		<InformationalVersion>$(DistantWorldsVersion)-DWUX-$(ExpansionModVersion)</InformationalVersion>
@@ -17,6 +17,7 @@
 		<DefineConstants Condition="'$(RuntimeIdentifier)'=='win-x64'">$(DefineConstants);WIN64</DefineConstants>
 		<DefineConstants Condition="'$(RuntimeIdentifier)'==''">$(DefineConstants);ANY_PLATFORM</DefineConstants>
 		<Platforms>AnyCPU</Platforms>
+		<Configurations>Debug;Release;ReleasePublish</Configurations>
 	</PropertyGroup>
 	<PropertyGroup>
 		<DebuggerSupport>true</DebuggerSupport>
@@ -31,14 +32,19 @@
 		<TieredCompilationQuickJitForLoops>true</TieredCompilationQuickJitForLoops>
 		<TieredPGO>true</TieredPGO>
 		<BaseOutputPath></BaseOutputPath>
-		<AssemblyVersion>3.0.0.1</AssemblyVersion>
-		<FileVersion>3.0.0.1</FileVersion>
+		<AssemblyVersion>3.0.0.2</AssemblyVersion>
+		<FileVersion>3.0.0.2</FileVersion>
+		<PlatformTarget>AnyCPU</PlatformTarget>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-	  <DebugType>embedded</DebugType>
+	  <DebugType>full</DebugType>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+	  <DebugType>full</DebugType>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleasePublish|AnyCPU'">
 	  <DebugType>embedded</DebugType>
+	  <Optimize>True</Optimize>
 	</PropertyGroup>
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.GC.LOHThreshold" Value="2097152" />
@@ -57,40 +63,40 @@
 		<KnownFrameworkReference Update="Microsoft.WindowsDesktop.App.WindowsForms" IsWindowsOnly="false" />
 	</ItemGroup>
 	<ItemGroup>
-		<FormCandidate Include="**/Forms/*.cs" />
+		<FormCandidate Include="*/Forms/*.cs" />
 		<Compile Remove="@(FormCandidate)" />
 		<Compile Remove="DistantWorlds\FastBitmap.cs" />
-		<Compile Include="@(FormCandidate)" Exclude="**/Forms/*.Designer.cs">
+		<Compile Include="@(FormCandidate)" Exclude="*/Forms/*.Designer.cs">
 			<SubType>Form</SubType>
 		</Compile>
-		<Compile Include="**/Forms/*.Designer.cs" />
+		<Compile Include="*/Forms/*.Designer.cs" />
 	</ItemGroup>
 	<ItemGroup>
-		<ControlCandidate Include="**/Controls/*.cs" />
+		<ControlCandidate Include="*/Controls/*.cs" />
 		<Compile Remove="@(ControlCandidate)" />
-		<Compile Include="@(ControlCandidate)" Exclude="**/Controls/*.Designer.cs">
+		<Compile Include="@(ControlCandidate)" Exclude="*/Controls/*.Designer.cs">
 			<SubType>UserControl</SubType>
 		</Compile>
-		<Compile Include="**/Controls/*.Designer.cs" />
+		<Compile Include="*/Controls/*.Designer.cs" />
 	</ItemGroup>
 	<ItemGroup>
-		<Compile Remove="BaconDistantWorlds\HotKeys\**" />
-		<Compile Remove="DistantWorlds.Controls\Mods\**" />
-		<Compile Remove="DistantWorlds.Types\EM interface\**" />
-		<Compile Remove="DistantWorlds.Types\Mods\**" />
-		<Compile Remove="DistantWorlds\Mods\**" />
-		<ControlCandidate Remove="BaconDistantWorlds\HotKeys\**" />
-		<EmbeddedResource Remove="BaconDistantWorlds\HotKeys\**" />
-		<EmbeddedResource Remove="DistantWorlds.Controls\Mods\**" />
-		<EmbeddedResource Remove="DistantWorlds.Types\EM interface\**" />
-		<EmbeddedResource Remove="DistantWorlds.Types\Mods\**" />
-		<EmbeddedResource Remove="DistantWorlds\Mods\**" />
-		<FormCandidate Remove="BaconDistantWorlds\HotKeys\**" />
-		<None Remove="BaconDistantWorlds\HotKeys\**" />
-		<None Remove="DistantWorlds.Controls\Mods\**" />
-		<None Remove="DistantWorlds.Types\EM interface\**" />
-		<None Remove="DistantWorlds.Types\Mods\**" />
-		<None Remove="DistantWorlds\Mods\**" />
+		<Compile Remove="BaconDistantWorlds\HotKeys\*" />
+		<Compile Remove="DistantWorlds.Controls\Mods\*" />
+		<Compile Remove="DistantWorlds.Types\EM interface\*" />
+		<Compile Remove="DistantWorlds.Types\Mods\*" />
+		<Compile Remove="DistantWorlds\Mods\*" />
+		<ControlCandidate Remove="BaconDistantWorlds\HotKeys\*" />
+		<EmbeddedResource Remove="BaconDistantWorlds\HotKeys\*" />
+		<EmbeddedResource Remove="DistantWorlds.Controls\Mods\*" />
+		<EmbeddedResource Remove="DistantWorlds.Types\EM interface\*" />
+		<EmbeddedResource Remove="DistantWorlds.Types\Mods\*" />
+		<EmbeddedResource Remove="DistantWorlds\Mods\*" />
+		<FormCandidate Remove="BaconDistantWorlds\HotKeys\*" />
+		<None Remove="BaconDistantWorlds\HotKeys\*" />
+		<None Remove="DistantWorlds.Controls\Mods\*" />
+		<None Remove="DistantWorlds.Types\EM interface\*" />
+		<None Remove="DistantWorlds.Types\Mods\*" />
+		<None Remove="DistantWorlds\Mods\*" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="DotNetZip" Version="1.16.0" />
@@ -100,11 +106,11 @@
 		<PackageReference Include="MimeKitLite" Version="4.2.0" />
 		<PackageReference Include="NAudio" Version="2.2.1" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-		<PackageReference Include="nkast.Kni.Platform.WinForms.DX11" Version="4.0.9001" />
+		<PackageReference Include="nkast.Kni.Platform.WinForms.DX11" Version="4.3.9001" />
 		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
 		<PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
-		<PackageReference Include="System.Drawing.Common" Version="9.0.1" />
-		<PackageReference Include="System.Runtime.Serialization.Formatters" Version="9.0.1" />
+		<PackageReference Include="System.Drawing.Common" Version="10.0.15" />
+		<PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.15" />
 		<!--<PackageReference Include="System.Management" Version="7.0.2" />-->
 	</ItemGroup>
 	<Choose>
