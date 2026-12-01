@@ -560,7 +560,7 @@ namespace DistantWorlds {
             }
             if (bool_19)
             {
-                picSystem.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+                picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
                 picSystem.ShowFleetPostures = true;
                 picSystem.ShowBuiltObjects = true;
                 mainView.animationSystem_0.ClearAnimations();
@@ -569,7 +569,7 @@ namespace DistantWorlds {
                 mainView.bitmap_3 = null;
                 mainView.rectangleF_0 = Rectangle.Empty;
                 mainView.ClearNebulaeImages();
-                mainView.list_35 = null;
+                mainView.cloudPositionsList = null;
                 bool_19 = false;
             }
             if (bool_20)
@@ -580,7 +580,7 @@ namespace DistantWorlds {
                 mainView.ClearPreprocessedCreatureImages();
                 mainView.FadeGalaxyBackground();
                 mainView.InvalidateMain();
-                picSystem.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+                picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
                 picSystem.ShowBuiltObjects = true;
                 picSystem.ShowFleetPostures = true;
                 bool_20 = false;
@@ -1951,7 +1951,7 @@ namespace DistantWorlds {
             int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
             picSystemMap.Clear(graphics_2);
             picSystemMap.SetSelectedHabitat(habitat_9);
-            picSystemMap.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
@@ -2021,7 +2021,7 @@ namespace DistantWorlds {
                 habitat_8 = habitat;
             }
             method_213(habitat_8);
-            picSystemMap.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: false, num4, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, num4, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
@@ -2061,7 +2061,7 @@ namespace DistantWorlds {
             {
                 int solIndexStart = _Game.Galaxy.Habitats.IndexOf(habitat);
                 int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
-                picSystemMap.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
+                picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
                 int_13 = (int)habitat.Xpos;
                 int_14 = (int)habitat.Ypos;
                 method_149();
@@ -2092,7 +2092,7 @@ namespace DistantWorlds {
             habitat_8 = habitat;
             int solIndexStart = _Game.Galaxy.Habitats.IndexOf(habitat_7);
             int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
-            picSystemMap.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
             if (habitat != null)
             {
                 if (habitat.LandscapePictureRef >= 0)
@@ -2176,7 +2176,7 @@ namespace DistantWorlds {
                 _Game.Galaxy.Habitats[j].DoTasks(_Game.Galaxy.CurrentDateTime);
             }
             int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
-            picSystemMap.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);

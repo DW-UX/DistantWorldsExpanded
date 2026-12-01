@@ -493,7 +493,7 @@ namespace DistantWorlds
                     Galaxy.SetHyperDriveSpeeds(resourceSystem_0, double_5, (int)double_4, Application.StartupPath, empty);
                     Galaxy.SetResearchRaceSpecialProjects(raceList_1);
                     Galaxy.SetResearchComponentMaxTechPoints((int)double_4);
-                    galaxy = new Galaxy(num, galaxyShape_0, int_1, double_1, int_3, double_2, double_3, int_4, startStarDate, double_4, double_5, int_5, double_6, int_2, bool_5, empireStartList, Application.StartupPath, empty, main_0.bitmap_176, main_0.bitmap_205, difficultyLevel, empireStart_0.GalaxySectorX, empireStart_0.GalaxySectorY, resourceSystem_0, empireStart_0.AllowGiantKaltorGeneration);
+                    galaxy = new Galaxy(num, galaxyShape_0, int_1, double_1, int_3, double_2, double_3, int_4, startStarDate, double_4, double_5, int_5, double_6, int_2, bool_5, empireStartList, Application.StartupPath, empty, main_0.galaxyBackdropImg, main_0.cloudeImagesArray, difficultyLevel, empireStart_0.GalaxySectorX, empireStart_0.GalaxySectorY, resourceSystem_0, empireStart_0.AllowGiantKaltorGeneration);
                 }
                 galaxy.DifficultyLevelScalesAsPlayerApproachesVictory = empireStart_0.DifficultyScaling;
                 galaxy.DestroyedPiratesDoNotRespawn = empireStart_0.DestroyedPiratesDoNotRespawn;

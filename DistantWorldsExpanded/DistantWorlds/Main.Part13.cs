@@ -132,10 +132,10 @@ namespace DistantWorlds
             torpedoEffectImg = new Bitmap[8];
             beamEffectImg = new Bitmap[9];
             areaEffectImg = new Bitmap[4];
-            bitmap_14 = new Bitmap[1];
             hyperDenyEffectImg = new Bitmap[1];
+            assaultPodEffectImg = new Bitmap[1];
             troopWeaponEffectImg = new Bitmap[4];
-            bitmap_18 = new Bitmap[2];
+            planetaryShieldEffectImg = new Bitmap[2];
             bitmap_19 = new Bitmap[20][];
             bitmap_20 = new Bitmap[120];
             texture2D_1 = new Texture2D[120];
@@ -1254,8 +1254,8 @@ namespace DistantWorlds
         {
             string path = string_30 + "environment\\nebulae\\";
             string[] files = Directory.GetFiles(path, "*.png");
-            GraphicsHelper.DisposeImageArray(bitmap_205);
-            bitmap_205 = new Bitmap[files.Length];
+            GraphicsHelper.DisposeImageArray(cloudeImagesArray);
+            cloudeImagesArray = new Bitmap[files.Length];
             List<Task> taskList = new List<Task>();
             for (int i = 0; i < files.Length; i++)
             {
@@ -1267,7 +1267,7 @@ namespace DistantWorlds
                     Bitmap bitmap2 = bitmap;
                     bitmap = method_21(bitmap);
                     bitmap2.Dispose();
-                    bitmap_205[localI] = bitmap;
+                    cloudeImagesArray[localI] = bitmap;
                 }));
             }
             UpdateSplashProgress();
@@ -1393,7 +1393,7 @@ namespace DistantWorlds
             string custEngines = customizationEffects + "enginethrusters\\";
 
             GraphicsHelper.DisposeImageArray(bitmap_209);
-            GraphicsHelper.DisposeImageArray(bitmap_18);
+            GraphicsHelper.DisposeImageArray(planetaryShieldEffectImg);
             GraphicsHelper.DisposeImageArray(bitmap_210);
             GraphicsHelper.DisposeImageArray(bitmap_215);
             if (Directory.Exists(custEngines))
@@ -1434,19 +1434,19 @@ namespace DistantWorlds
             string text6 = gameImagesEffects + "other\\";
             if (File.Exists(customizationEffects + "other\\planetaryshield_0.png"))
             {
-                taskList2.Add(Task.Run(() => bitmap_18[0] = method_12(customizationEffects + "other\\planetaryshield_0.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[0] = method_12(customizationEffects + "other\\planetaryshield_0.png", bool_28: true)));
             }
             else
             {
-                taskList2.Add(Task.Run(() => bitmap_18[0] = method_12(text6 + "planetaryshield_0.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[0] = method_12(text6 + "planetaryshield_0.png", bool_28: true)));
             }
             if (File.Exists(customizationEffects + "other\\planetaryshield_1.png"))
             {
-                taskList2.Add(Task.Run(() => bitmap_18[1] = method_12(customizationEffects + "other\\planetaryshield_1.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[1] = method_12(customizationEffects + "other\\planetaryshield_1.png", bool_28: true)));
             }
             else
             {
-                taskList2.Add(Task.Run(() => bitmap_18[1] = method_12(text6 + "planetaryshield_1.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[1] = method_12(text6 + "planetaryshield_1.png", bool_28: true)));
             }
             string string_33 = gameImagesEffects + "lights\\light.png";
             if (File.Exists(customizationEffects + "lights\\light.png"))

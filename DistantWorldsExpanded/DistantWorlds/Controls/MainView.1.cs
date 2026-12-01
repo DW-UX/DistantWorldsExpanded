@@ -331,7 +331,7 @@ namespace DistantWorlds.Controls
                             if (num13 >= -1000 && num13 <= base.Width + 1000 && num14 >= -1000 && num14 <= base.Height + 1000 && (main_0._Game.GodMode || empire.IsObjectVisibleToThisEmpire(builtObject4)))
                             {
                                 int num15 = (int)((double)builtObject4.WeaponHyperDenyRange / main_0._zoomFactor);
-                                XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num13 - num15, num14 - num15, num15 * 2, num15 * 2), spriteBatch: spriteBatch_0, texture: this.texture2D_4[0], rotationAngle: 0f, tintColor: System.Drawing.Color.FromArgb(128, 255, 255, 255));
+                                XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num13 - num15, num14 - num15, num15 * 2, num15 * 2), spriteBatch: spriteBatch_0, texture: this.hyperdenyEffect2dTexture[0], rotationAngle: 0f, tintColor: System.Drawing.Color.FromArgb(128, 255, 255, 255));
                             }
                         }
                         else
@@ -378,7 +378,7 @@ namespace DistantWorlds.Controls
                         int num24 = (int)(((double)(galaxyLocationList3[m].Ypos + (float)num21) - (double)num2) / main_0._zoomFactor) + base.Height / 2;
                         if (num23 >= num22 && num23 <= base.Width + num21 && num24 >= num22 && num24 <= base.Height + num21)
                         {
-                            XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num23 - num20, num24 - num20, num20 * 2, num20 * 2), spriteBatch: spriteBatch_0, texture: this.texture2D_4[0], rotationAngle: 0f, tintColor: System.Drawing.Color.FromArgb(128, 255, 255, 255));
+                            XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num23 - num20, num24 - num20, num20 * 2, num20 * 2), spriteBatch: spriteBatch_0, texture: this.hyperdenyEffect2dTexture[0], rotationAngle: 0f, tintColor: System.Drawing.Color.FromArgb(128, 255, 255, 255));
                         }
                     }
                 }
@@ -2094,18 +2094,18 @@ namespace DistantWorlds.Controls
                     }
                 }
             }
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.torpedoEffectImg, ref texture2D_1);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.torpedoEffectImg, ref torpedoEffect2dTexture);
             method_80(main_0.torpedoEffectImg);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.beamEffectImg, ref texture2D_2);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.beamEffectImg, ref beamEffect2dTexture);
             method_80(main_0.beamEffectImg);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.areaEffectImg, ref texture2D_3);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.areaEffectImg, ref areaEffect2dTexture);
             method_80(main_0.areaEffectImg);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_14, ref texture2D_4);
-            method_80(main_0.bitmap_14);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.hyperDenyEffectImg, ref texture2D_5);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.hyperDenyEffectImg, ref hyperdenyEffect2dTexture);
             method_80(main_0.hyperDenyEffectImg);
-            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_18, ref texture2D_7);
-            method_80(main_0.bitmap_18);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.assaultPodEffectImg, ref assaultEffect2dTexture);
+            method_80(main_0.assaultPodEffectImg);
+            XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.planetaryShieldEffectImg, ref planetaryShieldEffect2dTexture);
+            method_80(main_0.planetaryShieldEffectImg);
             for (int k = 0; k < texture2D_8.Length; k++)
             {
                 XnaDrawingHelper.DisposeTextureArray(texture2D_8[k]);
@@ -3948,10 +3948,10 @@ namespace DistantWorlds.Controls
             lock (main_0.object_4)
             {
                 RectangleF rectangleF_2 = method_123(rectangleF_, float_);
-                if (!(rectangleF_2.Width > (float)main_0.bitmap_176.Width) && rectangleF_2.Width <= (float)base.Width)
+                if (!(rectangleF_2.Width > (float)main_0.galaxyBackdropImg.Width) && rectangleF_2.Width <= (float)base.Width)
                 {
                     main_0.bool_12 = false;
-                    RectangleF srcRect = method_124(rectangleF_2, new System.Drawing.Rectangle(0, 0, main_0.bitmap_176.Width, main_0.bitmap_176.Height));
+                    RectangleF srcRect = method_124(rectangleF_2, new System.Drawing.Rectangle(0, 0, main_0.galaxyBackdropImg.Width, main_0.galaxyBackdropImg.Height));
                     main_0.rectangleF_0 = rectangleF_2;
                     float num2 = rectangleF_2.Width;
                     float num3 = rectangleF_2.Height;
@@ -4096,14 +4096,14 @@ namespace DistantWorlds.Controls
         private System.Drawing.Color method_122(double double_15, double double_16)
         {
             System.Drawing.Color result = System.Drawing.Color.Empty;
-            if (main_0.bitmap_182 != null && main_0.bitmap_182.Width > 0 && main_0.bitmap_182.Height > 0)
+            if (main_0.nebulaeImg != null && main_0.nebulaeImg.Width > 0 && main_0.nebulaeImg.Height > 0)
             {
-                double num = (double)Galaxy.SizeX / (double)main_0.bitmap_182.Width;
+                double num = (double)Galaxy.SizeX / (double)main_0.nebulaeImg.Width;
                 int val = (int)(double_15 / num);
                 int val2 = (int)(double_16 / num);
-                val = Math.Min(main_0.bitmap_182.Width - 1, Math.Max(val, 0));
-                val2 = Math.Min(main_0.bitmap_182.Height - 1, Math.Max(val2, 0));
-                System.Drawing.Color pixel = main_0.bitmap_182.GetPixel(val, val2);
+                val = Math.Min(main_0.nebulaeImg.Width - 1, Math.Max(val, 0));
+                val2 = Math.Min(main_0.nebulaeImg.Height - 1, Math.Max(val2, 0));
+                System.Drawing.Color pixel = main_0.nebulaeImg.GetPixel(val, val2);
                 if (pixel.R != 0 && pixel.G != 0 && pixel.B != 0)
                 {
                     result = pixel;
@@ -4227,7 +4227,7 @@ namespace DistantWorlds.Controls
 
         private RectangleF method_126(int int_11)
         {
-            return method_127(int_11, main_0.bitmap_176.Width);
+            return method_127(int_11, main_0.galaxyBackdropImg.Width);
         }
 
         private RectangleF method_127(int int_11, int int_12)
@@ -4320,10 +4320,10 @@ namespace DistantWorlds.Controls
             float num4 = (float)main_0.int_14 - num2 / 2f;
             float float_ = main_0.float_1;
             float num5 = float_ / 2f;
-            float num6 = (float)main_0.bitmap_176.Width / (float)int_11;
+            float num6 = (float)main_0.galaxyBackdropImg.Width / (float)int_11;
             num6 *= float_;
             float num7 = num6 / (float)Galaxy.SizeX;
-            float num8 = (float)main_0.bitmap_176.Width / (float)int_11;
+            float num8 = (float)main_0.galaxyBackdropImg.Width / (float)int_11;
             num8 *= num5;
             float num9 = num8 / (float)Galaxy.SizeX;
             float num10 = num * num9;
@@ -4341,10 +4341,10 @@ namespace DistantWorlds.Controls
             float num4 = (float)main_0.int_14 - num2 / 2f;
             float ugecxqhvjP = main_0.UgecxqhvjP;
             float num5 = ugecxqhvjP / 2f;
-            float num6 = (float)main_0.bitmap_182.Width / (float)int_11;
+            float num6 = (float)main_0.nebulaeImg.Width / (float)int_11;
             num6 *= ugecxqhvjP;
             float num7 = num6 / (float)Galaxy.SizeX;
-            float num8 = (float)main_0.bitmap_182.Width / (float)int_11;
+            float num8 = (float)main_0.nebulaeImg.Width / (float)int_11;
             num8 *= num5;
             float num9 = num8 / (float)Galaxy.SizeX;
             float num10 = num * num9;
@@ -4435,11 +4435,11 @@ namespace DistantWorlds.Controls
 
         private void method_133()
         {
-            RectangleF rectangleF_ = method_174(main_0.bitmap_176, 1.0);
+            RectangleF rectangleF_ = method_174(main_0.galaxyBackdropImg, 1.0);
             double double_ = Galaxy.SizeX / 2;
             double double_2 = Galaxy.SizeY / 2;
             RectangleF rectangleF_2 = method_139(Galaxy.SizeX, double_, double_2, rectangleF_, 1.0);
-            RectangleF rectangleF_3 = method_174(main_0.bitmap_176, main_0.float_1);
+            RectangleF rectangleF_3 = method_174(main_0.galaxyBackdropImg, main_0.float_1);
             RectangleF rectangleF_4 = method_139(Galaxy.SizeX, double_, double_2, rectangleF_3, 1.0);
             RectangleF rect = method_123(rectangleF_4, 1.2f);
             if (!main_0.rectangleF_2.Contains(rect) || main_0.bitmap_179 == null || main_0.bool_15)
@@ -4448,9 +4448,9 @@ namespace DistantWorlds.Controls
                 val = Math.Min(1f, Math.Max(0f, val));
                 double double_3 = 1.0;
                 RectangleF rectangleF_5 = default(RectangleF);
-                main_0.bitmap_185 = method_146(1, main_0.bitmap_176, rectangleF_2, Galaxy.SizeX, 500, 200f, 20f, val, main_0.bitmap_176, out double_3, out rectangleF_5, bool_13: false);
+                main_0.bitmap_185 = method_146(1, main_0.galaxyBackdropImg, rectangleF_2, Galaxy.SizeX, 500, 200f, 20f, val, main_0.galaxyBackdropImg, out double_3, out rectangleF_5, bool_13: false);
                 main_0.float_1 = (float)double_3;
-                method_174(main_0.bitmap_176, main_0.float_1);
+                method_174(main_0.galaxyBackdropImg, main_0.float_1);
                 float num = 0f;
                 if (rectangleF_2.X > 0f)
                 {
@@ -4473,11 +4473,11 @@ namespace DistantWorlds.Controls
 
         private void method_134()
         {
-            RectangleF rectangleF_ = method_174(main_0.bitmap_182, 1.0);
+            RectangleF rectangleF_ = method_174(main_0.nebulaeImg, 1.0);
             double double_ = Galaxy.SizeX / 2;
             double double_2 = Galaxy.SizeY / 2;
             RectangleF rectangleF_2 = method_139(Galaxy.SizeX, double_, double_2, rectangleF_, 1.0);
-            RectangleF rectangleF_3 = method_174(main_0.bitmap_182, main_0.UgecxqhvjP);
+            RectangleF rectangleF_3 = method_174(main_0.nebulaeImg, main_0.UgecxqhvjP);
             RectangleF rectangleF_4 = method_139(Galaxy.SizeX, double_, double_2, rectangleF_3, 1.0);
             RectangleF rect = method_123(rectangleF_4, 1.2f);
             if (!main_0.rectangleF_1.Contains(rect) || main_0.bitmap_183 == null || main_0.bool_13)
@@ -4487,10 +4487,10 @@ namespace DistantWorlds.Controls
                 double double_3 = 1.0;
                 RectangleF rectangleF_5 = default(RectangleF);
                 Bitmap bitmap_ = main_0.bitmap_183;
-                main_0.bitmap_183 = method_146(1, main_0.bitmap_182, rectangleF_2, Galaxy.SizeX, 500, 200f, 20f, val, main_0.bitmap_182, out double_3, out rectangleF_5, bool_13: true);
+                main_0.bitmap_183 = method_146(1, main_0.nebulaeImg, rectangleF_2, Galaxy.SizeX, 500, 200f, 20f, val, main_0.nebulaeImg, out double_3, out rectangleF_5, bool_13: true);
                 method_21(bitmap_);
                 main_0.UgecxqhvjP = (float)double_3;
-                method_174(main_0.bitmap_182, main_0.UgecxqhvjP);
+                method_174(main_0.nebulaeImg, main_0.UgecxqhvjP);
                 float num = 0f;
                 if (rectangleF_2.X > 0f)
                 {

@@ -100,15 +100,15 @@ namespace DistantWorlds
             for (int l = 0; l < 1; l++)
             {
                 int localL = l;
-                taskList.Add(Task.Run(() => bitmap_14[localL] = method_12(text + "HyperDeny_" + localL + ".png", bool_28: true)));
+                taskList.Add(Task.Run(() => hyperDenyEffectImg[localL] = method_12(text + "HyperDeny_" + localL + ".png", bool_28: true)));
             }
             for (int m = 0; m < 1; m++)
             {
                 int localM = m;
                 taskList.Add(Task.Run(() =>
                 {
-                    hyperDenyEffectImg[localM] = method_12(text + "AssaultPod_" + localM + ".png", bool_28: true);
-                    hyperDenyEffectImg[localM].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                    assaultPodEffectImg[localM] = method_12(text + "AssaultPod_" + localM + ".png", bool_28: true);
+                    assaultPodEffectImg[localM].RotateFlip(RotateFlipType.Rotate90FlipNone);
                 }));
             }
             taskList.Add(Task.Run(() =>
@@ -964,11 +964,11 @@ namespace DistantWorlds
         {
             string string_32 = string_30 + "environment\\galaxybackdrops\\";
             string string_33 = string_31 + "environment\\galaxybackdrops\\";
-            if (bitmap_176 != null && bitmap_176.PixelFormat != 0)
+            if (galaxyBackdropImg != null && galaxyBackdropImg.PixelFormat != 0)
             {
-                bitmap_176.Dispose();
+                galaxyBackdropImg.Dispose();
             }
-            bitmap_176 = method_10(string_33, string_32, "galaxy_backdrop.jpg", bool_28: true);
+            galaxyBackdropImg = method_10(string_33, string_32, "galaxy_backdrop.jpg", bool_28: true);
         }
 
         internal string CustomizationSetName()
@@ -3379,21 +3379,21 @@ namespace DistantWorlds
             _Game.Galaxy.UpdateSystemInfo(_Game.PlayerEmpire);
             _Game.Galaxy.ReviewEmpireTerritory(onlySystems: false);
             GalaxyLocationList locations = null;
-            if (bitmap_182 != null)
+            if (nebulaeImg != null)
             {
-                bitmap_182.Dispose();
+                nebulaeImg.Dispose();
             }
-            bitmap_182 = _Game.Galaxy.GenerateNebulae(generateImage: true, bitmap_176, bitmap_205, out locations);
+            nebulaeImg = _Game.Galaxy.GenerateNebulae(generateImage: true, galaxyBackdropImg, cloudeImagesArray, out locations);
             if (bitmap_178 != null)
             {
                 bitmap_178.Dispose();
             }
-            bitmap_178 = new Bitmap(bitmap_176.Width, bitmap_176.Height, PixelFormat.Format32bppPArgb);
-            Graphics graphics = Graphics.FromImage(bitmap_178);
+            bitmap_178 = new Bitmap(galaxyBackdropImg.Width, galaxyBackdropImg.Height, PixelFormat.Format32bppPArgb);
+            using Graphics graphics = Graphics.FromImage(bitmap_178);
             GraphicsHelper.SetGraphicsQualityToHigh(graphics);
             graphics.PageUnit = GraphicsUnit.Pixel;
-            graphics.DrawImage(bitmap_176, new Rectangle(0, 0, bitmap_176.Width, bitmap_176.Height), new Rectangle(0, 0, bitmap_176.Width, bitmap_176.Height), GraphicsUnit.Pixel);
-            graphics.DrawImage(bitmap_182, 0, 0);
+            graphics.DrawImage(galaxyBackdropImg, new Rectangle(0, 0, galaxyBackdropImg.Width, galaxyBackdropImg.Height), new Rectangle(0, 0, galaxyBackdropImg.Width, galaxyBackdropImg.Height), GraphicsUnit.Pixel);
+            graphics.DrawImage(nebulaeImg, 0, 0);
             if (bitmap_177 != null)
             {
                 bitmap_177.Dispose();
@@ -3428,7 +3428,7 @@ namespace DistantWorlds
             mainView.method_14(_Game.StarFieldSize);
             method_149();
             picSystem.GradientMode = DistantWorlds.Controls.LinearGradientMode.None;
-            picSystem.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+            picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
             picSystem.ShowFleetPostures = true;
             picSystemMap.Extinguish();
             mainView.EventLocations.Clear();

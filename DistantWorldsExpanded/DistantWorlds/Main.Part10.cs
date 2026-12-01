@@ -1798,7 +1798,7 @@ namespace DistantWorlds {
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
-            picSystemMap.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
             picSystemMap.Invalidate();
             gmapMain.SetPosition(habitat_7.Xpos, habitat_7.Ypos);
             gmapMain.Invalidate();
@@ -2650,7 +2650,7 @@ namespace DistantWorlds {
                         {
                             _Game.Galaxy.RemoveSystem(systemInfo4);
                             method_149();
-                            picSystem.Ignite(this, bitmap_182, bitmap_176, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+                            picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
                         }
                     }
                     else

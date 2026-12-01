@@ -149,19 +149,19 @@ namespace DistantWorlds.Controls
 
         private Bitmap[] bitmap_1;
 
-        private Texture2D[] texture2D_1;
+        private Texture2D[] torpedoEffect2dTexture;
 
-        private Texture2D[] texture2D_2;
+        private Texture2D[] beamEffect2dTexture;
 
-        private Texture2D[] texture2D_3;
+        private Texture2D[] areaEffect2dTexture;
 
-        private Texture2D[] texture2D_4;
+        private Texture2D[] hyperdenyEffect2dTexture;
 
-        private Texture2D[] texture2D_5;
+        private Texture2D[] assaultEffect2dTexture;
 
         private Texture2D texture2D_6;
 
-        private Texture2D[] texture2D_7;
+        private Texture2D[] planetaryShieldEffect2dTexture;
 
         private Texture2D[][] texture2D_8;
 
@@ -523,13 +523,13 @@ namespace DistantWorlds.Controls
 
         private bool bool_10;
 
-        internal List<Bitmap> list_32;
+        internal List<Bitmap> cloudImagesList;
 
         internal List<Texture2D> list_33;
 
         internal List<Bitmap> list_34;
 
-        internal List<System.Drawing.Point> list_35;
+        internal List<System.Drawing.Point> cloudPositionsList;
 
         internal bool bool_11;
 
@@ -1397,12 +1397,12 @@ namespace DistantWorlds.Controls
             list_24 = new List<int>();
             list_25 = new List<System.Drawing.Rectangle>();
             bitmap_1 = new Bitmap[94];
-            texture2D_1 = new Texture2D[8];
-            texture2D_2 = new Texture2D[9];
-            texture2D_3 = new Texture2D[4];
-            texture2D_4 = new Texture2D[1];
-            texture2D_5 = new Texture2D[1];
-            texture2D_7 = new Texture2D[2];
+            torpedoEffect2dTexture = new Texture2D[8];
+            beamEffect2dTexture = new Texture2D[9];
+            areaEffect2dTexture = new Texture2D[4];
+            hyperdenyEffect2dTexture = new Texture2D[1];
+            assaultEffect2dTexture = new Texture2D[1];
+            planetaryShieldEffect2dTexture = new Texture2D[2];
             texture2D_8 = new Texture2D[20][];
             texture2D_12 = new Texture2D[2];
             texture2D_13 = new Texture2D[100];
@@ -2072,18 +2072,18 @@ namespace DistantWorlds.Controls
 
         public void ClearNebulaeImages()
         {
-            if (list_32 != null)
+            if (cloudImagesList != null)
             {
-                for (int i = 0; i < list_32.Count; i++)
+                for (int i = 0; i < cloudImagesList.Count; i++)
                 {
-                    if (list_32[i] != null)
+                    if (cloudImagesList[i] != null)
                     {
-                        method_21(list_32[i]);
-                        list_32[i] = null;
+                        method_21(cloudImagesList[i]);
+                        cloudImagesList[i] = null;
                     }
                 }
-                list_32.Clear();
-                list_32 = null;
+                cloudImagesList.Clear();
+                cloudImagesList = null;
             }
             if (list_33 == null)
             {
@@ -2301,8 +2301,8 @@ namespace DistantWorlds.Controls
             {
                 list_33 = XnaDrawingHelper.ConvertBitmapsToTextures(GraphicsDevice, cloudImages, useAlternateBuffer: true);
             }
-            list_32 = cloudImages;
-            list_35 = cloudPositions;
+            cloudImagesList = cloudImages;
+            cloudPositionsList = cloudPositions;
             ClearNebulaeImagesScaled();
             bool_10 = false;
         }
@@ -2316,7 +2316,7 @@ namespace DistantWorlds.Controls
                 num2 = 1.0;
             }
             num2 = Math.Max(1.0, Math.Min(num2, 5.0));
-            if (list_32 == null && !bool_10)
+            if (cloudImagesList == null && !bool_10)
             {
                 bool_10 = true;
                 method_40(int_13);
@@ -2325,31 +2325,31 @@ namespace DistantWorlds.Controls
             {
                 return;
             }
-            if (!bool_11 && list_34 == null && list_32 != null)
+            if (!bool_11 && list_34 == null && cloudImagesList != null)
             {
                 ClearNebulaeImagesScaled();
                 list_34 = new List<Bitmap>();
-                for (int i = 0; i < list_32.Count; i++)
+                for (int i = 0; i < cloudImagesList.Count; i++)
                 {
-                    int int_14 = (int)((double)list_32[i].Width / (num2 / double_2));
-                    int int_15 = (int)((double)list_32[i].Height / (num2 / double_2));
-                    list_34.Add(method_39(list_32[i], int_14, int_15));
+                    int int_14 = (int)((double)cloudImagesList[i].Width / (num2 / double_2));
+                    int int_15 = (int)((double)cloudImagesList[i].Height / (num2 / double_2));
+                    list_34.Add(method_39(cloudImagesList[i], int_14, int_15));
                 }
             }
-            if ((list_34 == null && !bool_11) || list_32 == null || list_35 == null)
+            if ((list_34 == null && !bool_11) || cloudImagesList == null || cloudPositionsList == null)
             {
                 return;
             }
-            int count = list_32.Count;
+            int count = cloudImagesList.Count;
             for (int j = 0; j < count; j++)
             {
-                if (list_32 == null || list_32.Count <= j)
+                if (cloudImagesList == null || cloudImagesList.Count <= j)
                 {
                     continue;
                 }
-                int int_16 = (int)((double)(int_11 - main_0.int_13) / (double)num + (double)(list_35[j].X - (int)((double)list_32[j].Width / 2.0 * double_2)));
-                int int_17 = (int)((double)(int_12 - main_0.int_14) / (double)num + (double)(list_35[j].Y - (int)((double)list_32[j].Width / 2.0 * double_2)));
-                System.Drawing.Rectangle rectangle = method_33(int_16, int_17, (int)((double)list_32[j].Width * double_2), (int)((double)list_32[j].Height * double_2), num2);
+                int int_16 = (int)((double)(int_11 - main_0.int_13) / (double)num + (double)(cloudPositionsList[j].X - (int)((double)cloudImagesList[j].Width / 2.0 * double_2)));
+                int int_17 = (int)((double)(int_12 - main_0.int_14) / (double)num + (double)(cloudPositionsList[j].Y - (int)((double)cloudImagesList[j].Width / 2.0 * double_2)));
+                System.Drawing.Rectangle rectangle = method_33(int_16, int_17, (int)((double)cloudImagesList[j].Width * double_2), (int)((double)cloudImagesList[j].Height * double_2), num2);
                 if (!rectangle.IntersectsWith(base.ClientRectangle))
                 {
                     continue;

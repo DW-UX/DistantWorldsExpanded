@@ -127,8 +127,8 @@ namespace DistantWorlds.Controls
             {
                 bitmap_2.Dispose();
             }
-            bitmap_0 = method_1(main_0.bitmap_182);
-            bitmap_1 = method_1(main_0.bitmap_176);
+            bitmap_0 = method_1(main_0.nebulaeImg);
+            bitmap_1 = method_1(main_0.galaxyBackdropImg);
             bitmap_2 = method_0();
             solidBrush_0 = new SolidBrush(main_0.pen_1.Color);
             Invalidate();

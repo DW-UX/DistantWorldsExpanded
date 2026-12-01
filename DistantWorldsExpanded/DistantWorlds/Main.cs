@@ -2251,15 +2251,15 @@ namespace DistantWorlds
 
         internal Bitmap[] areaEffectImg;
 
-        internal Bitmap[] bitmap_14;
-
         internal Bitmap[] hyperDenyEffectImg;
+
+        internal Bitmap[] assaultPodEffectImg;
 
         internal Bitmap[] troopWeaponEffectImg;
 
         internal Bitmap bitmap_17;
 
-        internal Bitmap[] bitmap_18;
+        internal Bitmap[] planetaryShieldEffectImg;
 
         internal Bitmap[][] bitmap_19;
 
@@ -2587,7 +2587,7 @@ namespace DistantWorlds
 
         internal Bitmap bitmap_175;
 
-        internal Bitmap bitmap_176;
+        internal Bitmap galaxyBackdropImg;
 
         internal Bitmap bitmap_177;
 
@@ -2615,7 +2615,7 @@ namespace DistantWorlds
 
         internal Bitmap bitmap_181;
 
-        internal Bitmap bitmap_182;
+        internal Bitmap nebulaeImg;
 
         internal Bitmap bitmap_183;
 
@@ -2687,7 +2687,7 @@ namespace DistantWorlds
 
         internal Bitmap[] bitmap_204;
 
-        internal Bitmap[] bitmap_205;
+        internal Bitmap[] cloudeImagesArray;
 
         internal Bitmap[] bitmap_206;
 
