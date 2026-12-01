@@ -3264,7 +3264,7 @@ namespace DistantWorlds
                     {
                         mainView.method_148(ref bitmap_177, ref bitmap_181, _Game.Galaxy, double_);
                     }
-                    if (mainView.bool_11 && mainView._texturesLoaded)
+                    if (mainView.bool_11 && mainView._isTexturesLoaded)
                     {
                         if (texture2D_3 == null || texture2D_3.IsDisposed)
                         {

@@ -533,7 +533,7 @@ namespace DistantWorlds.Controls
 
         internal bool bool_11;
 
-        internal volatile bool _texturesLoaded;
+        internal volatile bool _isTexturesLoaded;
 
         internal SpriteBatch spriteBatch_0;
 
@@ -1277,7 +1277,7 @@ namespace DistantWorlds.Controls
 
         private string method_24()
         {
-            if (bool_11 && _texturesLoaded && GraphicsDevice != null)
+            if (bool_11 && _isTexturesLoaded && GraphicsDevice != null)
             {
                 string text = method_26();
                 if (!string.IsNullOrEmpty(text))
@@ -1498,7 +1498,7 @@ namespace DistantWorlds.Controls
         {
             DateTime now = DateTime.Now;
             bool_11 = true;
-            if (bool_11 && !_texturesLoaded)
+            if (bool_11 && !_isTexturesLoaded)
             {
                 ResetGraphicDeviceAndLoadTextures();
             }
@@ -2297,7 +2297,7 @@ namespace DistantWorlds.Controls
             }
             nebulaCloudGenerator_0.GenerateNebulaBackdrop(seed, out var cloudImages, out var cloudPositions, double_2, useLowQuality);
             ClearNebulaeImages();
-            if (bool_11 && _texturesLoaded)
+            if (bool_11 && _isTexturesLoaded)
             {
                 list_33 = XnaDrawingHelper.ConvertBitmapsToTextures(GraphicsDevice, cloudImages, useAlternateBuffer: true);
             }
@@ -2357,7 +2357,7 @@ namespace DistantWorlds.Controls
                 bool_7 = true;
                 if (bool_11)
                 {
-                    if (_texturesLoaded && spriteBatch_2 != null && list_33 != null && list_33.Count > j && list_33[j] != null && !list_33[j].IsDisposed)
+                    if (_isTexturesLoaded && spriteBatch_2 != null && list_33 != null && list_33.Count > j && list_33[j] != null && !list_33[j].IsDisposed)
                     {
                         XnaDrawingHelper.DrawTexture(spriteBatch_2, list_33[j], rectangle, 0f);
                     }

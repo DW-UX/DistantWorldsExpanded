@@ -2056,7 +2056,7 @@ namespace DistantWorlds.Controls
 
         public void ResetRendering()
         {
-            _texturesLoaded = false;
+            _isTexturesLoaded = false;
         }
 
         public void DisposePirateFlagTextures()
@@ -2066,7 +2066,7 @@ namespace DistantWorlds.Controls
 
         private void ResetGraphicDeviceAndLoadTextures()
         {
-            if (_texturesLoaded)
+            if (_isTexturesLoaded)
             {
                 return;
             }
@@ -2221,7 +2221,7 @@ namespace DistantWorlds.Controls
             XnaDrawingHelper.ConvertBitmapsToTexturesIfExist(GraphicsDevice, main_0.bitmap_20, ref textures3);
             main_0.texture2D_1 = textures3;
             method_80(main_0.bitmap_20);
-            _texturesLoaded = true;
+            _isTexturesLoaded = true;
         }
 
         private void method_80(Bitmap[] bitmap_7)
@@ -4146,7 +4146,7 @@ namespace DistantWorlds.Controls
             Bitmap bitmap_ = main_0.bitmap_186;
             main_0.bitmap_186 = bitmap;
             method_21(bitmap_);
-            if (bool_11 && _texturesLoaded && GraphicsDevice != null)
+            if (bool_11 && _isTexturesLoaded && GraphicsDevice != null)
             {
                 Texture2D texture2D = main_0.texture2D_4;
                 main_0.texture2D_4 = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, main_0.bitmap_186);
@@ -4363,7 +4363,7 @@ namespace DistantWorlds.Controls
                 srcRect = method_126(2);
                 if (bool_11)
                 {
-                    if (_texturesLoaded && spriteBatch_2 != null && texture2D_61 != null && !texture2D_61.IsDisposed)
+                    if (_isTexturesLoaded && spriteBatch_2 != null && texture2D_61 != null && !texture2D_61.IsDisposed)
                     {
                         method_249(srcRect);
                         System.Drawing.Rectangle source = method_129(texture2D_61);
@@ -4391,7 +4391,7 @@ namespace DistantWorlds.Controls
                 }
                 if (bool_11)
                 {
-                    if (_texturesLoaded && spriteBatch_2 != null && texture2D_61 != null && !texture2D_61.IsDisposed)
+                    if (_isTexturesLoaded && spriteBatch_2 != null && texture2D_61 != null && !texture2D_61.IsDisposed)
                     {
                         System.Drawing.Rectangle source2 = method_129(texture2D_61);
                         System.Drawing.Rectangle destination2 = method_128();
@@ -4416,7 +4416,7 @@ namespace DistantWorlds.Controls
             srcRect.Offset(main_0.rectangleF_0.X * -1f, main_0.rectangleF_0.Y * -1f);
             if (bool_11)
             {
-                if (_texturesLoaded && spriteBatch_2 != null && texture2D_61 != null && !texture2D_61.IsDisposed)
+                if (_isTexturesLoaded && spriteBatch_2 != null && texture2D_61 != null && !texture2D_61.IsDisposed)
                 {
                     System.Drawing.Rectangle source3 = method_129(texture2D_61);
                     System.Drawing.Rectangle destination3 = method_128();
