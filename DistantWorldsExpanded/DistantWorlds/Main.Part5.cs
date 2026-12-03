@@ -194,7 +194,7 @@ namespace DistantWorlds
                     SystemInfo systemInfo2 = (SystemInfo)tutorial_0.CurrentStep.SelectionObject;
                     _Game.SelectedObject = systemInfo2;
                     Bitmap bitmap = null;
-                    bitmap = ((systemInfo2.SystemStar.Category != HabitatCategoryType.GasCloud) ? bitmap_196[systemInfo2.SystemStar.MapPictureRef] : bitmap_4);
+                    bitmap = ((systemInfo2.SystemStar.Category != HabitatCategoryType.GasCloud) ? _starsImg[systemInfo2.SystemStar.MapPictureRef] : bitmap_4);
                     pnlDetailInfo.SetData(_Game, _Game.Galaxy, bitmap, systemInfo2);
                 }
             }
@@ -2860,7 +2860,7 @@ namespace DistantWorlds
             gameEditorSelector.Location = new Point(UiScale.S(10), UiScale.S(38));
             mainView.nebulaCloudGenerator_1.GenerateNebulaBackdrop(1, out var cloudImages, out var _, 255, 26, 200, 200, transparentBackground: true, isGasCloud: true, useLowQuality: false);
             Bitmap gasCloudImage = PrecacheScaledBitmap(cloudImages[0], 40, 40, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
-            gameEditorSelector.BindData(mainView, _Game.Galaxy, _Game.Galaxy.Races, raceImageCache_0.GetRaceImages(), _Game.Galaxy.Empires, _Game.Galaxy.PirateEmpires, _Game.PlayerEmpire, _Game.Galaxy.IndependentEmpire, builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), bitmap_196, bitmap_206[0], gasCloudImage, bitmap_10, bitmap_2[0], bitmap_49, bitmap_135, bitmap_136, bitmap_137, bitmap_138, bitmap_139, bitmap_140, bitmap_141, bitmap_142, characterImageCache_0);
+            gameEditorSelector.BindData(mainView, _Game.Galaxy, _Game.Galaxy.Races, raceImageCache_0.GetRaceImages(), _Game.Galaxy.Empires, _Game.Galaxy.PirateEmpires, _Game.PlayerEmpire, _Game.Galaxy.IndependentEmpire, builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), _starsImg, _supernovaeImg[0], gasCloudImage, _creatures1Img, _ruinsImg[0], _pirateFlagImg, _debrisFieldImg, _asteroidImg, _asteroidFieldImg, _eraseitemImg, _erasecolonyImg, _erasepopulationImg, _eraseruinsImg, _eraseasteroidfieldImg, characterImageCache_0);
             btnGameEditorEditEmpires.Size = new Size(UiScale.S(320), UiScale.S(25));
             btnGameEditorEditEmpires.Location = new Point(UiScale.S(10), UiScale.S(640));
             btnGameEditorEditGalaxy.Size = new Size(UiScale.S(320), UiScale.S(25));
@@ -3099,7 +3099,7 @@ namespace DistantWorlds
                 chkEditBuiltObjectAutomated.Checked = builtObject.IsAutoControlled;
                 ctlEditBuiltObjectTroops.BindData(builtObject.Troops, editable: true);
                 TroopList troopList = Galaxy.GenerateDefaultTroops(_Game.Galaxy);
-                cmbEditBuiltObjectAddTroop.BindData(font_6, troopList, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27);
+                cmbEditBuiltObjectAddTroop.BindData(font_6, troopList, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg);
                 if (builtObject.Empire != null && builtObject.Empire.DominantRace != null)
                 {
                     Troop firstByTypeAndRace = troopList.GetFirstByTypeAndRace(TroopType.Infantry, builtObject.Empire.DominantRace);
@@ -4060,11 +4060,11 @@ namespace DistantWorlds
                 {
                     if (habitat.Ruin.Type != RuinType.Standard && habitat.Ruin.Type != RuinType.PirateAmbush && habitat.Ruin.Type != RuinType.CreatureSwarm)
                     {
-                        pnlEditSpecialRuins.BindData(habitat.Ruin, bitmap_2, _Game.Galaxy.Races, raceImageCache_0.GetRaceImages());
+                        pnlEditSpecialRuins.BindData(habitat.Ruin, _ruinsImg, _Game.Galaxy.Races, raceImageCache_0.GetRaceImages());
                     }
                     else
                     {
-                        pnlEditRuins.BindData(habitat.Ruin, bitmap_2);
+                        pnlEditRuins.BindData(habitat.Ruin, _ruinsImg);
                     }
                 }
                 numEditHabitatSolarRadiation.Minimum = 0m;
@@ -4077,11 +4077,11 @@ namespace DistantWorlds
                 numEditHabitatXrayRadiation.Maximum = 220m;
                 numEditHabitatXrayRadiation.Value = habitat.XrayRadiation;
                 ctlEditHabitatPlanetaryFacilities.BindData(_Game.Galaxy, habitat.Facilities, habitat);
-                cmbEditHabitatAddPlanetaryFacility.BindData(null, _Game.Galaxy.PlanetaryFacilityDefinitions, bitmap_8);
+                cmbEditHabitatAddPlanetaryFacility.BindData(null, _Game.Galaxy.PlanetaryFacilityDefinitions, _planetaryFacilitiesImg);
                 ctlEditHabitatPirateColonyControl.BindData(habitat.GetPirateControl(), _Game.Galaxy.PirateEmpires, habitat);
                 cmbEditHabitatAddPirateColonyControl.BindData(null, null, _Game.Galaxy.PirateEmpires, null, includeNoEmpire: false);
                 TroopList troopList = Galaxy.GenerateDefaultTroops(_Game.Galaxy);
-                cmbEditHabitatAddTroop.BindData(font_6, troopList, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27);
+                cmbEditHabitatAddTroop.BindData(font_6, troopList, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg);
                 if (habitat.Population != null && habitat.Population.DominantRace != null)
                 {
                     Troop firstByTypeAndRace = troopList.GetFirstByTypeAndRace(TroopType.Infantry, habitat.Population.DominantRace);

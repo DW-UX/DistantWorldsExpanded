@@ -216,13 +216,13 @@ namespace DistantWorlds.Controls
         {
             if (int_3 >= 0)
             {
-                Bitmap bitmap = method_2(main_0.bitmap_2[int_3], int_0 + 1, int_0 + 1, 1f);
+                Bitmap bitmap = method_2(main_0._ruinsImg[int_3], int_0 + 1, int_0 + 1, 1f);
                 int num = int_6 + (int_0 - bitmap.Height) / 2;
                 graphics_0.DrawImage(bitmap, new Point(int_5, num));
             }
             else if (int_4 >= 0)
             {
-                Bitmap bitmap2 = method_2(main_0.bitmap_8[int_4], int_0 + 1, int_0 + 1, 1f);
+                Bitmap bitmap2 = method_2(main_0._planetaryFacilitiesImg[int_4], int_0 + 1, int_0 + 1, 1f);
                 int num2 = int_6 + (int_0 - bitmap2.Height) / 2;
                 graphics_0.DrawImage(bitmap2, new Point(int_5, num2));
             }

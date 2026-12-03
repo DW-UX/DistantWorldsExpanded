@@ -2211,37 +2211,37 @@ namespace DistantWorlds
 
         public HabitatImageCache habitatImageCache_0;
 
-        internal Bitmap[] bitmap_1;
+        internal Bitmap[] _planetaryRingsImgs;
 
-        internal Bitmap[] bitmap_2;
+        internal Bitmap[] _ruinsImg;
 
-        internal Bitmap[] bitmap_3;
+        internal Bitmap[] _charactersRoleImg;
 
         internal CharacterImageCache characterImageCache_0;
 
         internal Bitmap bitmap_4;
 
-        internal Bitmap bitmap_5;
+        internal Bitmap _lightsEffectImg;
 
         public BuiltObjectImageCache builtObjectImageCache_0;
 
-        public Bitmap[] bitmap_6;
+        public Bitmap[] _fighterBomber1Img;
 
         internal int[] int_5;
 
-        internal Bitmap[] bitmap_7;
+        internal Bitmap[] _fighterBomber2Img;
 
         internal List<Rectangle>[] list_2;
 
-        internal Bitmap[] bitmap_8;
+        internal Bitmap[] _planetaryFacilitiesImg;
 
-        internal Bitmap[] bitmap_9;
+        internal Bitmap[] _plaguesImg;
 
-        internal Bitmap[][] bitmap_10;
+        internal Bitmap[][] _creatures1Img;
 
         internal int[] sveqhmNacy;
 
-        internal Bitmap[][] bitmap_11;
+        internal Bitmap[][] _creatures2Img;
 
         internal Texture2D[][] texture2D_0;
 
@@ -2257,9 +2257,9 @@ namespace DistantWorlds
 
         internal Bitmap[] troopWeaponEffectImg;
 
-        internal Bitmap bitmap_17;
+        internal Bitmap _shieldStrikeEffectImg;
 
-        internal Bitmap[] planetaryShieldEffectImg;
+        internal Bitmap[] _planetaryShieldEffectImg;
 
         internal Bitmap[][] bitmap_19;
 
@@ -2267,7 +2267,7 @@ namespace DistantWorlds
 
         internal Texture2D[] texture2D_1;
 
-        internal Bitmap[] bitmap_21;
+        internal Bitmap[] _componentsImg;
 
         internal Bitmap[] bitmap_22;
 
@@ -2275,15 +2275,15 @@ namespace DistantWorlds
 
         internal RaceImageCache raceImageCache_0;
 
-        internal Bitmap[] bitmap_23;
+        internal Bitmap[] _troopCommonImg;
 
-        internal Bitmap[] bitmap_24;
+        internal Bitmap[] _troopArmoredImg;
 
-        internal Bitmap[] bitmap_25;
+        internal Bitmap[] _troopArtileryImg;
 
-        internal Bitmap[] bitmap_26;
+        internal Bitmap[] _troopSpecialForcesImg;
 
-        internal Bitmap[] bitmap_27;
+        internal Bitmap[] _troopPirateRaiderImg;
 
         public Bitmap[] bitmap_28;
 
@@ -2291,21 +2291,21 @@ namespace DistantWorlds
 
         internal Bitmap[] bitmap_30;
 
-        internal Bitmap bitmap_31;
+        internal Bitmap _panelframeImg;
 
-        internal Bitmap bitmap_32;
+        internal Bitmap _developmentLevelImg;
 
-        internal Bitmap bitmap_33;
+        internal Bitmap _happyImg;
 
-        internal Bitmap bitmap_34;
+        internal Bitmap _neutralImg;
 
-        internal Bitmap bitmap_35;
+        internal Bitmap _sadImg;
 
-        internal Bitmap bitmap_36;
+        internal Bitmap _angryImg;
 
-        internal Bitmap bitmap_37;
+        internal Bitmap _colonyImg;
 
-        internal Bitmap bitmap_38;
+        internal Bitmap _firepowerImg;
 
         //internal Bitmap bitmap_39;
 
@@ -2315,139 +2315,139 @@ namespace DistantWorlds
 
         //internal Bitmap bitmap_42;
 
-        internal Bitmap bitmap_43;
+        internal Bitmap _fleetLeaderImg;
 
-        internal Bitmap bitmap_44;
+        internal Bitmap _capitalImg;
 
-        internal Bitmap bitmap_45;
+        internal Bitmap _pauseresume_PlayImg;
 
-        internal Bitmap bitmap_46;
+        internal Bitmap _pauseresume_PauseImg;
 
-        internal Bitmap bitmap_47;
+        internal Bitmap _galaxyImg;
 
-        internal Bitmap bitmap_48;
+        internal Bitmap _treatyImg;
 
-        internal Bitmap bitmap_49;
+        internal Bitmap _pirateFlagImg;
 
-        internal Bitmap bitmap_50;
+        internal Bitmap _pirateflag_smallImg;
 
-        internal Bitmap bitmap_51;
+        internal Bitmap _charactersImg;
 
-        internal Bitmap bitmap_52;
+        internal Bitmap _moneyImg;
 
-        internal Bitmap bitmap_53;
+        internal Bitmap _automateImg;
 
-        internal Bitmap bitmap_54;
+        internal Bitmap _unautomateImg;
 
-        internal Bitmap bitmap_55;
+        internal Bitmap _refuelImg;
 
-        internal Bitmap bitmap_56;
+        internal Bitmap _scrapbaseImg;
 
-        internal Bitmap bitmap_57;
+        internal Bitmap _emergencyImg;
 
-        internal Bitmap bitmap_58;
+        internal Bitmap _fightersImg;
 
-        internal Bitmap bitmap_59;
+        internal Bitmap _launchfightersImg;
 
-        internal Bitmap bitmap_60;
+        internal Bitmap _launchbombersImg;
 
-        internal Bitmap bitmap_61;
+        internal Bitmap _retrievefightersImg;
 
-        internal Bitmap bitmap_62;
+        internal Bitmap _retrievebombersImg;
 
-        internal Bitmap bitmap_63;
+        internal Bitmap _upgradefightersImg;
 
-        internal Bitmap bitmap_64;
+        internal Bitmap _joinfleetImg;
 
-        internal Bitmap bitmap_65;
+        internal Bitmap _leavefleetImg;
 
-        internal Bitmap bitmap_66;
+        internal Bitmap _retrofitshipImg;
 
-        internal Bitmap bitmap_67;
+        internal Bitmap _retrofitbaseImg;
 
-        internal Bitmap bitmap_68;
+        internal Bitmap _returntotopImg;
 
-        internal Bitmap bitmap_69;
+        internal Bitmap _buildfighterImg;
 
-        internal Bitmap bitmap_70;
+        internal Bitmap _buildbomberImg;
 
-        internal Bitmap bitmap_71;
+        internal Bitmap _colonizeImg;
 
-        internal Bitmap bitmap_72;
+        internal Bitmap _buildImg;
 
-        internal Bitmap bitmap_73;
+        internal Bitmap _constructionImg;
 
-        internal Bitmap bitmap_74;
+        internal Bitmap _loadtroopsImg;
 
-        internal Bitmap bitmap_75;
+        internal Bitmap _stopImg;
 
-        internal Bitmap bitmap_76;
+        internal Bitmap _newfleetImg;
 
-        internal Bitmap bitmap_77;
+        internal Bitmap _scrapfighterImg;
 
-        internal Bitmap bitmap_78;
+        internal Bitmap _UpArrowImg;
 
-        internal Bitmap bitmap_79;
+        internal Bitmap _ScrollUpArrowImg;
 
-        internal Bitmap bitmap_80;
+        internal Bitmap _ScrollDownArrowImg;
 
-        internal Bitmap bitmap_81;
+        internal Bitmap _mineImg;
 
-        internal Bitmap bitmap_82;
+        internal Bitmap _attackImg;
 
-        internal Bitmap bitmap_83;
+        internal Bitmap _researchImg;
 
-        internal Bitmap bitmap_84;
+        internal Bitmap _advisorsuggestionImg;
 
-        internal Bitmap bitmap_85;
+        internal Bitmap _bombardImg;
 
-        internal Bitmap bitmap_86;
+        internal Bitmap _exclamationImg;
 
-        internal Bitmap bitmap_87;
+        internal Bitmap _raidImg;
 
-        internal Bitmap bitmap_88;
+        internal Bitmap _assaultImg;
 
-        internal Bitmap bitmap_89;
+        internal Bitmap _warpjump_largeImg;
 
-        internal Bitmap bitmap_90;
+        internal Bitmap _colonization_largeImg;
 
-        internal Bitmap bitmap_91;
+        internal Bitmap _blankImg;
 
-        internal Bitmap bitmap_92;
+        internal Bitmap _research_smallImg;
 
-        internal Bitmap bitmap_93;
+        internal Bitmap _sceneryImg;
 
-        internal Bitmap bitmap_94;
+        internal Bitmap _territoryImg;
 
-        internal Bitmap bitmap_95;
+        internal Bitmap _longrangescannerImg;
 
-        internal Bitmap bitmap_96;
+        internal Bitmap _travelvectorMilitaryImg;
 
-        internal Bitmap bitmap_97;
+        internal Bitmap _travelvectorCivilianImg;
 
-        internal Bitmap bitmap_98;
+        internal Bitmap _fleetpostureImg;
 
-        internal Bitmap bitmap_99;
+        internal Bitmap _civilianfadeImg;
 
-        internal Bitmap bitmap_100;
+        internal Bitmap _pirateMissionAttackImg;
 
-        internal Bitmap bitmap_101;
+        internal Bitmap _pirateMissionDefendImg;
 
-        internal Bitmap bitmap_102;
+        internal Bitmap _pirateMissionSmuggleImg;
 
-        internal Bitmap bitmap_103;
+        internal Bitmap _SpaceImg;
 
-        internal Bitmap bitmap_104;
+        internal Bitmap _assaultpod_landingImg;
 
-        internal Bitmap bitmap_105;
+        internal Bitmap _arrowheadImg;
 
-        internal Bitmap bitmap_106;
+        internal Bitmap _playstyle_pirateshadowsImg;
 
-        internal Bitmap bitmap_107;
+        internal Bitmap _playstyle_normalshadowsImg;
 
-        internal Bitmap bitmap_108;
+        internal Bitmap _playstyle_pirateclassicImg;
 
-        internal Bitmap bitmap_109;
+        internal Bitmap _playstyle_normalclassicImg;
 
         internal Bitmap bitmap_110;
 
@@ -2483,109 +2483,109 @@ namespace DistantWorlds
 
         internal Bitmap bitmap_125;
 
-        internal Bitmap bitmap_126;
+        internal Bitmap _fleetAttackPostureImg;
 
-        internal Bitmap bitmap_127;
+        internal Bitmap _fleetDefendPostureImg;
 
-        internal Bitmap bitmap_128;
+        internal Bitmap _fleetRangeTargetImg;
 
-        internal Bitmap bitmap_129;
+        internal Bitmap _fleetRangeSystemImg;
 
-        internal Bitmap bitmap_130;
+        internal Bitmap _fleetRangeAreaImg;
 
-        internal Bitmap bitmap_131;
+        internal Bitmap _fleetRangeSectorImg;
 
-        internal Bitmap bitmap_132;
+        internal Bitmap _fleetRangeAnyImg;
 
-        internal Bitmap bitmap_133;
+        internal Bitmap _fleetAttackPointImg;
 
-        internal Bitmap bitmap_134;
+        internal Bitmap _fleetHomeBaseImg;
 
-        internal Bitmap bitmap_135;
+        internal Bitmap _debrisFieldImg;
 
-        internal Bitmap bitmap_136;
+        internal Bitmap _asteroidImg;
 
-        internal Bitmap bitmap_137;
+        internal Bitmap _asteroidFieldImg;
 
-        internal Bitmap bitmap_138;
+        internal Bitmap _eraseitemImg;
 
-        internal Bitmap bitmap_139;
+        internal Bitmap _erasecolonyImg;
 
-        internal Bitmap bitmap_140;
+        internal Bitmap _erasepopulationImg;
 
-        internal Bitmap bitmap_141;
+        internal Bitmap _eraseruinsImg;
 
-        internal Bitmap bitmap_142;
+        internal Bitmap _eraseasteroidfieldImg;
 
-        internal Bitmap bitmap_143;
+        internal Bitmap _expansionPlannerImg;
 
-        internal Bitmap bitmap_144;
+        internal Bitmap _gameEditorImg;
 
-        internal Bitmap bitmap_145;
+        internal Bitmap _keyImg;
 
-        internal Bitmap bitmap_146;
+        internal Bitmap _shipsAndBasesImg;
 
-        internal Bitmap bitmap_147;
+        internal Bitmap _fleetsImg;
 
-        internal Bitmap bitmap_148;
+        internal Bitmap _diplomacyImg;
 
-        internal Bitmap bitmap_149;
+        internal Bitmap _troopsImg;
 
-        internal Bitmap bitmap_150;
+        internal Bitmap _galaxyMapImg;
 
-        internal Bitmap bitmap_151;
+        internal Bitmap _designsImg;
 
-        internal Bitmap bitmap_152;
+        internal Bitmap _empirePolicyImg;
 
-        internal Bitmap bitmap_153;
+        internal Bitmap _empireGraphsImg;
 
-        internal Bitmap bitmap_154;
+        internal Bitmap _messagesImg;
 
-        internal Bitmap bitmap_155;
+        internal Bitmap _galacticHistoryImg;
 
-        internal Bitmap bitmap_156;
+        internal Bitmap _forwardImg;
 
-        internal Bitmap bitmap_157;
+        internal Bitmap _backImg;
 
-        internal Bitmap eqliPoFqeq;
+        internal Bitmap _galactopediaImg;
 
-        internal Bitmap bitmap_158;
+        internal Bitmap _gameOptionsImg;
 
-        internal Bitmap bitmap_159;
+        internal Bitmap _Menu_Tutorials_ActiveImg;
 
-        internal Bitmap bitmap_160;
+        internal Bitmap _Menu_Tutorials_InactiveImg;
 
-        internal Bitmap bitmap_161;
+        internal Bitmap _Menu_StartNewGame_ActiveImg;
 
-        internal Bitmap bitmap_162;
+        internal Bitmap _Menu_StartNewGame_InactiveImg;
 
-        internal Bitmap bitmap_163;
+        internal Bitmap _Menu_LoadGame_ActiveImg;
 
-        internal Bitmap bitmap_164;
+        internal Bitmap _Menu_LoadGame_InactiveImg;
 
-        internal Bitmap bitmap_165;
+        internal Bitmap _Menu_Options_ActiveImg;
 
-        internal Bitmap bitmap_166;
+        internal Bitmap _Menu_Options_InactiveImg;
 
-        internal Bitmap bitmap_167;
+        internal Bitmap _Menu_ChangeTheme_ActiveImg;
 
-        internal Bitmap bitmap_168;
+        internal Bitmap _Menu_ChangeTheme_InactiveImg;
 
-        internal Bitmap bitmap_169;
+        internal Bitmap _Menu_Exit_ActiveImg;
 
-        internal Bitmap bitmap_170;
+        internal Bitmap _Menu_Exit_InactiveImg;
 
-        internal Bitmap bitmap_171;
+        internal Bitmap _Menu_Galactopedia_ActiveImg;
 
-        internal Bitmap bitmap_172;
+        internal Bitmap _Menu_Galactopedia_InactiveImg;
 
-        internal Bitmap iEycGdoMqb;
+        internal Bitmap _Menu_Credits_ActiveImg;
 
-        internal Bitmap bitmap_173;
+        internal Bitmap _Menu_Credits_InactiveImg;
 
-        internal Bitmap bitmap_174;
+        internal Bitmap _Menu_CheckForUpdates_ActiveImg;
 
-        internal Bitmap bitmap_175;
+        internal Bitmap _Menu_CheckForUpdates_InactiveImg;
 
         internal Bitmap galaxyBackdropImg;
 
@@ -2639,29 +2639,29 @@ namespace DistantWorlds
 
         internal bool bool_15;
 
-        internal Bitmap bitmap_187;
+        internal Bitmap _systemInfluenceEffectImg;
 
-        internal Bitmap bitmap_188;
+        internal Bitmap _longRangeScannerEffectImg;
 
-        internal Bitmap bitmap_189;
+        internal Bitmap _storyEventImg;
 
-        internal Bitmap bitmap_190;
+        internal Bitmap _storyMessageImg;
 
-        internal Bitmap bitmap_191;
+        internal Bitmap _shadingImg;
 
-        internal Bitmap[] bitmap_192;
+        internal Bitmap[] _nebulaeCloudOverlayImg;
 
-        internal Bitmap[] bitmap_193;
+        internal Bitmap[] _nebulaeCloudSparseImg;
 
-        internal Bitmap[] bitmap_194;
+        internal Bitmap[] _habQualityDamageImg;
 
-        internal Bitmap[] bitmap_195;
+        internal Bitmap[] _habVolcanitCountImg;
 
-        internal Bitmap[] bitmap_196;
+        internal Bitmap[] _starsImg;
 
-        internal Bitmap[] bitmap_197;
+        internal Bitmap[] _starFlares32Img;
 
-        internal Bitmap[] bitmap_198;
+        internal Bitmap[] _starFlares16Img;
 
         //internal int int_6;
 
@@ -2675,43 +2675,43 @@ namespace DistantWorlds
 
         internal int int_10;
 
-        internal Bitmap[] bitmap_199;
+        internal Bitmap[] _blackhole1Img;
 
-        internal Bitmap[] bitmap_200;
+        internal Bitmap[] _blackhole2Img;
 
-        internal Bitmap[] bitmap_201;
+        internal Bitmap[] _starRaysBImg;
 
-        internal Bitmap[] bitmap_202;
+        internal Bitmap[] _starRayCImg;
 
         //internal Bitmap[] bitmap_203;
 
-        internal Bitmap[] bitmap_204;
+        internal Bitmap[] _starDiscImg;
 
-        internal Bitmap[] cloudeImagesArray;
+        internal Bitmap[] nebulaeCloudeImagesArray;
 
-        internal Bitmap[] bitmap_206;
+        internal Bitmap[] _supernovaeImg;
 
         //internal Bitmap[] bitmap_207;
 
         //internal Bitmap[] bitmap_208;
 
-        public List<Bitmap[]> list_3;
+        public List<Bitmap[]> _hyperEnterImg;
 
-        public List<Bitmap[]> list_4;
+        public List<Bitmap[]> _hyperExitImg;
 
-        internal Bitmap[] bitmap_209;
+        internal Bitmap[] _engineThrusters;
 
-        internal Bitmap[] bitmap_210;
+        internal Bitmap[] _miningEffectImg;
 
-        internal Bitmap[] bitmap_211;
+        internal Bitmap[] _gasMiningEffectImg;
 
-        internal Bitmap[] bitmap_212;
+        internal Bitmap[] _constructionEffectImg;
 
         //internal Bitmap[] bitmap_213;
 
         //internal Bitmap[] bitmap_214;
 
-        internal Bitmap[] bitmap_215;
+        internal Bitmap[] _tractorBeamStrikeEffectImg;
 
         internal Bitmap[] bitmap_216;
 

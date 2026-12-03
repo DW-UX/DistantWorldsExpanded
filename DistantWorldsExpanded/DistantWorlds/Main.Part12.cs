@@ -441,7 +441,7 @@ namespace DistantWorlds
                 string_33 = text + string_31 + "\\";
             }
             picGameEditor.Image = method_55(string_32, text, string_33, "gameEditorButton.png");
-            picGameEditorEnterPassword.Image = bitmap_145;
+            picGameEditorEnterPassword.Image = _keyImg;
             tbtnColonies.Image = method_55(string_32, text, string_33, "coloniesButton.png");
             tbtnBuiltObjects.Image = method_55(string_32, text, string_33, "shipsAndBasesButton.png");
             tbtnEmpires.Image = method_55(string_32, text, string_33, "diplomacyButton.png");
@@ -461,30 +461,30 @@ namespace DistantWorlds
             btnGameMenu.Image = method_55(string_32, text, string_33, "gameOptionsButton.png");
             if (_Game != null && _Game.Galaxy != null && _Game.Galaxy.TimeState == GalaxyTimeState.Paused)
             {
-                btnPlayPause.Image = bitmap_46;
+                btnPlayPause.Image = _pauseresume_PauseImg;
             }
             else
             {
-                btnPlayPause.Image = bitmap_45;
+                btnPlayPause.Image = _pauseresume_PlayImg;
             }
             btnHelp.Image = method_55(string_32, text, string_33, "galactopediaButton.png");
             btnEncyclopediaHome.Image = method_55(string_32, text, string_33, "galactopediaHome.png");
-            btnEncyclopediaForward.Image = bitmap_156;
-            btnEncyclopediaBack.Image = bitmap_157;
-            pnlColonyInfo.HeaderIcon = bitmap_37;
-            pnlBuiltObjectInfo.HeaderIcon = bitmap_146;
-            pnlEmpireInfo.HeaderIcon = bitmap_148;
-            pnlTroopInfo.HeaderIcon = bitmap_149;
-            CaLkaMyrMQ.HeaderIcon = bitmap_150;
-            pnlShipGroupInfo.HeaderIcon = bitmap_147;
-            kYdDyYeMls.HeaderIcon = bitmap_51;
-            pnlDesigns.HeaderIcon = bitmap_151;
-            pnlExpansionPlanner.HeaderIcon = bitmap_143;
-            pnlEmpirePolicy.HeaderIcon = bitmap_152;
-            vHfFsoqMev.HeaderIcon = bitmap_153;
-            pnlMessageHistory.HeaderIcon = bitmap_154;
-            pnlEncyclopedia.HeaderIcon = eqliPoFqeq;
-            pnlBuildOrder.HeaderIcon = bitmap_72;
+            btnEncyclopediaForward.Image = _forwardImg;
+            btnEncyclopediaBack.Image = _backImg;
+            pnlColonyInfo.HeaderIcon = _colonyImg;
+            pnlBuiltObjectInfo.HeaderIcon = _shipsAndBasesImg;
+            pnlEmpireInfo.HeaderIcon = _diplomacyImg;
+            pnlTroopInfo.HeaderIcon = _troopsImg;
+            CaLkaMyrMQ.HeaderIcon = _galaxyMapImg;
+            pnlShipGroupInfo.HeaderIcon = _fleetsImg;
+            kYdDyYeMls.HeaderIcon = _charactersImg;
+            pnlDesigns.HeaderIcon = _designsImg;
+            pnlExpansionPlanner.HeaderIcon = _expansionPlannerImg;
+            pnlEmpirePolicy.HeaderIcon = _empirePolicyImg;
+            vHfFsoqMev.HeaderIcon = _empireGraphsImg;
+            pnlMessageHistory.HeaderIcon = _messagesImg;
+            pnlEncyclopedia.HeaderIcon = _galactopediaImg;
+            pnlBuildOrder.HeaderIcon = _buildImg;
             pnlColonyInfo.DoLayout();
             pnlBuiltObjectInfo.DoLayout();
             pnlEmpireInfo.DoLayout();
@@ -516,8 +516,8 @@ namespace DistantWorlds
             btnCycleShipStance.Image = method_55(string_32, text, string_33, "shipStance.png");
             btnLockView.Image = method_55(string_32, text, string_33, "lockView.png");
             btnSelectNearestMilitary.Image = method_55(string_32, text, string_33, "nearestMilitary.png");
-            btnSelectionBack.Image = bitmap_157;
-            btnSelectionForward.Image = bitmap_156;
+            btnSelectionBack.Image = _backImg;
+            btnSelectionForward.Image = _forwardImg;
             btnSelectionPanelSize.Image = method_55(string_32, text, string_33, "selectionPanelSize.png");
             btnZoomColony.Image = method_55(string_32, text, string_33, "zoomColony.png");
             btnZoomIn.Image = method_55(string_32, text, string_33, "zoomIn.png");
@@ -526,8 +526,8 @@ namespace DistantWorlds
             jQaYpdpkDs.Image = method_55(string_32, text, string_33, "zoomSector.png");
             btnZoomSelection.Image = method_55(string_32, text, string_33, "zoomSelection.png");
             btnZoomSystem.Image = method_55(string_32, text, string_33, "zoomSystem.png");
-            btnEncyclopediaBack.Image = bitmap_157;
-            btnEncyclopediaForward.Image = bitmap_156;
+            btnEncyclopediaBack.Image = _backImg;
+            btnEncyclopediaForward.Image = _forwardImg;
             btnEncyclopediaHome.Image = method_55(string_32, text, string_33, "galactopediaHome.png");
         }
 
@@ -621,144 +621,144 @@ namespace DistantWorlds
                 }
             }
             Parallel.Invoke(
-                () => bitmap_33 = method_11(string_33, text2, text, "happy.png", bool_28: true),
-                () => bitmap_34 = method_11(string_33, text2, text, "neutral.png", bool_28: true),
-                () => bitmap_35 = method_11(string_33, text2, text, "sad.png", bool_28: true),
-                () => bitmap_36 = method_11(string_33, text2, text, "angry.png", bool_28: true),
-                () => bitmap_32 = method_11(string_33, text2, text, "developmentLevel.png", bool_28: true),
-                () => bitmap_37 = method_11(string_33, text2, text, "colony.png", bool_28: true),
-                () => bitmap_38 = method_11(string_33, text2, text, "firepower.png", bool_28: true),
-                () => bitmap_43 = method_11(string_33, text2, text, "fleetLeader.png", bool_28: true),
-                () => bitmap_44 = method_11(string_33, text2, text, "capital.png", bool_28: true),
-                () => bitmap_55 = method_11(string_33, text2, text, "refuel.png", bool_28: true),
-                () => bitmap_56 = method_11(string_33, text2, text, "scrapbase.png", bool_28: true),
-                () => bitmap_45 = method_11(string_33, text2, text, "pauseresume_Play.png", bool_28: true),
-                () => bitmap_46 = method_11(string_33, text2, text, "pauseresume_Pause.png", bool_28: true),
-                () => bitmap_47 = method_10(text2, text, "galaxy.png", bool_28: true),
-                () => bitmap_48 = method_11(string_33, text2, text, "treaty.png", bool_28: true),
-                () => bitmap_189 = method_10(text2, text, "storyEvent.jpg", bool_28: true),
-                () => bitmap_190 = method_10(text2, text, "storyMessage.jpg", bool_28: true),
-                () => bitmap_49 = method_11(string_33, text2, text, "pirateflag.png", bool_28: true),
-                () => bitmap_50 = method_11(string_33, text2, text, "pirateflag_small.png", bool_28: true),
-                () => bitmap_51 = method_11(string_33, text2, text, "characters.png", bool_28: true),
-                () => bitmap_52 = method_11(string_33, text2, text, "money.png", bool_28: true),
-                () => bitmap_53 = method_11(string_33, text2, text, "automate.png", bool_28: true),
-                () => bitmap_54 = method_11(string_33, text2, text, "unautomate.png", bool_28: true),
-                () => bitmap_57 = method_11(string_33, text2, text, "emergency.png", bool_28: true),
-                () => bitmap_58 = method_11(string_33, text2, text, "fighters.png", bool_28: true),
-                () => bitmap_59 = method_11(string_33, text2, text, "launchfighters.png", bool_28: true),
-                () => bitmap_60 = method_11(string_33, text2, text, "launchbombers.png", bool_28: true),
-                () => bitmap_61 = method_11(string_33, text2, text, "retrievefighters.png", bool_28: true),
-                () => bitmap_62 = method_11(string_33, text2, text, "retrievebombers.png", bool_28: true),
-                () => bitmap_63 = method_11(string_33, text2, text, "upgradefighters.png", bool_28: true),
-                () => bitmap_64 = method_11(string_33, text2, text, "joinfleet.png", bool_28: true),
-                () => bitmap_65 = method_11(string_33, text2, text, "leavefleet.png", bool_28: true),
-                () => bitmap_66 = method_11(string_33, text2, text, "retrofitship.png", bool_28: true),
-                () => bitmap_67 = method_11(string_33, text2, text, "retrofitbase.png", bool_28: true),
-                () => bitmap_68 = method_11(string_33, text2, text, "returntotop.png", bool_28: true),
-                () => bitmap_69 = method_11(string_33, text2, text, "buildfighter.png", bool_28: true),
-                () => bitmap_70 = method_11(string_33, text2, text, "buildbomber.png", bool_28: true),
-                () => bitmap_71 = method_11(string_33, text2, text, "colonize.png", bool_28: true),
-                () => bitmap_72 = method_11(string_33, text2, text, "build.png", bool_28: true),
-                () => bitmap_73 = method_11(string_33, text2, text, "construction.png", bool_28: true),
-                () => bitmap_74 = method_11(string_33, text2, text, "loadtroops.png", bool_28: true),
-                () => bitmap_75 = method_11(string_33, text2, text, "stop.png", bool_28: true),
-                () => bitmap_76 = method_11(string_33, text2, text, "newfleet.png", bool_28: true),
-                () => bitmap_77 = method_11(string_33, text2, text, "scrapfighter.png", bool_28: true),
-                () => bitmap_83 = method_11(string_33, text2, text, "research.png", bool_28: true),
-                () => bitmap_84 = method_11(string_33, text2, text, "advisorsuggestion.png", bool_28: true),
-                () => bitmap_85 = method_11(string_33, text2, text, "bombard.png", bool_28: true),
-                () => bitmap_86 = method_11(string_33, text2, text, "exclamation.png", bool_28: true),
-                () => bitmap_87 = method_11(string_33, text2, text, "raid.png", bool_28: true),
-                () => bitmap_88 = method_11(string_33, text2, text, "assault.png", bool_28: true),
-                () => bitmap_78 = method_11(string_33, text2, text, "UpArrow.png", bool_28: true),
-                () => bitmap_79 = method_11(string_33, text2, text, "ScrollUpArrow.png", bool_28: true),
-                () => bitmap_80 = method_11(string_33, text2, text, "ScrollDownArrow.png", bool_28: true),
-                () => bitmap_91 = method_10(text2, text, "blank.png", bool_28: true),
-                () => bitmap_31 = method_11(string_33, text2, text, "panelframe.png", bool_28: true),
-                () => bitmap_136 = method_11(string_33, text2, text, "asteroid.png", bool_28: true),
-                () => bitmap_137 = method_11(string_33, text2, text, "asteroidField.png", bool_28: true),
-                () => bitmap_135 = method_11(string_33, text2, text, "debrisField.png", bool_28: true),
-                () => bitmap_138 = method_11(string_33, text2, text, "eraseitem.png", bool_28: true),
-                () => bitmap_139 = method_11(string_33, text2, text, "erasecolony.png", bool_28: true),
-                () => bitmap_140 = method_11(string_33, text2, text, "erasepopulation.png", bool_28: true),
-                () => bitmap_141 = method_11(string_33, text2, text, "eraseruins.png", bool_28: true),
-                () => bitmap_142 = method_11(string_33, text2, text, "eraseasteroidfield.png", bool_28: true),
-                () => bitmap_81 = method_11(string_33, text2, text, "mine.png", bool_28: true),
-                () => bitmap_82 = method_11(string_33, text2, text, "attack.png", bool_28: true),
-                () => bitmap_126 = method_11(string_33, text2, text, "fleetAttackPosture.png", bool_28: true),
-                () => bitmap_127 = method_11(string_33, text2, text, "fleetDefendPosture.png", bool_28: true),
-                () => bitmap_128 = method_11(string_33, text2, text, "fleetRangeTarget.png", bool_28: true),
-                () => bitmap_129 = method_11(string_33, text2, text, "fleetRangeSystem.png", bool_28: true),
-                () => bitmap_130 = method_11(string_33, text2, text, "fleetRangeArea.png", bool_28: true),
-                () => bitmap_131 = method_11(string_33, text2, text, "fleetRangeSector.png", bool_28: true),
-                () => bitmap_132 = method_11(string_33, text2, text, "fleetRangeAny.png", bool_28: true),
-                () => bitmap_133 = method_11(string_33, text2, text, "fleetAttackPoint.png", bool_28: true),
-                () => bitmap_134 = method_11(string_33, text2, text, "fleetHomeBase.png", bool_28: true),
-                () => bitmap_92 = method_11(string_33, text2, text, "research_small.png", bool_28: true),
-                () => bitmap_93 = method_11(string_33, text2, text, "scenery.png", bool_28: true),
-                () => bitmap_94 = method_11(string_33, text2, text, "territory.png", bool_28: true),
-                () => bitmap_95 = method_11(string_33, text2, text, "longrangescanner.png", bool_28: true),
-                () => bitmap_96 = method_11(string_33, text2, text, "travelvectorMilitary.png", bool_28: true),
-                () => bitmap_97 = method_11(string_33, text2, text, "travelvectorCivilian.png", bool_28: true),
-                () => bitmap_98 = method_11(string_33, text2, text, "fleetposture.png", bool_28: true),
-                () => bitmap_99 = method_11(string_33, text2, text, "civilianfade.png", bool_28: true),
-                () => bitmap_89 = method_11(string_33, text2, text, "warpjump_large.png", bool_28: true),
-                () => bitmap_90 = method_11(string_33, text2, text, "colonization_large.png", bool_28: true),
-                () => bitmap_100 = method_11(string_33, text2, text, "pirateMissionAttack.png", bool_28: true),
-                () => bitmap_101 = method_11(string_33, text2, text, "pirateMissionDefend.png", bool_28: true),
-                () => bitmap_102 = method_11(string_33, text2, text, "pirateMissionSmuggle.png", bool_28: true),
-                () => bitmap_103 = method_11(string_33, text2, text, "Space.png", bool_28: true),
-                () => bitmap_105 = method_10(text2, text, "arrowhead.png", bool_28: true),
-                () => bitmap_104 = method_11(string_33, text2, text, "assaultpod_landing.png", bool_28: true),
-                () => bitmap_106 = method_10(text2, text, "playstyle_pirateshadows.png", bool_28: true),
-                () => bitmap_107 = method_10(text2, text, "playstyle_normalshadows.png", bool_28: true),
-                () => bitmap_108 = method_10(text2, text, "playstyle_pirateclassic.png", bool_28: true),
-                () => bitmap_109 = method_10(text2, text, "playstyle_normalclassic.png", bool_28: true),
-                () => bitmap_3[0] = method_11(string_33, text2, text, "characterRole_Leader.png", bool_28: true),
-                () => bitmap_3[1] = method_11(string_33, text2, text, "characterRole_Ambassador.png", bool_28: true),
-                () => bitmap_3[2] = method_11(string_33, text2, text, "characterRole_ColonyGovernor.png", bool_28: true),
-                () => bitmap_3[3] = method_11(string_33, text2, text, "characterRole_FleetAdmiral.png", bool_28: true),
-                () => bitmap_3[4] = method_11(string_33, text2, text, "characterRole_TroopGeneral.png", bool_28: true),
-                () => bitmap_3[5] = method_11(string_33, text2, text, "characterRole_IntelligenceAgent.png", bool_28: true),
-                () => bitmap_3[6] = method_11(string_33, text2, text, "characterRole_Scientist.png", bool_28: true),
-                () => bitmap_3[7] = method_11(string_33, text2, text, "characterRole_PirateLeader.png", bool_28: true),
-                () => bitmap_3[8] = method_11(string_33, text2, text, "characterRole_ShipCaptain.png", bool_28: true),
-                () => bitmap_143 = method_11(string_33, text2, text, "expansionPlanner.png", bool_28: true),
-                () => bitmap_144 = method_11(string_33, text2, text, "gameEditor.png", bool_28: true),
-                () => bitmap_145 = method_11(string_33, text2, text, "key.png", bool_28: true),
-                () => bitmap_146 = method_11(string_33, text2, text, "shipsAndBases.png", bool_28: true),
-                () => bitmap_147 = method_11(string_33, text2, text, "fleets.png", bool_28: true),
-                () => bitmap_148 = method_11(string_33, text2, text, "diplomacy.png", bool_28: true),
-                () => bitmap_149 = method_11(string_33, text2, text, "troops.png", bool_28: true),
-                () => bitmap_150 = method_11(string_33, text2, text, "galaxyMap.png", bool_28: true),
-                () => bitmap_151 = method_11(string_33, text2, text, "designs.png", bool_28: true),
-                () => bitmap_152 = method_11(string_33, text2, text, "empirePolicy.png", bool_28: true),
-                () => bitmap_153 = method_11(string_33, text2, text, "empireGraphs.png", bool_28: true),
-                () => bitmap_154 = method_11(string_33, text2, text, "messages.png", bool_28: true),
-                () => bitmap_155 = method_11(string_33, text2, text, "galacticHistory.png", bool_28: true),
-                () => bitmap_156 = method_11(string_33, text2, text, "forward.png", bool_28: true),
-                () => bitmap_157 = method_11(string_33, text2, text, "back.png", bool_28: true),
-                () => eqliPoFqeq = method_11(string_33, text2, text, "galactopedia.png", bool_28: true),
-                () => bitmap_158 = method_11(string_33, text2, text, "gameOptions.png", bool_28: true),
-                () => bitmap_159 = method_10(text2, text, "Menu_Tutorials_Active.png", bool_28: true),
-                () => bitmap_160 = method_10(text2, text, "Menu_Tutorials_Inactive.png", bool_28: true),
-                () => bitmap_161 = method_10(text2, text, "Menu_StartNewGame_Active.png", bool_28: true),
-                () => bitmap_162 = method_10(text2, text, "Menu_StartNewGame_Inactive.png", bool_28: true),
-                () => bitmap_163 = method_10(text2, text, "Menu_LoadGame_Active.png", bool_28: true),
-                () => bitmap_164 = method_10(text2, text, "Menu_LoadGame_Inactive.png", bool_28: true),
-                () => bitmap_165 = method_10(text2, text, "Menu_Options_Active.png", bool_28: true),
-                () => bitmap_166 = method_10(text2, text, "Menu_Options_Inactive.png", bool_28: true),
-                () => bitmap_167 = method_10(text2, text, "Menu_ChangeTheme_Active.png", bool_28: true),
-                () => bitmap_168 = method_10(text2, text, "Menu_ChangeTheme_Inactive.png", bool_28: true),
-                () => bitmap_169 = method_10(text2, text, "Menu_Exit_Active.png", bool_28: true),
-                () => bitmap_170 = method_10(text2, text, "Menu_Exit_Inactive.png", bool_28: true),
-                () => bitmap_171 = method_10(text2, text, "Menu_Galactopedia_Active.png", bool_28: true),
-                () => bitmap_172 = method_10(text2, text, "Menu_Galactopedia_Inactive.png", bool_28: true),
-                () => iEycGdoMqb = method_10(text2, text, "Menu_Credits_Active.png", bool_28: true),
-                () => bitmap_173 = method_10(text2, text, "Menu_Credits_Inactive.png", bool_28: true),
-                () => bitmap_174 = method_10(text2, text, "Menu_CheckForUpdates_Active.png", bool_28: true),
-                () => bitmap_175 = method_10(text2, text, "Menu_CheckForUpdates_Inactive.png", bool_28: true)
+                () => _happyImg = method_11(string_33, text2, text, "happy.png", bool_28: true),
+                () => _neutralImg = method_11(string_33, text2, text, "neutral.png", bool_28: true),
+                () => _sadImg = method_11(string_33, text2, text, "sad.png", bool_28: true),
+                () => _angryImg = method_11(string_33, text2, text, "angry.png", bool_28: true),
+                () => _developmentLevelImg = method_11(string_33, text2, text, "developmentLevel.png", bool_28: true),
+                () => _colonyImg = method_11(string_33, text2, text, "colony.png", bool_28: true),
+                () => _firepowerImg = method_11(string_33, text2, text, "firepower.png", bool_28: true),
+                () => _fleetLeaderImg = method_11(string_33, text2, text, "fleetLeader.png", bool_28: true),
+                () => _capitalImg = method_11(string_33, text2, text, "capital.png", bool_28: true),
+                () => _refuelImg = method_11(string_33, text2, text, "refuel.png", bool_28: true),
+                () => _scrapbaseImg = method_11(string_33, text2, text, "scrapbase.png", bool_28: true),
+                () => _pauseresume_PlayImg = method_11(string_33, text2, text, "pauseresume_Play.png", bool_28: true),
+                () => _pauseresume_PauseImg = method_11(string_33, text2, text, "pauseresume_Pause.png", bool_28: true),
+                () => _galaxyImg = method_10(text2, text, "galaxy.png", bool_28: true),
+                () => _treatyImg = method_11(string_33, text2, text, "treaty.png", bool_28: true),
+                () => _storyEventImg = method_10(text2, text, "storyEvent.jpg", bool_28: true),
+                () => _storyMessageImg = method_10(text2, text, "storyMessage.jpg", bool_28: true),
+                () => _pirateFlagImg = method_11(string_33, text2, text, "pirateflag.png", bool_28: true),
+                () => _pirateflag_smallImg = method_11(string_33, text2, text, "pirateflag_small.png", bool_28: true),
+                () => _charactersImg = method_11(string_33, text2, text, "characters.png", bool_28: true),
+                () => _moneyImg = method_11(string_33, text2, text, "money.png", bool_28: true),
+                () => _automateImg = method_11(string_33, text2, text, "automate.png", bool_28: true),
+                () => _unautomateImg = method_11(string_33, text2, text, "unautomate.png", bool_28: true),
+                () => _emergencyImg = method_11(string_33, text2, text, "emergency.png", bool_28: true),
+                () => _fightersImg = method_11(string_33, text2, text, "fighters.png", bool_28: true),
+                () => _launchfightersImg = method_11(string_33, text2, text, "launchfighters.png", bool_28: true),
+                () => _launchbombersImg = method_11(string_33, text2, text, "launchbombers.png", bool_28: true),
+                () => _retrievefightersImg = method_11(string_33, text2, text, "retrievefighters.png", bool_28: true),
+                () => _retrievebombersImg = method_11(string_33, text2, text, "retrievebombers.png", bool_28: true),
+                () => _upgradefightersImg = method_11(string_33, text2, text, "upgradefighters.png", bool_28: true),
+                () => _joinfleetImg = method_11(string_33, text2, text, "joinfleet.png", bool_28: true),
+                () => _leavefleetImg = method_11(string_33, text2, text, "leavefleet.png", bool_28: true),
+                () => _retrofitshipImg = method_11(string_33, text2, text, "retrofitship.png", bool_28: true),
+                () => _retrofitbaseImg = method_11(string_33, text2, text, "retrofitbase.png", bool_28: true),
+                () => _returntotopImg = method_11(string_33, text2, text, "returntotop.png", bool_28: true),
+                () => _buildfighterImg = method_11(string_33, text2, text, "buildfighter.png", bool_28: true),
+                () => _buildbomberImg = method_11(string_33, text2, text, "buildbomber.png", bool_28: true),
+                () => _colonizeImg = method_11(string_33, text2, text, "colonize.png", bool_28: true),
+                () => _buildImg = method_11(string_33, text2, text, "build.png", bool_28: true),
+                () => _constructionImg = method_11(string_33, text2, text, "construction.png", bool_28: true),
+                () => _loadtroopsImg = method_11(string_33, text2, text, "loadtroops.png", bool_28: true),
+                () => _stopImg = method_11(string_33, text2, text, "stop.png", bool_28: true),
+                () => _newfleetImg = method_11(string_33, text2, text, "newfleet.png", bool_28: true),
+                () => _scrapfighterImg = method_11(string_33, text2, text, "scrapfighter.png", bool_28: true),
+                () => _researchImg = method_11(string_33, text2, text, "research.png", bool_28: true),
+                () => _advisorsuggestionImg = method_11(string_33, text2, text, "advisorsuggestion.png", bool_28: true),
+                () => _bombardImg = method_11(string_33, text2, text, "bombard.png", bool_28: true),
+                () => _exclamationImg = method_11(string_33, text2, text, "exclamation.png", bool_28: true),
+                () => _raidImg = method_11(string_33, text2, text, "raid.png", bool_28: true),
+                () => _assaultImg = method_11(string_33, text2, text, "assault.png", bool_28: true),
+                () => _UpArrowImg = method_11(string_33, text2, text, "UpArrow.png", bool_28: true),
+                () => _ScrollUpArrowImg = method_11(string_33, text2, text, "ScrollUpArrow.png", bool_28: true),
+                () => _ScrollDownArrowImg = method_11(string_33, text2, text, "ScrollDownArrow.png", bool_28: true),
+                () => _blankImg = method_10(text2, text, "blank.png", bool_28: true),
+                () => _panelframeImg = method_11(string_33, text2, text, "panelframe.png", bool_28: true),
+                () => _asteroidImg = method_11(string_33, text2, text, "asteroid.png", bool_28: true),
+                () => _asteroidFieldImg = method_11(string_33, text2, text, "asteroidField.png", bool_28: true),
+                () => _debrisFieldImg = method_11(string_33, text2, text, "debrisField.png", bool_28: true),
+                () => _eraseitemImg = method_11(string_33, text2, text, "eraseitem.png", bool_28: true),
+                () => _erasecolonyImg = method_11(string_33, text2, text, "erasecolony.png", bool_28: true),
+                () => _erasepopulationImg = method_11(string_33, text2, text, "erasepopulation.png", bool_28: true),
+                () => _eraseruinsImg = method_11(string_33, text2, text, "eraseruins.png", bool_28: true),
+                () => _eraseasteroidfieldImg = method_11(string_33, text2, text, "eraseasteroidfield.png", bool_28: true),
+                () => _mineImg = method_11(string_33, text2, text, "mine.png", bool_28: true),
+                () => _attackImg = method_11(string_33, text2, text, "attack.png", bool_28: true),
+                () => _fleetAttackPostureImg = method_11(string_33, text2, text, "fleetAttackPosture.png", bool_28: true),
+                () => _fleetDefendPostureImg = method_11(string_33, text2, text, "fleetDefendPosture.png", bool_28: true),
+                () => _fleetRangeTargetImg = method_11(string_33, text2, text, "fleetRangeTarget.png", bool_28: true),
+                () => _fleetRangeSystemImg = method_11(string_33, text2, text, "fleetRangeSystem.png", bool_28: true),
+                () => _fleetRangeAreaImg = method_11(string_33, text2, text, "fleetRangeArea.png", bool_28: true),
+                () => _fleetRangeSectorImg = method_11(string_33, text2, text, "fleetRangeSector.png", bool_28: true),
+                () => _fleetRangeAnyImg = method_11(string_33, text2, text, "fleetRangeAny.png", bool_28: true),
+                () => _fleetAttackPointImg = method_11(string_33, text2, text, "fleetAttackPoint.png", bool_28: true),
+                () => _fleetHomeBaseImg = method_11(string_33, text2, text, "fleetHomeBase.png", bool_28: true),
+                () => _research_smallImg = method_11(string_33, text2, text, "research_small.png", bool_28: true),
+                () => _sceneryImg = method_11(string_33, text2, text, "scenery.png", bool_28: true),
+                () => _territoryImg = method_11(string_33, text2, text, "territory.png", bool_28: true),
+                () => _longrangescannerImg = method_11(string_33, text2, text, "longrangescanner.png", bool_28: true),
+                () => _travelvectorMilitaryImg = method_11(string_33, text2, text, "travelvectorMilitary.png", bool_28: true),
+                () => _travelvectorCivilianImg = method_11(string_33, text2, text, "travelvectorCivilian.png", bool_28: true),
+                () => _fleetpostureImg = method_11(string_33, text2, text, "fleetposture.png", bool_28: true),
+                () => _civilianfadeImg = method_11(string_33, text2, text, "civilianfade.png", bool_28: true),
+                () => _warpjump_largeImg = method_11(string_33, text2, text, "warpjump_large.png", bool_28: true),
+                () => _colonization_largeImg = method_11(string_33, text2, text, "colonization_large.png", bool_28: true),
+                () => _pirateMissionAttackImg = method_11(string_33, text2, text, "pirateMissionAttack.png", bool_28: true),
+                () => _pirateMissionDefendImg = method_11(string_33, text2, text, "pirateMissionDefend.png", bool_28: true),
+                () => _pirateMissionSmuggleImg = method_11(string_33, text2, text, "pirateMissionSmuggle.png", bool_28: true),
+                () => _SpaceImg = method_11(string_33, text2, text, "Space.png", bool_28: true),
+                () => _arrowheadImg = method_10(text2, text, "arrowhead.png", bool_28: true),
+                () => _assaultpod_landingImg = method_11(string_33, text2, text, "assaultpod_landing.png", bool_28: true),
+                () => _playstyle_pirateshadowsImg = method_10(text2, text, "playstyle_pirateshadows.png", bool_28: true),
+                () => _playstyle_normalshadowsImg = method_10(text2, text, "playstyle_normalshadows.png", bool_28: true),
+                () => _playstyle_pirateclassicImg = method_10(text2, text, "playstyle_pirateclassic.png", bool_28: true),
+                () => _playstyle_normalclassicImg = method_10(text2, text, "playstyle_normalclassic.png", bool_28: true),
+                () => _charactersRoleImg[0] = method_11(string_33, text2, text, "characterRole_Leader.png", bool_28: true),
+                () => _charactersRoleImg[1] = method_11(string_33, text2, text, "characterRole_Ambassador.png", bool_28: true),
+                () => _charactersRoleImg[2] = method_11(string_33, text2, text, "characterRole_ColonyGovernor.png", bool_28: true),
+                () => _charactersRoleImg[3] = method_11(string_33, text2, text, "characterRole_FleetAdmiral.png", bool_28: true),
+                () => _charactersRoleImg[4] = method_11(string_33, text2, text, "characterRole_TroopGeneral.png", bool_28: true),
+                () => _charactersRoleImg[5] = method_11(string_33, text2, text, "characterRole_IntelligenceAgent.png", bool_28: true),
+                () => _charactersRoleImg[6] = method_11(string_33, text2, text, "characterRole_Scientist.png", bool_28: true),
+                () => _charactersRoleImg[7] = method_11(string_33, text2, text, "characterRole_PirateLeader.png", bool_28: true),
+                () => _charactersRoleImg[8] = method_11(string_33, text2, text, "characterRole_ShipCaptain.png", bool_28: true),
+                () => _expansionPlannerImg = method_11(string_33, text2, text, "expansionPlanner.png", bool_28: true),
+                () => _gameEditorImg = method_11(string_33, text2, text, "gameEditor.png", bool_28: true),
+                () => _keyImg = method_11(string_33, text2, text, "key.png", bool_28: true),
+                () => _shipsAndBasesImg = method_11(string_33, text2, text, "shipsAndBases.png", bool_28: true),
+                () => _fleetsImg = method_11(string_33, text2, text, "fleets.png", bool_28: true),
+                () => _diplomacyImg = method_11(string_33, text2, text, "diplomacy.png", bool_28: true),
+                () => _troopsImg = method_11(string_33, text2, text, "troops.png", bool_28: true),
+                () => _galaxyMapImg = method_11(string_33, text2, text, "galaxyMap.png", bool_28: true),
+                () => _designsImg = method_11(string_33, text2, text, "designs.png", bool_28: true),
+                () => _empirePolicyImg = method_11(string_33, text2, text, "empirePolicy.png", bool_28: true),
+                () => _empireGraphsImg = method_11(string_33, text2, text, "empireGraphs.png", bool_28: true),
+                () => _messagesImg = method_11(string_33, text2, text, "messages.png", bool_28: true),
+                () => _galacticHistoryImg = method_11(string_33, text2, text, "galacticHistory.png", bool_28: true),
+                () => _forwardImg = method_11(string_33, text2, text, "forward.png", bool_28: true),
+                () => _backImg = method_11(string_33, text2, text, "back.png", bool_28: true),
+                () => _galactopediaImg = method_11(string_33, text2, text, "galactopedia.png", bool_28: true),
+                () => _gameOptionsImg = method_11(string_33, text2, text, "gameOptions.png", bool_28: true),
+                () => _Menu_Tutorials_ActiveImg = method_10(text2, text, "Menu_Tutorials_Active.png", bool_28: true),
+                () => _Menu_Tutorials_InactiveImg = method_10(text2, text, "Menu_Tutorials_Inactive.png", bool_28: true),
+                () => _Menu_StartNewGame_ActiveImg = method_10(text2, text, "Menu_StartNewGame_Active.png", bool_28: true),
+                () => _Menu_StartNewGame_InactiveImg = method_10(text2, text, "Menu_StartNewGame_Inactive.png", bool_28: true),
+                () => _Menu_LoadGame_ActiveImg = method_10(text2, text, "Menu_LoadGame_Active.png", bool_28: true),
+                () => _Menu_LoadGame_InactiveImg = method_10(text2, text, "Menu_LoadGame_Inactive.png", bool_28: true),
+                () => _Menu_Options_ActiveImg = method_10(text2, text, "Menu_Options_Active.png", bool_28: true),
+                () => _Menu_Options_InactiveImg = method_10(text2, text, "Menu_Options_Inactive.png", bool_28: true),
+                () => _Menu_ChangeTheme_ActiveImg = method_10(text2, text, "Menu_ChangeTheme_Active.png", bool_28: true),
+                () => _Menu_ChangeTheme_InactiveImg = method_10(text2, text, "Menu_ChangeTheme_Inactive.png", bool_28: true),
+                () => _Menu_Exit_ActiveImg = method_10(text2, text, "Menu_Exit_Active.png", bool_28: true),
+                () => _Menu_Exit_InactiveImg = method_10(text2, text, "Menu_Exit_Inactive.png", bool_28: true),
+                () => _Menu_Galactopedia_ActiveImg = method_10(text2, text, "Menu_Galactopedia_Active.png", bool_28: true),
+                () => _Menu_Galactopedia_InactiveImg = method_10(text2, text, "Menu_Galactopedia_Inactive.png", bool_28: true),
+                () => _Menu_Credits_ActiveImg = method_10(text2, text, "Menu_Credits_Active.png", bool_28: true),
+                () => _Menu_Credits_InactiveImg = method_10(text2, text, "Menu_Credits_Inactive.png", bool_28: true),
+                () => _Menu_CheckForUpdates_ActiveImg = method_10(text2, text, "Menu_CheckForUpdates_Active.png", bool_28: true),
+                () => _Menu_CheckForUpdates_InactiveImg = method_10(text2, text, "Menu_CheckForUpdates_Inactive.png", bool_28: true)
             );
         }
 
@@ -1282,15 +1282,15 @@ namespace DistantWorlds
             Start.resourceSystem_0 = Galaxy.ResourceSystemStatic;
             string string_31 = Application.StartupPath + "\\images\\";
             string string_32 = Application.StartupPath + "\\Customization\\" + string_30 + "\\images\\";
-            bitmap_6 = new Bitmap[22];
+            _fighterBomber1Img = new Bitmap[22];
             int_5 = new int[22];
-            bitmap_7 = new Bitmap[22];
+            _fighterBomber2Img = new Bitmap[22];
             list_2 = new List<Rectangle>[22];
-            bitmap_23 = new Bitmap[20];
-            bitmap_24 = new Bitmap[20];
-            bitmap_25 = new Bitmap[20];
-            bitmap_26 = new Bitmap[20];
-            bitmap_27 = new Bitmap[20];
+            _troopCommonImg = new Bitmap[20];
+            _troopArmoredImg = new Bitmap[20];
+            _troopArtileryImg = new Bitmap[20];
+            _troopSpecialForcesImg = new Bitmap[20];
+            _troopPirateRaiderImg = new Bitmap[20];
             habitatImageCache_0.Initialize(Application.StartupPath, string_30, initialLoad: false);
             builtObjectImageCache_0.Initialize(Application.StartupPath, string_30);
             Parallel.Invoke(
@@ -1480,18 +1480,18 @@ namespace DistantWorlds
 
         internal void method_73(string string_30, string string_31)
         {
-            InfoPanel.InitializeImages(characterImageCache_0, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, _uiResourcesBitmaps, raceImageCache_0, builtObjectImageCache_0.GetImagesSmall(), bitmap_6, bitmap_2, habitatImageCache_0.GetImagesSmall(), bitmap_8, bitmap_33, bitmap_34, bitmap_35, bitmap_36, bitmap_32, bitmap_37, bitmap_38, bitmap_43, bitmap_44, bitmap_43, bitmap_53, bitmap_28[20], bitmap_28, bitmap_9);
+            InfoPanel.InitializeImages(characterImageCache_0, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _uiResourcesBitmaps, raceImageCache_0, builtObjectImageCache_0.GetImagesSmall(), _fighterBomber1Img, _ruinsImg, habitatImageCache_0.GetImagesSmall(), _planetaryFacilitiesImg, _happyImg, _neutralImg, _sadImg, _angryImg, _developmentLevelImg, _colonyImg, _firepowerImg, _fleetLeaderImg, _capitalImg, _fleetLeaderImg, _automateImg, bitmap_28[20], bitmap_28, _plaguesImg);
             ctlEditHabitatPopulation.InitializeImages(raceImageCache_0.GetRaceImages());
-            hoverPanel_0.InitializeImages(this, builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), bitmap_10, raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps);
+            hoverPanel_0.InitializeImages(this, builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), _creatures1Img, raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps);
             pnlGameRaceVictoryConditions.InitializeImages(raceImageCache_0);
             pnlGameSummary.InitializeImages(bitmap_216, bitmap_217, bitmap_218, bitmap_219, bitmap_220, bitmap_221, bitmap_222, bitmap_223);
-            diplomaticMessageQueue_0.InitializeImages(raceImageCache_0, bitmap_72, bitmap_51, bitmap_37, bitmap_52, bitmap_73, bitmap_55, bitmap_81, bitmap_71, bitmap_82, bitmap_85, bitmap_28[28], bitmap_84, bitmap_49, bitmap_87);
-            itemListCollectionPanel_0.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), raceImageCache_0, _uiResourcesBitmaps, bitmap_8, bitmap_79, bitmap_80, bitmap_128, bitmap_129, bitmap_130, bitmap_131, bitmap_132, bitmap_126, bitmap_127, bitmap_28[30]);
+            diplomaticMessageQueue_0.InitializeImages(raceImageCache_0, _buildImg, _charactersImg, _colonyImg, _moneyImg, _constructionImg, _refuelImg, _mineImg, _colonizeImg, _attackImg, _bombardImg, bitmap_28[28], _advisorsuggestionImg, _pirateFlagImg, _raidImg);
+            itemListCollectionPanel_0.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), raceImageCache_0, _uiResourcesBitmaps, _planetaryFacilitiesImg, _ScrollUpArrowImg, _ScrollDownArrowImg, _fleetRangeTargetImg, _fleetRangeSystemImg, _fleetRangeAreaImg, _fleetRangeSectorImg, _fleetRangeAnyImg, _fleetAttackPostureImg, _fleetDefendPostureImg, bitmap_28[30]);
             List<Bitmap> list = method_396();
-            tbtnResearch.InitializeImages(bitmap_21, bitmap_6, list.ToArray(), bitmap_8, bitmap_78, bitmap_83, bitmap_23, bitmap_24, bitmap_25, bitmap_26);
-            pnlResearchTree.InitializeImages(bitmap_21, bitmap_6, list.ToArray(), raceImageCache_0.GetRaceImages(), bitmap_8, bitmap_78, bitmap_38, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_9);
-            ctlExpansionPlannerTargets.InitializeImages(habitatImageCache_0.GetImagesSmall(), builtObjectImageCache_0.GetImagesSmall(), raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps, bitmap_2, bitmap_4);
-            BuiltObjectListView.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), bitmap_53);
+            tbtnResearch.InitializeImages(_componentsImg, _fighterBomber1Img, list.ToArray(), _planetaryFacilitiesImg, _UpArrowImg, _researchImg, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg);
+            pnlResearchTree.InitializeImages(_componentsImg, _fighterBomber1Img, list.ToArray(), raceImageCache_0.GetRaceImages(), _planetaryFacilitiesImg, _UpArrowImg, _firepowerImg, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _plaguesImg);
+            ctlExpansionPlannerTargets.InitializeImages(habitatImageCache_0.GetImagesSmall(), builtObjectImageCache_0.GetImagesSmall(), raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps, _ruinsImg, bitmap_4);
+            BuiltObjectListView.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), _automateImg);
             ctlBuiltObjectList.Kickstart(allowMultiselect: true);
             ctlConstructionYardWaitQueue.Kickstart(allowMultiselect: false);
             ctlDockingWaitQueue.Kickstart(allowMultiselect: false);
@@ -1502,17 +1502,17 @@ namespace DistantWorlds
             ctlCharacterSummary.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
             cmbEditBuiltObjectFleet.InitializeImages(builtObjectImageCache_0.GetImagesSmall());
             cmbTroopFilter.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
-            ctlColonyFacilities.InitializeImages(bitmap_8);
-            ctlEditHabitatPlanetaryFacilities.InitializeImages(bitmap_8);
-            CharacterTroopListIconView.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27);
+            ctlColonyFacilities.InitializeImages(_planetaryFacilitiesImg);
+            ctlEditHabitatPlanetaryFacilities.InitializeImages(_planetaryFacilitiesImg);
+            CharacterTroopListIconView.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg);
             ctlBuiltObjectCharactersTroops.Kickstart();
             ctlColonyCharacterTroops.Kickstart();
-            HabitatListView.InitializeImages(habitatImageCache_0.GetImagesSmall(), bitmap_8, bitmap_44, bitmap_43, bitmap_33, bitmap_34, bitmap_35, bitmap_36);
+            HabitatListView.InitializeImages(habitatImageCache_0.GetImagesSmall(), _planetaryFacilitiesImg, _capitalImg, _fleetLeaderImg, _happyImg, _neutralImg, _sadImg, _angryImg);
             pnlEmpireDetailInfo.InitializeImages(raceImageCache_0);
             pnlEmpireDetailInfo.Kickstart(base.ClientSize);
-            ctlBuiltObjectComponents.InitializeImages(bitmap_21, bitmap_22);
+            ctlBuiltObjectComponents.InitializeImages(_componentsImg, bitmap_22);
             ctlColonyPopulation.InitializeImages(raceImageCache_0.GetRaceImages());
-            pnlColonyInvasionContainer.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, bitmap_8, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, bitmap_103, bitmap_104, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, gameOptions_0.CustomizationSetName);
+            pnlColonyInvasionContainer.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _planetaryFacilitiesImg, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, _SpaceImg, _assaultpod_landingImg, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, gameOptions_0.CustomizationSetName);
             LoadUiChromeButtons(string_30, string_31);
         }
 
@@ -1977,9 +1977,9 @@ namespace DistantWorlds
             vTtmruAejE = new EncyclopediaItemList();
             int_25 = 0;
             mainView.Font = UiScale.NewFont("Verdana", 8f, FontStyle.Regular);
-            InfoPanel.InitializeImages(characterImageCache_0, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, _uiResourcesBitmaps, raceImageCache_0,
-                builtObjectImageCache_0.GetImagesSmall(), bitmap_6, bitmap_2, habitatImageCache_0.GetImagesSmall(), bitmap_8, bitmap_33, bitmap_34,
-                bitmap_35, bitmap_36, bitmap_32, bitmap_37, bitmap_38, bitmap_43, bitmap_44, bitmap_43, bitmap_53, bitmap_28[20], bitmap_28, bitmap_9);
+            InfoPanel.InitializeImages(characterImageCache_0, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _uiResourcesBitmaps, raceImageCache_0,
+                builtObjectImageCache_0.GetImagesSmall(), _fighterBomber1Img, _ruinsImg, habitatImageCache_0.GetImagesSmall(), _planetaryFacilitiesImg, _happyImg, _neutralImg,
+                _sadImg, _angryImg, _developmentLevelImg, _colonyImg, _firepowerImg, _fleetLeaderImg, _capitalImg, _fleetLeaderImg, _automateImg, bitmap_28[20], bitmap_28, _plaguesImg);
             pnlDetailInfo.Size = new Size(UiScale.S(280), UiScale.S(240));
             pnlDetailInfo.Location = new Point(UiScale.S(44), UiScale.S(5));
             pnlDetailInfo.Font = UiScale.NewFont("Verdana", 8f, FontStyle.Regular);
@@ -2008,7 +2008,7 @@ namespace DistantWorlds
             pnlBuiltObjectDetail.ShowExtendedInfo = true;
             pnlBuiltObjectDetail.Reset();
             ctlEditHabitatPopulation.InitializeImages(raceImageCache_0.GetRaceImages());
-            BuiltObjectListView.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), bitmap_53);
+            BuiltObjectListView.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), _automateImg);
             ctlBuiltObjectList.Kickstart(allowMultiselect: true);
             ctlConstructionYardWaitQueue.Kickstart(allowMultiselect: false);
             ctlDockingWaitQueue.Kickstart(allowMultiselect: false);
@@ -2019,7 +2019,7 @@ namespace DistantWorlds
             ctlCharacterSummary.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
             cmbEditBuiltObjectFleet.InitializeImages(builtObjectImageCache_0.GetImagesSmall());
             cmbTroopFilter.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
-            pnlColonyInvasionContainer.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27, bitmap_8, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, bitmap_103, bitmap_104, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, string.Empty);
+            pnlColonyInvasionContainer.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _planetaryFacilitiesImg, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, _SpaceImg, _assaultpod_landingImg, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, string.Empty);
             int num6 = mainView.Size.Height - (pnlDetailInfo.Height + UiScale.S(45)) + UiScale.S(1);
             btnCycleColoniesBack.Location = new Point(UiScale.S(10), num6 + UiScale.S(30));
             btnCycleColoniesBack.BringToFront();
@@ -2209,15 +2209,15 @@ namespace DistantWorlds
             num8 += UiScale.S(35);
             btnMapOverlay8.Location = new Point(num8, num9);
             num8 += UiScale.S(35);
-            btnMapCivilianFade.Image = bitmap_99;
-            btnMapOverlay1.Image = bitmap_98;
-            btnMapOverlay2.Image = bitmap_96;
-            btnMapOverlay3.Image = bitmap_97;
-            btnMapOverlay4.Image = bitmap_37;
-            btnMapOverlay5.Image = bitmap_93;
-            btnMapOverlay6.Image = bitmap_92;
-            btnMapOverlay7.Image = bitmap_95;
-            btnMapOverlay8.Image = bitmap_94;
+            btnMapCivilianFade.Image = _civilianfadeImg;
+            btnMapOverlay1.Image = _fleetpostureImg;
+            btnMapOverlay2.Image = _travelvectorMilitaryImg;
+            btnMapOverlay3.Image = _travelvectorCivilianImg;
+            btnMapOverlay4.Image = _colonyImg;
+            btnMapOverlay5.Image = _sceneryImg;
+            btnMapOverlay6.Image = _research_smallImg;
+            btnMapOverlay7.Image = _longrangescannerImg;
+            btnMapOverlay8.Image = _territoryImg;
             _ = (lstMessages.Size.Width - 336) / 2;
             _ = (mainView.Size.Width - lstMessages.Size.Width) / 2;
             _ = mainView.Size.Width / 2;
@@ -2263,7 +2263,7 @@ namespace DistantWorlds
             }
             hoverPanel_0 = new HoverPanel();
             hoverPanel_0.SetFontCache(this);
-            hoverPanel_0.InitializeImages(this, builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), bitmap_10, raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps);
+            hoverPanel_0.InitializeImages(this, builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), _creatures1Img, raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps);
             int num10 = UiScale.S(260);
             if (rectangle.Width <= UiScale.S(1024))
             {
@@ -2285,7 +2285,7 @@ namespace DistantWorlds
                 area = new Rectangle(rectangle.Width - UiScale.S(308), UiScale.S(90), UiScale.S(300), num11 * UiScale.S(50));
             }
             diplomaticMessageQueue_0.Initialize(this, area);
-            diplomaticMessageQueue_0.InitializeImages(raceImageCache_0, bitmap_72, bitmap_51, bitmap_37, bitmap_52, bitmap_73, bitmap_55, bitmap_81, bitmap_71, bitmap_82, bitmap_85, bitmap_28[28], bitmap_84, bitmap_49, bitmap_87);
+            diplomaticMessageQueue_0.InitializeImages(raceImageCache_0, _buildImg, _charactersImg, _colonyImg, _moneyImg, _constructionImg, _refuelImg, _mineImg, _colonizeImg, _attackImg, _bombardImg, bitmap_28[28], _advisorsuggestionImg, _pirateFlagImg, _raidImg);
             itemListCollectionPanel_0 = new ItemListCollectionPanel();
             itemListCollectionPanel_0.SetFontCache(this);
             Rectangle area2 = new Rectangle(UiScale.S(8), UiScale.S(150), UiScale.S(300), UiScale.S(265));
@@ -2305,11 +2305,11 @@ namespace DistantWorlds
                 itemListCollectionPanel_0.SelectionButtonWidth = UiScale.S(20);
             }
             itemListCollectionPanel_0.Initialize(this, area2);
-            itemListCollectionPanel_0.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), raceImageCache_0, _uiResourcesBitmaps, bitmap_8, bitmap_79, bitmap_80, bitmap_128, bitmap_129, bitmap_130, bitmap_131, bitmap_132, bitmap_126, bitmap_127, bitmap_28[30]);
+            itemListCollectionPanel_0.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), raceImageCache_0, _uiResourcesBitmaps, _planetaryFacilitiesImg, _ScrollUpArrowImg, _ScrollDownArrowImg, _fleetRangeTargetImg, _fleetRangeSystemImg, _fleetRangeAreaImg, _fleetRangeSectorImg, _fleetRangeAnyImg, _fleetAttackPostureImg, _fleetDefendPostureImg, bitmap_28[30]);
             method_666();
             List<Bitmap> list = method_396();
-            tbtnResearch.InitializeImages(bitmap_21, bitmap_6, list.ToArray(), bitmap_8, bitmap_78, bitmap_83, bitmap_23, bitmap_24, bitmap_25, bitmap_26);
-            pnlResearchTree.InitializeImages(bitmap_21, bitmap_6, list.ToArray(), raceImageCache_0.GetRaceImages(), bitmap_8, bitmap_78, bitmap_38, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_9);
+            tbtnResearch.InitializeImages(_componentsImg, _fighterBomber1Img, list.ToArray(), _planetaryFacilitiesImg, _UpArrowImg, _researchImg, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg);
+            pnlResearchTree.InitializeImages(_componentsImg, _fighterBomber1Img, list.ToArray(), raceImageCache_0.GetRaceImages(), _planetaryFacilitiesImg, _UpArrowImg, _firepowerImg, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _plaguesImg);
             solidBrush_0?.Dispose();
             solidBrush_1?.Dispose();
             solidBrush_2?.Dispose();
@@ -2326,19 +2326,19 @@ namespace DistantWorlds
             pen_6.DashStyle = DashStyle.Dash;
             solidBrush_2 = new SolidBrush(color_6);
             solidBrush_3 = new SolidBrush(color_8);
-            ctlColonyFacilities.InitializeImages(bitmap_8);
-            ctlEditHabitatPlanetaryFacilities.InitializeImages(bitmap_8);
-            CharacterTroopListIconView.InitializeImages(bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27);
+            ctlColonyFacilities.InitializeImages(_planetaryFacilitiesImg);
+            ctlEditHabitatPlanetaryFacilities.InitializeImages(_planetaryFacilitiesImg);
+            CharacterTroopListIconView.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg);
             ctlBuiltObjectCharactersTroops.Kickstart();
             ctlColonyCharacterTroops.Kickstart();
-            HabitatListView.InitializeImages(habitatImageCache_0.GetImagesSmall(), bitmap_8, bitmap_44, bitmap_43, bitmap_33, bitmap_34, bitmap_35, bitmap_36);
+            HabitatListView.InitializeImages(habitatImageCache_0.GetImagesSmall(), _planetaryFacilitiesImg, _capitalImg, _fleetLeaderImg, _happyImg, _neutralImg, _sadImg, _angryImg);
             pnlEmpireDetailInfo.InitializeImages(raceImageCache_0);
             pnlEmpireDetailInfo.Kickstart(base.ClientSize);
-            ctlBuiltObjectComponents.InitializeImages(bitmap_21, bitmap_22);
+            ctlBuiltObjectComponents.InitializeImages(_componentsImg, bitmap_22);
             ctlColonyPopulation.InitializeImages(raceImageCache_0.GetRaceImages());
             pnlEditEmpireBuiltObjectInfo.Reset();
             pnlEditEmpireColonyInfo.Reset();
-            ctlExpansionPlannerTargets.InitializeImages(habitatImageCache_0.GetImagesSmall(), builtObjectImageCache_0.GetImagesSmall(), raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps, bitmap_2, bitmap_4);
+            ctlExpansionPlannerTargets.InitializeImages(habitatImageCache_0.GetImagesSmall(), builtObjectImageCache_0.GetImagesSmall(), raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps, _ruinsImg, bitmap_4);
             LoadUiChromeButtons(text, string.Empty);
             UnlxwvByxj.SelectionChanged += UnlxwvByxj_SelectionChanged;
             ctlBuiltObjectList.SelectionChanged += ctlBuiltObjectList_SelectionChanged;
@@ -3001,11 +3001,11 @@ namespace DistantWorlds
                 lblIntroductionWhatToDoPoints.Text = string.Empty;
                 if (_Game.PlayerEmpire.PirateEmpireBaseHabitat != null)
                 {
-                    pnlIntroductionBackground.BackgroundImage = method_376(bitmap_108, 0.1f);
+                    pnlIntroductionBackground.BackgroundImage = method_376(_playstyle_pirateclassicImg, 0.1f);
                 }
                 else
                 {
-                    pnlIntroductionBackground.BackgroundImage = method_376(bitmap_109, 0.1f);
+                    pnlIntroductionBackground.BackgroundImage = method_376(_playstyle_normalclassicImg, 0.1f);
                 }
             }
             else
@@ -3017,26 +3017,26 @@ namespace DistantWorlds
                     {
                         lblIntroductionPlaystyleIntro.Text = TextResolver.GetText("Game Type Intro Pirate Shadows");
                         lblIntroductionWhatToDoPoints.Text = TextResolver.GetText("Game WhatToDo Pirate Shadows");
-                        pnlIntroductionBackground.BackgroundImage = method_376(bitmap_106, 0.1f);
+                        pnlIntroductionBackground.BackgroundImage = method_376(_playstyle_pirateshadowsImg, 0.1f);
                     }
                     else
                     {
                         lblIntroductionPlaystyleIntro.Text = TextResolver.GetText("Game Type Intro Pirate Classic");
                         lblIntroductionWhatToDoPoints.Text = TextResolver.GetText("Game WhatToDo Pirate Classic");
-                        pnlIntroductionBackground.BackgroundImage = method_376(bitmap_108, 0.1f);
+                        pnlIntroductionBackground.BackgroundImage = method_376(_playstyle_pirateclassicImg, 0.1f);
                     }
                 }
                 else if (_Game.AgeOfShadows)
                 {
                     lblIntroductionPlaystyleIntro.Text = TextResolver.GetText("Game Type Intro Normal Shadows");
                     lblIntroductionWhatToDoPoints.Text = TextResolver.GetText("Game WhatToDo Normal Shadows");
-                    pnlIntroductionBackground.BackgroundImage = method_376(bitmap_107, 0.1f);
+                    pnlIntroductionBackground.BackgroundImage = method_376(_playstyle_normalshadowsImg, 0.1f);
                 }
                 else
                 {
                     lblIntroductionPlaystyleIntro.Text = TextResolver.GetText("Game Type Intro Normal Classic");
                     lblIntroductionWhatToDoPoints.Text = TextResolver.GetText("Game WhatToDo Normal Classic");
-                    pnlIntroductionBackground.BackgroundImage = method_376(bitmap_109, 0.1f);
+                    pnlIntroductionBackground.BackgroundImage = method_376(_playstyle_normalclassicImg, 0.1f);
                 }
             }
             lblIntroductionWhatToDoPoints.BringToFront();
@@ -3146,7 +3146,7 @@ namespace DistantWorlds
         {
             if (_Game.Galaxy.TimeState == GalaxyTimeState.Paused)
             {
-                btnPlayPause.Image = bitmap_45;
+                btnPlayPause.Image = _pauseresume_PlayImg;
                 method_155();
             }
             method_90();
@@ -3170,7 +3170,7 @@ namespace DistantWorlds
             }
             else if (_Game.Galaxy.TimeState == GalaxyTimeState.Paused)
             {
-                btnPlayPause.Image = bitmap_45;
+                btnPlayPause.Image = _pauseresume_PlayImg;
                 method_155();
             }
             BaconMain.BaconInitialize(this);
@@ -3256,7 +3256,7 @@ namespace DistantWorlds
                     }
                     if (gameOptions_0.MapOverlayLongRangeScanners)
                     {
-                        mainView.method_149(bitmap_177, ref bitmap_180, bitmap_188);
+                        mainView.method_149(bitmap_177, ref bitmap_180, _longRangeScannerEffectImg);
                     }
                     double num = Math.Max(10000.0, _zoomFactor);
                     double double_ = 1.0 + num / 10000.0;
@@ -3341,7 +3341,7 @@ namespace DistantWorlds
                 }
             }
             characterImageCache_0.ClearAll();
-            characterImageCache_0.Initialize(Application.StartupPath, _Game.CustomizationSetName, _Game.Galaxy.Races, raceImageCache_0.GetRaceImages(), bitmap_3);
+            characterImageCache_0.Initialize(Application.StartupPath, _Game.CustomizationSetName, _Game.Galaxy.Races, raceImageCache_0.GetRaceImages(), _charactersRoleImg);
             hoverPanel_0.Game = _Game;
             diplomaticMessageQueue_0.Reset();
             itemListCollectionPanel_0.Reset();
@@ -3383,7 +3383,7 @@ namespace DistantWorlds
             {
                 nebulaeImg.Dispose();
             }
-            nebulaeImg = _Game.Galaxy.GenerateNebulae(generateImage: true, galaxyBackdropImg, cloudeImagesArray, out locations);
+            nebulaeImg = _Game.Galaxy.GenerateNebulae(generateImage: true, galaxyBackdropImg, nebulaeCloudeImagesArray, out locations);
             if (bitmap_178 != null)
             {
                 bitmap_178.Dispose();
@@ -3403,14 +3403,14 @@ namespace DistantWorlds
                 texture2D_3.Dispose();
             }
             ResetGalaxyBackdrops();
-            gmapMain.Ignite(this, _Game.Galaxy, bitmap_187, 0, 0, showNebulae: true);
-            gmapColony.Ignite(this, _Game.Galaxy, bitmap_187, 0, 0);
-            gmapBuiltObject.Ignite(this, _Game.Galaxy, bitmap_187, 1, 1);
-            gmapShipGroupInfo.Ignite(this, _Game.Galaxy, bitmap_187, 1, 1);
-            dboYnQplv3.Ignite(this, _Game.Galaxy, bitmap_187, 1, 1);
-            gmapEmpireDetail.Ignite(this, _Game.Galaxy, bitmap_187, 0, 1);
-            gmapMessageHistory.Ignite(this, _Game.Galaxy, bitmap_187, 1, 1);
-            gmapExpansionPlanner.Ignite(this, _Game.Galaxy, bitmap_187, 1, 1);
+            gmapMain.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 0, 0, showNebulae: true);
+            gmapColony.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 0, 0);
+            gmapBuiltObject.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
+            gmapShipGroupInfo.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
+            dboYnQplv3.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
+            gmapEmpireDetail.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 0, 1);
+            gmapMessageHistory.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
+            gmapExpansionPlanner.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
             if (mainView.list_34 != null)
             {
                 for (int j = 0; j < mainView.list_34.Count; j++)
@@ -3428,7 +3428,7 @@ namespace DistantWorlds
             mainView.method_14(_Game.StarFieldSize);
             method_149();
             picSystem.GradientMode = DistantWorlds.Controls.LinearGradientMode.None;
-            picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+            picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
             picSystem.ShowFleetPostures = true;
             picSystemMap.Extinguish();
             mainView.EventLocations.Clear();
@@ -4274,7 +4274,7 @@ namespace DistantWorlds
                     {
                         if (_Game.Galaxy.TimeState == GalaxyTimeState.Running)
                         {
-                            btnPlayPause.Image = bitmap_46;
+                            btnPlayPause.Image = _pauseresume_PauseImg;
                             method_154();
                         }
                         method_92();
@@ -4684,8 +4684,8 @@ namespace DistantWorlds
             if (fighter.TargetSpeed > 0f && list.Count > 0)
             {
                 Bitmap bitmap = null;
-                bitmap = ((fighter.Specification.EngineExhaustImageIndex < 0 || fighter.Specification.EngineExhaustImageIndex >= bitmap_209.Length) ? bitmap_209[0] : bitmap_209[fighter.Specification.EngineExhaustImageIndex]);
-                float num = (float)fighterImage.Width / (float)bitmap_6[fighter.PictureRef].Width;
+                bitmap = ((fighter.Specification.EngineExhaustImageIndex < 0 || fighter.Specification.EngineExhaustImageIndex >= _engineThrusters.Length) ? _engineThrusters[0] : _engineThrusters[fighter.Specification.EngineExhaustImageIndex]);
+                float num = (float)fighterImage.Width / (float)_fighterBomber1Img[fighter.PictureRef].Width;
                 float num2 = 0.25f;
                 float num3 = (float)bitmap.Height * ((float)fighterImage.Width / (float)bitmap.Height * num2);
                 float num4 = 0f;
@@ -4756,22 +4756,22 @@ namespace DistantWorlds
                 switch (ship.EngineType)
                 {
                     case EngineType.Proton:
-                        bitmap = bitmap_209[0];
+                        bitmap = _engineThrusters[0];
                         break;
                     case EngineType.Quantum:
-                        bitmap = bitmap_209[1];
+                        bitmap = _engineThrusters[1];
                         break;
                     case EngineType.Acceleros:
-                        bitmap = bitmap_209[2];
+                        bitmap = _engineThrusters[2];
                         break;
                     case EngineType.Vortex:
-                        bitmap = bitmap_209[3];
+                        bitmap = _engineThrusters[3];
                         break;
                     case EngineType.StarBurner:
-                        bitmap = bitmap_209[4];
+                        bitmap = _engineThrusters[4];
                         break;
                     case EngineType.TurboThruster:
-                        bitmap = bitmap_209[5];
+                        bitmap = _engineThrusters[5];
                         break;
                 }
                 float num = (float)shipImage.Width / (float)builtObjectImageData.Image.Width;
@@ -5117,7 +5117,7 @@ namespace DistantWorlds
 
         internal Bitmap method_111(BuiltObject builtObject_8)
         {
-            Bitmap bitmap = bitmap_5;
+            Bitmap bitmap = _lightsEffectImg;
             if (builtObject_8 != null)
             {
                 int num = 0;

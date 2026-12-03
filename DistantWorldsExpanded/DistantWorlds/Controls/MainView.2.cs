@@ -268,7 +268,7 @@ namespace DistantWorlds.Controls
                     }
                     else
                     {
-                        bitmap5 = EmpireTerritory.CalculateEmpireSystemTerritory(main_0._Game.Galaxy, galaxySection, bitmap.Width, bitmap.Height, galaxy_0.PlayerEmpire, main_0._Game.GodMode, bitmap_4, systemInfluenceSizeFactor);
+                        bitmap5 = EmpireTerritory.CalculateEmpireSystemTerritory(main_0._Game.Galaxy, galaxySection, bitmap.Width, bitmap.Height, galaxy_0.PlayerEmpire, main_0._Game.GodMode, _systemInfluenceEffectImg, systemInfluenceSizeFactor);
                     }
                     System.Drawing.Rectangle destRect = new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height);
                     graphics2.DrawImage(bitmap5, destRect, 0, 0, bitmap5.Width, bitmap5.Height, GraphicsUnit.Pixel, imageAttr);
@@ -314,7 +314,7 @@ namespace DistantWorlds.Controls
                                 rectangleF4.Inflate(rectangleF4.Width * 0.1f, rectangleF4.Width * 0.1f);
                                 System.Drawing.Color white = System.Drawing.Color.White;
                                 using ImageAttributes imageAttr2 = method_221(white);
-                                graphics4.DrawImage(main_0.bitmap_188, new System.Drawing.Rectangle((int)rectangleF4.X, (int)rectangleF4.Y, (int)rectangleF4.Width, (int)rectangleF4.Height), 0, 0, main_0.bitmap_188.Width, main_0.bitmap_188.Height, GraphicsUnit.Pixel, imageAttr2);
+                                graphics4.DrawImage(main_0._longRangeScannerEffectImg, new System.Drawing.Rectangle((int)rectangleF4.X, (int)rectangleF4.Y, (int)rectangleF4.Width, (int)rectangleF4.Height), 0, 0, main_0._longRangeScannerEffectImg.Width, main_0._longRangeScannerEffectImg.Height, GraphicsUnit.Pixel, imageAttr2);
                             }
                         }
                     }
@@ -356,7 +356,7 @@ namespace DistantWorlds.Controls
             }
             else
             {
-                EmpireTerritory.CalculateEmpireSystemTerritory(ref bitmap_8, galaxy_1, new System.Drawing.Rectangle(0, 0, Galaxy.SizeX, Galaxy.SizeY), bitmap_7.Width, bitmap_7.Height, galaxy_1.PlayerEmpire, main_0._Game.GodMode, bitmap_4, double_15);
+                EmpireTerritory.CalculateEmpireSystemTerritory(ref bitmap_8, galaxy_1, new System.Drawing.Rectangle(0, 0, Galaxy.SizeX, Galaxy.SizeY), bitmap_7.Width, bitmap_7.Height, galaxy_1.PlayerEmpire, main_0._Game.GodMode, _systemInfluenceEffectImg, double_15);
             }
             using Graphics graphics = Graphics.FromImage(bitmap_7);
             graphics.CompositingQuality = CompositingQuality.HighSpeed;
@@ -1424,7 +1424,7 @@ namespace DistantWorlds.Controls
                                     double rotationAngle = Galaxy.Rnd.NextDouble() * Math.PI * 2.0;
                                     double num27 = 0.0;
                                     double num28 = 0.0;
-                                    DistantWorlds.Animation animation = new DistantWorlds.Animation(main_0.bitmap_212, galaxy_0.CurrentDateTime, 100, target2.Xpos + num27, target2.Ypos + num28, val2, val2, rotationAngle, System.Drawing.Color.Empty);
+                                    DistantWorlds.Animation animation = new DistantWorlds.Animation(main_0._constructionEffectImg, galaxy_0.CurrentDateTime, 100, target2.Xpos + num27, target2.Ypos + num28, val2, val2, rotationAngle, System.Drawing.Color.Empty);
                                     animationSystem_1.AddAnimation(animation);
                                 }
                                 else
@@ -1945,7 +1945,7 @@ namespace DistantWorlds.Controls
                 int_13 += num4 * 2;
                 int_14 += num4 * 2;
                 using ImageAttributes imageAttr = method_236(num3);
-                Bitmap bitmap = main_0.planetaryShieldEffectImg[0];
+                Bitmap bitmap = main_0._planetaryShieldEffectImg[0];
                 System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height);
                 System.Drawing.Rectangle destRect = new System.Drawing.Rectangle(int_11, int_12, int_13, int_14);
                 graphics_0.DrawImage(bitmap, destRect, rectangle.X, rectangle.Y, rectangle.Width, rectangle.Height, GraphicsUnit.Pixel, imageAttr);
@@ -2906,12 +2906,12 @@ namespace DistantWorlds.Controls
 
         private void method_189(int int_11, int int_12, Graphics graphics_0)
         {
-            graphics_0.DrawImageUnscaled(main_0.bitmap_44, int_11, int_12);
+            graphics_0.DrawImageUnscaled(main_0._capitalImg, int_11, int_12);
         }
 
         private void method_190(int int_11, int int_12, Graphics graphics_0)
         {
-            graphics_0.DrawImageUnscaled(main_0.bitmap_43, int_11, int_12);
+            graphics_0.DrawImageUnscaled(main_0._fleetLeaderImg, int_11, int_12);
         }
 
         private void method_191(SpriteBatch spriteBatch_2, int int_11, int int_12)
@@ -3597,10 +3597,10 @@ namespace DistantWorlds.Controls
 
         private void method_235(Graphics graphics_0, Galaxy galaxy_1, Habitat habitat_1, System.Drawing.Color color_18, System.Drawing.Rectangle rectangle_5, double double_15, bool bool_13, bool bool_14)
         {
-            Bitmap[] array = main_0.bitmap_197;
+            Bitmap[] array = main_0._starFlares32Img;
             if (bool_14)
             {
-                array = main_0.bitmap_198;
+                array = main_0._starFlares16Img;
             }
             System.Drawing.Rectangle destRect = new System.Drawing.Rectangle(rectangle_5.Location, rectangle_5.Size);
             destRect.Inflate((int)((double)destRect.Width * (double_15 / 2.0)), (int)((double)destRect.Height * (double_15 / 2.0)));
@@ -4292,7 +4292,7 @@ namespace DistantWorlds.Controls
                                 rectangleF.Inflate(rectangleF.Width * 0.1f, rectangleF.Width * 0.1f);
                                 System.Drawing.Color white = System.Drawing.Color.White;
                                 ImageAttributes imageAttr = method_237(white, 0.1);
-                                graphics_0.DrawImage(main_0.bitmap_188, new System.Drawing.Rectangle((int)rectangleF.X, (int)rectangleF.Y, (int)rectangleF.Width, (int)rectangleF.Height), 0, 0, main_0.bitmap_188.Width, main_0.bitmap_188.Height, GraphicsUnit.Pixel, imageAttr);
+                                graphics_0.DrawImage(main_0._longRangeScannerEffectImg, new System.Drawing.Rectangle((int)rectangleF.X, (int)rectangleF.Y, (int)rectangleF.Width, (int)rectangleF.Height), 0, 0, main_0._longRangeScannerEffectImg.Width, main_0._longRangeScannerEffectImg.Height, GraphicsUnit.Pixel, imageAttr);
                             }
                         }
                     }
@@ -4491,7 +4491,7 @@ namespace DistantWorlds.Controls
                     }
                 }
                 Bitmap bitmap = null;
-                bitmap = ((systemInfo.SystemStar.Category == HabitatCategoryType.GasCloud) ? bitmap_1[0] : ((systemInfo.SystemStar.Type != HabitatType.SuperNova) ? bitmap_1[systemInfo.SystemStar.MapPictureRef] : main_0.bitmap_206[systemInfo.SystemStar.NovaImageIndexMajor]));
+                bitmap = ((systemInfo.SystemStar.Category == HabitatCategoryType.GasCloud) ? bitmap_1[0] : ((systemInfo.SystemStar.Type != HabitatType.SuperNova) ? bitmap_1[systemInfo.SystemStar.MapPictureRef] : main_0._supernovaeImg[systemInfo.SystemStar.NovaImageIndexMajor]));
                 double num46 = (double)bitmap.Height / (double)bitmap.Width;
                 int num47 = val4;
                 int num48 = (int)((double)val4 * num46);
@@ -4649,15 +4649,15 @@ namespace DistantWorlds.Controls
                         method_267(graphics_0, name, font, point_, brush);
                         if (flag23)
                         {
-                            graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0.bitmap_44.Width, main_0.bitmap_44.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3), (int)(num37 - (float)(font.Height - 1)), (int)num57, (int)num57), image: main_0.bitmap_44, srcUnit: GraphicsUnit.Pixel);
+                            graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0._capitalImg.Width, main_0._capitalImg.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3), (int)(num37 - (float)(font.Height - 1)), (int)num57, (int)num57), image: main_0._capitalImg, srcUnit: GraphicsUnit.Pixel);
                         }
                         else if (flag24)
                         {
-                            graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0.bitmap_43.Width, main_0.bitmap_43.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3), (int)(num37 - (float)(font.Height - 1)), (int)num57, (int)num57), image: main_0.bitmap_43, srcUnit: GraphicsUnit.Pixel);
+                            graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0._fleetLeaderImg.Width, main_0._fleetLeaderImg.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3), (int)(num37 - (float)(font.Height - 1)), (int)num57, (int)num57), image: main_0._fleetLeaderImg, srcUnit: GraphicsUnit.Pixel);
                         }
                         if (empire.SystemVisibility[systemInfo.SystemStar.SystemIndex].IsRefuellingPoint)
                         {
-                            graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0.bitmap_55.Width, main_0.bitmap_55.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3 + num57), (int)(num37 - (float)(font.Height - 1)), (int)num58, (int)num58), image: main_0.bitmap_55, srcUnit: GraphicsUnit.Pixel);
+                            graphics_0.DrawImage(srcRect: new System.Drawing.Rectangle(0, 0, main_0._refuelImg.Width, main_0._refuelImg.Height), destRect: new System.Drawing.Rectangle((int)(num36 + 1f + val3 + num57), (int)(num37 - (float)(font.Height - 1)), (int)num58, (int)num58), image: main_0._refuelImg, srcUnit: GraphicsUnit.Pixel);
                         }
                         float num61;
                         using StringFormat format = StringFormat.GenericTypographic;
@@ -4684,8 +4684,8 @@ namespace DistantWorlds.Controls
                             method_266(graphics_0, string_, Font, point_2);
                             num64 = 0 + num66;
                             num64 += 10;
-                            graphics_0.DrawImageUnscaled(point: new System.Drawing.Point(num59 + num64, num65), image: main_0.bitmap_37);
-                            num64 += main_0.bitmap_37.Width;
+                            graphics_0.DrawImageUnscaled(point: new System.Drawing.Point(num59 + num64, num65), image: main_0._colonyImg);
+                            num64 += main_0._colonyImg.Width;
                             point_2 = new System.Drawing.Point(num59 + num64, num65);
                             string string_2 = systemInfo.DominantEmpire.ColonyCount.ToString();
                             SizeF sizeF4 = graphics_0.MeasureString(string_2, Font, 200, format);
@@ -4693,8 +4693,8 @@ namespace DistantWorlds.Controls
                             method_266(graphics_0, string_2, Font, point_2);
                             num64 += num67;
                             num64 += 8;
-                            graphics_0.DrawImageUnscaled(point: new System.Drawing.Point(num59 + num64, num65), image: main_0.bitmap_38);
-                            num64 += main_0.bitmap_38.Width - 2;
+                            graphics_0.DrawImageUnscaled(point: new System.Drawing.Point(num59 + num64, num65), image: main_0._firepowerImg);
+                            num64 += main_0._firepowerImg.Width - 2;
                             point_2 = new System.Drawing.Point(num59 + num64, num65);
                             string string_3 = systemInfo.DominantEmpire.Firepower.ToString();
                             if (systemVisibilityStatus != SystemVisibilityStatus.Visible && !main_0._Game.GodMode && !empire.EmpiresViewable.Contains(systemInfo.DominantEmpire.Empire))
@@ -5098,7 +5098,7 @@ namespace DistantWorlds.Controls
                         }
                         else
                         {
-                            graphics_0.DrawImage(main_0.bitmap_49, rect2);
+                            graphics_0.DrawImage(main_0._pirateFlagImg, rect2);
                         }
                         System.Drawing.Color color4 = System.Drawing.Color.FromArgb(80, 80, 80);
                         using Pen pen8 = new Pen(color4, 1f);
@@ -5547,7 +5547,7 @@ namespace DistantWorlds.Controls
                 }
                 else if (systemInfo.SystemStar.Type == HabitatType.SuperNova)
                 {
-                    bitmap = main_0.bitmap_206[systemInfo.SystemStar.NovaImageIndexMajor];
+                    bitmap = main_0._supernovaeImg[systemInfo.SystemStar.NovaImageIndexMajor];
                     texture2D = texture2D_20[systemInfo.SystemStar.NovaImageIndexMajor];
                 }
                 else

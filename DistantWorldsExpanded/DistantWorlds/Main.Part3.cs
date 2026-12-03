@@ -1228,26 +1228,26 @@ namespace DistantWorlds
                         case ShipActionType.RecruitTroops:
                             {
                                 Troop troop = null;
-                                Bitmap bitmap_2 = bitmap_23[0];
+                                Bitmap bitmap_2 = _troopCommonImg[0];
                                 if (shipAction_1.Target2 != null && shipAction_1.Target2 is Troop)
                                 {
                                     troop = (Troop)shipAction_1.Target2;
                                     switch (troop.Type)
                                     {
                                         case TroopType.Infantry:
-                                            bitmap_2 = bitmap_23[troop.PictureRef];
+                                            bitmap_2 = _troopCommonImg[troop.PictureRef];
                                             break;
                                         case TroopType.Armored:
-                                            bitmap_2 = bitmap_24[troop.PictureRef];
+                                            bitmap_2 = _troopArmoredImg[troop.PictureRef];
                                             break;
                                         case TroopType.Artillery:
-                                            bitmap_2 = bitmap_25[troop.PictureRef];
+                                            bitmap_2 = _troopArtileryImg[troop.PictureRef];
                                             break;
                                         case TroopType.SpecialForces:
-                                            bitmap_2 = bitmap_26[troop.PictureRef];
+                                            bitmap_2 = _troopSpecialForcesImg[troop.PictureRef];
                                             break;
                                         case TroopType.PirateRaider:
-                                            bitmap_2 = bitmap_27[troop.PictureRef];
+                                            bitmap_2 = _troopPirateRaiderImg[troop.PictureRef];
                                             break;
                                     }
                                 }
@@ -1256,67 +1256,67 @@ namespace DistantWorlds
                                 break;
                             }
                         case ShipActionType.AutomateShip:
-                            method_587(glassButton_0, bitmap_53);
+                            method_587(glassButton_0, _automateImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.JoinShipGroup:
-                            method_587(glassButton_0, bitmap_64);
+                            method_587(glassButton_0, _joinfleetImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.LeaveShipGroup:
-                            method_587(glassButton_0, bitmap_65);
+                            method_587(glassButton_0, _leavefleetImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.BuildColonize:
-                            method_587(glassButton_0, bitmap_71);
+                            method_587(glassButton_0, _colonizeImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.FighterOptions:
-                            method_587(glassButton_0, bitmap_58);
+                            method_587(glassButton_0, _fightersImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.FighterBuildFighter:
-                            method_587(glassButton_0, bitmap_69);
+                            method_587(glassButton_0, _buildfighterImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.FighterBuildBomber:
-                            method_587(glassButton_0, bitmap_70);
+                            method_587(glassButton_0, _buildbomberImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.FighterLaunchFighters:
-                            method_587(glassButton_0, bitmap_59);
+                            method_587(glassButton_0, _launchfightersImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.FighterLaunchBombers:
-                            method_587(glassButton_0, bitmap_60);
+                            method_587(glassButton_0, _launchbombersImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.FighterRetrieveFighters:
-                            method_587(glassButton_0, bitmap_61);
+                            method_587(glassButton_0, _retrievefightersImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.FighterRetrieveBombers:
-                            method_587(glassButton_0, bitmap_62);
+                            method_587(glassButton_0, _retrievebombersImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.BuildOptions:
-                            method_587(glassButton_0, bitmap_72);
+                            method_587(glassButton_0, _buildImg);
                             method_589(glassButton_0, "build");
                             break;
                         case ShipActionType.ReturnToTop:
-                            method_587(glassButton_0, bitmap_68);
+                            method_587(glassButton_0, _returntotopImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.UnautomateShip:
-                            method_587(glassButton_0, bitmap_54);
+                            method_587(glassButton_0, _unautomateImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.CreateNewFleet:
-                            method_587(glassButton_0, bitmap_76);
+                            method_587(glassButton_0, _newfleetImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.ColonyBuildOptions:
-                            method_587(glassButton_0, bitmap_72);
+                            method_587(glassButton_0, _buildImg);
                             method_589(glassButton_0, "facility");
                             break;
                         case ShipActionType.BuildPlanetaryFacility:
@@ -1324,7 +1324,7 @@ namespace DistantWorlds
                             {
                                 PlanetaryFacilityDefinition planetaryFacilityDefinition = (PlanetaryFacilityDefinition)shipAction_1.Target;
                                 int pictureRef = planetaryFacilityDefinition.PictureRef;
-                                Bitmap bitmap_4 = new Bitmap(bitmap_8[pictureRef]);
+                                Bitmap bitmap_4 = new Bitmap(_planetaryFacilitiesImg[pictureRef]);
                                 method_587(glassButton_0, bitmap_4);
                                 if (planetaryFacilityDefinition.Type == PlanetaryFacilityType.Wonder)
                                 {
@@ -1337,11 +1337,11 @@ namespace DistantWorlds
                             }
                             break;
                         case ShipActionType.AssignAttack:
-                            method_587(glassButton_0, bitmap_82);
+                            method_587(glassButton_0, _attackImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.FighterUpgradeAll:
-                            method_587(glassButton_0, bitmap_63);
+                            method_587(glassButton_0, _upgradefightersImg);
                             method_589(glassButton_0, "fighter");
                             break;
                         case ShipActionType.SetFleetPosture:
@@ -1352,10 +1352,10 @@ namespace DistantWorlds
                                 switch (shipGroup2.Posture)
                                 {
                                     case FleetPosture.Attack:
-                                        bitmap_3 = bitmap_126;
+                                        bitmap_3 = _fleetAttackPostureImg;
                                         break;
                                     case FleetPosture.Defend:
-                                        bitmap_3 = bitmap_127;
+                                        bitmap_3 = _fleetDefendPostureImg;
                                         break;
                                 }
                                 method_587(glassButton_0, bitmap_3);
@@ -1367,44 +1367,44 @@ namespace DistantWorlds
                             {
                                 ShipGroup shipGroup = (ShipGroup)shipAction_1.Target;
                                 Bitmap bitmap = null;
-                                bitmap = ((shipGroup.PostureRangeSquared <= 2250000.0) ? bitmap_128 : ((shipGroup.PostureRangeSquared <= 2304000000.0) ? bitmap_129 : ((shipGroup.PostureRangeSquared <= 250000000000.0) ? bitmap_130 : ((!(shipGroup.PostureRangeSquared <= 1000000000000.0)) ? bitmap_132 : bitmap_131))));
+                                bitmap = ((shipGroup.PostureRangeSquared <= 2250000.0) ? _fleetRangeTargetImg : ((shipGroup.PostureRangeSquared <= 2304000000.0) ? _fleetRangeSystemImg : ((shipGroup.PostureRangeSquared <= 250000000000.0) ? _fleetRangeAreaImg : ((!(shipGroup.PostureRangeSquared <= 1000000000000.0)) ? _fleetRangeAnyImg : _fleetRangeSectorImg))));
                                 method_587(glassButton_0, bitmap);
                                 method_589(glassButton_0, "");
                             }
                             break;
                         case ShipActionType.SetFleetAttackPoint:
-                            method_587(glassButton_0, bitmap_133);
+                            method_587(glassButton_0, _fleetAttackPointImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.SetFleetHomeBase:
-                            method_587(glassButton_0, bitmap_134);
+                            method_587(glassButton_0, _fleetHomeBaseImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.ColonyBuildWonder:
-                            method_587(glassButton_0, bitmap_72);
+                            method_587(glassButton_0, _buildImg);
                             method_589(glassButton_0, "wonder");
                             break;
                         case ShipActionType.BuildOptionsPrivate:
-                            method_587(glassButton_0, bitmap_72);
+                            method_587(glassButton_0, _buildImg);
                             method_589(glassButton_0, "buildprivate");
                             break;
                         case ShipActionType.GeneratePirateMissionAttack:
-                            method_587(glassButton_0, bitmap_100);
+                            method_587(glassButton_0, _pirateMissionAttackImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.GeneratePirateMissionDefend:
-                            method_587(glassButton_0, bitmap_101);
+                            method_587(glassButton_0, _pirateMissionDefendImg);
                             method_589(glassButton_0, "");
                             break;
                         case ShipActionType.GeneratePirateMissionSmuggling:
-                            method_587(glassButton_0, bitmap_102);
+                            method_587(glassButton_0, _pirateMissionSmuggleImg);
                             method_589(glassButton_0, "");
                             break;
                         default:
                             method_589(glassButton_0, "");
                             glassButton_0.Enabled = false;
                             glassButton_0.Tag = null;
-                            method_587(glassButton_0, bitmap_91);
+                            method_587(glassButton_0, _blankImg);
                             break;
                         case ShipActionType.DeployVirus:
                             {
@@ -1412,7 +1412,7 @@ namespace DistantWorlds
                                 if (shipAction_1.Target2 is Plague)
                                 {
                                     Plague plague = (Plague)shipAction_1.Target2;
-                                    bitmap_ = bitmap_9[plague.PictureRef];
+                                    bitmap_ = _plaguesImg[plague.PictureRef];
                                 }
                                 method_587(glassButton_0, bitmap_);
                                 method_589(glassButton_0, "plague");
@@ -1426,17 +1426,17 @@ namespace DistantWorlds
                     switch (shipAction_1.MissionType)
                     {
                         case BuiltObjectMissionType.Escape:
-                            method_587(glassButton_0, bitmap_57);
+                            method_587(glassButton_0, _emergencyImg);
                             method_589(glassButton_0, "");
                             break;
                         case BuiltObjectMissionType.Retire:
                             if (shipAction_1.Target is BuiltObject)
                             {
-                                method_587(glassButton_0, bitmap_56);
+                                method_587(glassButton_0, _scrapbaseImg);
                             }
                             else if (shipAction_1.Target is Fighter)
                             {
-                                method_587(glassButton_0, bitmap_77);
+                                method_587(glassButton_0, _scrapfighterImg);
                             }
                             method_589(glassButton_0, "");
                             break;
@@ -1450,22 +1450,22 @@ namespace DistantWorlds
                                 BuiltObject builtObject3 = (BuiltObject)_Game.SelectedObject;
                                 if (builtObject3.Role == BuiltObjectRole.Base)
                                 {
-                                    method_587(glassButton_0, bitmap_67);
+                                    method_587(glassButton_0, _retrofitbaseImg);
                                 }
                                 else
                                 {
-                                    method_587(glassButton_0, bitmap_66);
+                                    method_587(glassButton_0, _retrofitshipImg);
                                 }
                                 method_589(glassButton_0, "");
                             }
                             else if (_Game.SelectedObject is ShipGroup)
                             {
-                                method_587(glassButton_0, bitmap_66);
+                                method_587(glassButton_0, _retrofitshipImg);
                                 method_589(glassButton_0, "");
                             }
                             break;
                         case BuiltObjectMissionType.Hold:
-                            method_587(glassButton_0, bitmap_75);
+                            method_587(glassButton_0, _stopImg);
                             method_589(glassButton_0, "");
                             break;
                         case BuiltObjectMissionType.Explore:
@@ -1508,7 +1508,7 @@ namespace DistantWorlds
                                     ResourceList deficientResources = new ResourceList();
                                     if (!_Game.PlayerEmpire.CheckDesignResourcesAtConstructionYard(shipAction_1.Design, constructionYard, out deficientResources))
                                     {
-                                        bitmap2 = method_653(bitmap2, bitmap_86, bitmap2.Height);
+                                        bitmap2 = method_653(bitmap2, _exclamationImg, bitmap2.Height);
                                         string text = string.Empty;
                                         for (int i = 0; i < deficientResources.Count; i++)
                                         {
@@ -1536,43 +1536,43 @@ namespace DistantWorlds
                                 BuiltObject builtObject2 = (BuiltObject)shipAction_1.Target;
                                 if (builtObject2.DamagedComponentCount > 0 && builtObject2.Empire == _Game.PlayerEmpire)
                                 {
-                                    method_587(glassButton_0, bitmap_72);
+                                    method_587(glassButton_0, _buildImg);
                                     method_589(glassButton_0, "");
                                     break;
                                 }
                                 method_589(glassButton_0, "");
                                 glassButton_0.Enabled = false;
                                 glassButton_0.Tag = null;
-                                method_587(glassButton_0, bitmap_91);
+                                method_587(glassButton_0, _blankImg);
                             }
                             else
                             {
                                 method_589(glassButton_0, "");
                                 glassButton_0.Enabled = false;
                                 glassButton_0.Tag = null;
-                                method_587(glassButton_0, bitmap_91);
+                                method_587(glassButton_0, _blankImg);
                             }
                             break;
                         case BuiltObjectMissionType.Repair:
-                            method_587(glassButton_0, bitmap_73);
+                            method_587(glassButton_0, _constructionImg);
                             method_589(glassButton_0, "");
                             break;
                         case BuiltObjectMissionType.Move:
-                            method_587(glassButton_0, bitmap_37);
+                            method_587(glassButton_0, _colonyImg);
                             method_589(glassButton_0, "");
                             break;
                         case BuiltObjectMissionType.Refuel:
-                            method_587(glassButton_0, bitmap_55);
+                            method_587(glassButton_0, _refuelImg);
                             method_589(glassButton_0, "");
                             break;
                         default:
                             method_589(glassButton_0, "");
                             glassButton_0.Enabled = false;
                             glassButton_0.Tag = null;
-                            method_587(glassButton_0, bitmap_91);
+                            method_587(glassButton_0, _blankImg);
                             break;
                         case BuiltObjectMissionType.LoadTroops:
-                            method_587(glassButton_0, bitmap_74);
+                            method_587(glassButton_0, _loadtroopsImg);
                             method_589(glassButton_0, "");
                             break;
                     }
@@ -1583,7 +1583,7 @@ namespace DistantWorlds
                     method_589(glassButton_0, "");
                     glassButton_0.Enabled = false;
                     glassButton_0.Tag = null;
-                    method_587(glassButton_0, bitmap_91);
+                    method_587(glassButton_0, _blankImg);
                 }
             }
             else
@@ -1591,7 +1591,7 @@ namespace DistantWorlds
                 method_589(glassButton_0, "");
                 glassButton_0.Enabled = false;
                 glassButton_0.Tag = null;
-                method_587(glassButton_0, bitmap_91);
+                method_587(glassButton_0, _blankImg);
             }
             glassButton_0.ResumeLayout();
         }

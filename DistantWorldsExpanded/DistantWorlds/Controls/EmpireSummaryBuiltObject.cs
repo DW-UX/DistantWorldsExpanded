@@ -262,7 +262,7 @@ namespace DistantWorlds.Controls
                 jcqXwriUgM(point_0: new Point(num + method_1(graphics_0, TextResolver.GetText("Amount Abbreviation"), font_0, int_5), int_4), graphics_0: graphics_0, string_0: TextResolver.GetText("Amount Abbreviation"), font_2: font_0);
                 if (bool_0)
                 {
-                    graphics_0.DrawImageUnscaled(point: new Point(num2 + method_1(graphics_0, "_", font_0, int_6), int_4 + UiScale.S(2)), image: main_0.bitmap_38);
+                    graphics_0.DrawImageUnscaled(point: new Point(num2 + method_1(graphics_0, "_", font_0, int_6), int_4 + UiScale.S(2)), image: main_0._firepowerImg);
                 }
                 jcqXwriUgM(point_0: new Point(num3 + method_1(graphics_0, TextResolver.GetText("Maintenance Abbreviation"), font_0, int_7), int_4), graphics_0: graphics_0, string_0: TextResolver.GetText("Maintenance Abbreviation"), font_2: font_0);
             }

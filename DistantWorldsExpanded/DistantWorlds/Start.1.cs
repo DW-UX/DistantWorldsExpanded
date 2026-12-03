@@ -4216,7 +4216,7 @@ namespace DistantWorlds
             lblStartNewGameYourEmpireRaceName.Font = font_9;
             lblStartNewGameYourEmpireRaceName.Text = empty;
             Bitmap bitmap = (Bitmap)picStartNewGameYourEmpireRace.Image;
-            Bitmap image = main_0.method_118(null, selectedRace, picStartNewGameYourEmpireRace.Width, picStartNewGameYourEmpireRace.Height, main_0.bitmap_31, 6, bool_28: false);
+            Bitmap image = main_0.method_118(null, selectedRace, picStartNewGameYourEmpireRace.Width, picStartNewGameYourEmpireRace.Height, main_0._panelframeImg, 6, bool_28: false);
             picStartNewGameYourEmpireRace.Image = image;
             if (bitmap != null && bitmap.PixelFormat != 0)
             {

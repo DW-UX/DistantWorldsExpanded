@@ -2394,7 +2394,7 @@ namespace DistantWorlds {
                 int_4 = 0;
                 pnlMessagePopup.Size = new Size(UiScale.S(335), UiScale.S(280));
                 List<Bitmap> list = method_396();
-                pnlMessagePopup.Ignite(_Game.Galaxy, characterImageCache_0, builtObjectImageCache_0, habitatImageCache_0, bitmap_28, bitmap_29, raceImageCache_0, bitmap_21, _uiResourcesBitmaps, bitmap_2, builtObjectImageCache_0.GetImagesSmall(), bitmap_6, bitmap_8, list.ToArray(), bitmap_73, _Game.PlayerEmpire, message, bitmap_55, bitmap_81, bitmap_82, bitmap_23, bitmap_24, bitmap_25, bitmap_26, bitmap_27);
+                pnlMessagePopup.Ignite(_Game.Galaxy, characterImageCache_0, builtObjectImageCache_0, habitatImageCache_0, bitmap_28, bitmap_29, raceImageCache_0, _componentsImg, _uiResourcesBitmaps, _ruinsImg, builtObjectImageCache_0.GetImagesSmall(), _fighterBomber1Img, _planetaryFacilitiesImg, list.ToArray(), _constructionImg, _Game.PlayerEmpire, message, _refuelImg, _mineImg, _attackImg, _troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg);
                 pnlMessagePopup.Location = new Point(mainView.ClientRectangle.Width, 0);
                 pnlMessagePopup.Visible = true;
                 pnlMessagePopup.BringToFront();
@@ -4356,11 +4356,11 @@ namespace DistantWorlds {
             ctlDesignComponents.SoundsEnabled = false;
             if (selectedDesign != null)
             {
-                ctlDesignComponents.BindData(selectedDesign.Components, bitmap_21);
+                ctlDesignComponents.BindData(selectedDesign.Components, _componentsImg);
             }
             else
             {
-                ctlDesignComponents.BindData(null, bitmap_21);
+                ctlDesignComponents.BindData(null, _componentsImg);
             }
             ctlDesignComponents.SoundsEnabled = true;
         }
@@ -5044,11 +5044,11 @@ namespace DistantWorlds {
                 ctlDesignComponentToolbox.SoundsEnabled = false;
                 if (chkDesignComponentsShowLatest.Checked)
                 {
-                    ctlDesignComponentToolbox.BindData(Kdxguwronl(), bitmap_21, _Game.Galaxy);
+                    ctlDesignComponentToolbox.BindData(Kdxguwronl(), _componentsImg, _Game.Galaxy);
                 }
                 else
                 {
-                    ctlDesignComponentToolbox.BindData(method_290(), bitmap_21, _Game.Galaxy);
+                    ctlDesignComponentToolbox.BindData(method_290(), _componentsImg, _Game.Galaxy);
                 }
                 ctlDesignComponentToolbox.SoundsEnabled = true;
             }
@@ -5059,7 +5059,7 @@ namespace DistantWorlds {
                 int pictureRef = design_0.PictureRef;
                 DesignImageScalingMode imageScalingType = design_0.ImageScalingType;
                 float imageScalingFactor = design_0.ImageScalingFactor;
-                ctlDesignComponents.BindData(design_3.Components, bitmap_21);
+                ctlDesignComponents.BindData(design_3.Components, _componentsImg);
                 txtDesignName.Text = design_0.Name;
                 chkDesignObsolete.Checked = design_0.IsObsolete;
                 pnlDesignWarnings.Ignite(_Game.Galaxy, design_0, new List<string>(), new List<string>());
@@ -5086,7 +5086,7 @@ namespace DistantWorlds {
                     numDesignImageScalingAmount.Enabled = true;
                 }
                 cmbDesignDetailAutoRetrofit.SelectedIndex = method_284(design_0.AllowAutoRetrofit);
-                ctlDesignWeapons.BindData(design_0.Weapons, bitmap_21);
+                ctlDesignWeapons.BindData(design_0.Weapons, _componentsImg);
                 lblDesignWeaponFirepowerValue.Text = design_0.FirepowerRaw.ToString();
                 string text = design_0.MinimumWeaponsRange + "/" + design_0.MaximumWeaponsRange;
                 lblDesignWeaponRangeMinimumValue.Text = text;
@@ -5167,7 +5167,7 @@ namespace DistantWorlds {
             }
             else
             {
-                ctlDesignComponents.BindData(null, bitmap_21);
+                ctlDesignComponents.BindData(null, _componentsImg);
                 txtDesignName.Text = string.Empty;
                 chkDesignObsolete.Checked = false;
                 pnlDesignWarnings.Ignite(_Game.Galaxy, null, new List<string>(), new List<string>());
@@ -5183,7 +5183,7 @@ namespace DistantWorlds {
                 cmbDesignsFleeWhen.SelectedIndex = 0;
                 cmbDesignsPicture.SelectedIndex = 0;
                 picDesignPicture.Image = null;
-                ctlDesignWeapons.BindData(null, bitmap_21);
+                ctlDesignWeapons.BindData(null, _componentsImg);
                 lblDesignWeaponFirepowerValue.Text = "0";
                 lblDesignWeaponTargettingValue.Text = "0";
                 lblDesignWeaponFleetTargettingValue.Text = "0";

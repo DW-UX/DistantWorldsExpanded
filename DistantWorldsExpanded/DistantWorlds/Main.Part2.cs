@@ -3119,7 +3119,7 @@ namespace DistantWorlds {
                         Empire empire15 = (Empire)empireMessage_1.Subject;
                         if (empire15 != null)
                         {
-                            result = method_651(empire15, bitmap_52, num);
+                            result = method_651(empire15, _moneyImg, num);
                         }
                     }
                     break;
@@ -3160,7 +3160,7 @@ namespace DistantWorlds {
                             PlanetaryFacilityDefinition planetaryFacilityDefinition = (PlanetaryFacilityDefinition)empireMessage_1.AdvisorMessageData;
                             if (planetaryFacilityDefinition != null)
                             {
-                                bitmap7 = GraphicsHelper.ScaleLimitImage(bitmap_8[planetaryFacilityDefinition.PictureRef], num, num, 1f);
+                                bitmap7 = GraphicsHelper.ScaleLimitImage(_planetaryFacilitiesImg[planetaryFacilityDefinition.PictureRef], num, num, 1f);
                             }
                         }
                         Bitmap bitmap8 = GraphicsHelper.ScaleLimitImage(habitatImageCache_0.ObtainImage(habitat8), num, num, 1f);
@@ -3173,7 +3173,7 @@ namespace DistantWorlds {
                         Empire empire7 = (Empire)empireMessage_1.Subject;
                         if (empire7 != null)
                         {
-                            result = method_651(empire7, bitmap_55, num);
+                            result = method_651(empire7, _refuelImg, num);
                         }
                     }
                     break;
@@ -3183,7 +3183,7 @@ namespace DistantWorlds {
                         Empire empire5 = (Empire)empireMessage_1.Subject;
                         if (empire5 != null)
                         {
-                            result = method_651(empire5, bitmap_55, num);
+                            result = method_651(empire5, _refuelImg, num);
                         }
                     }
                     break;
@@ -3193,7 +3193,7 @@ namespace DistantWorlds {
                         Empire empire9 = (Empire)empireMessage_1.Subject;
                         if (empire9 != null)
                         {
-                            result = method_651(empire9, bitmap_81, num);
+                            result = method_651(empire9, _mineImg, num);
                         }
                     }
                     break;
@@ -3203,7 +3203,7 @@ namespace DistantWorlds {
                         Empire empire6 = (Empire)empireMessage_1.Subject;
                         if (empire6 != null)
                         {
-                            result = method_651(empire6, bitmap_81, num);
+                            result = method_651(empire6, _mineImg, num);
                         }
                     }
                     break;
@@ -3261,7 +3261,7 @@ namespace DistantWorlds {
                         break;
                     }
                 case AdvisorMessageType.Retrofit:
-                    result = GraphicsHelper.ScaleLimitImage(bitmap_73, maxWidth, num, 1f);
+                    result = GraphicsHelper.ScaleLimitImage(_constructionImg, maxWidth, num, 1f);
                     break;
                 case AdvisorMessageType.ComplyTradeSanctionsOther:
                 case AdvisorMessageType.ComplyWarOther:
@@ -3304,7 +3304,7 @@ namespace DistantWorlds {
                             BuiltObject builtObject4 = (BuiltObject)empireActivity3.Target;
                             bitmap_2 = builtObjectImageCache_0.ObtainImage(builtObject4);
                         }
-                        result = method_650(bitmap_49, bitmap_2, num);
+                        result = method_650(_pirateFlagImg, bitmap_2, num);
                     }
                     break;
                 case AdvisorMessageType.OfferPirateDefendMission:
@@ -3322,7 +3322,7 @@ namespace DistantWorlds {
                             BuiltObject builtObject2 = (BuiltObject)empireActivity.Target;
                             bitmap_ = builtObjectImageCache_0.ObtainImage(builtObject2);
                         }
-                        result = method_650(bitmap_49, bitmap_, num);
+                        result = method_650(_pirateFlagImg, bitmap_, num);
                     }
                     break;
                 case AdvisorMessageType.OfferPirateSmuggleMission:
@@ -3432,7 +3432,7 @@ namespace DistantWorlds {
                                 Creature creature = (Creature)empireMessage_1.Subject;
                                 if (creature != null)
                                 {
-                                    bitmap = GraphicsHelper.ScaleLimitImage(bitmap_10[creature.PictureRef][0], num, num, 1f);
+                                    bitmap = GraphicsHelper.ScaleLimitImage(_creatures1Img[creature.PictureRef][0], num, num, 1f);
                                 }
                             }
                             else if (empireMessage_1.Subject is ShipGroup)
@@ -4092,7 +4092,7 @@ namespace DistantWorlds {
                     gameOptions_0.EmpireNavigationToolSize = 2;
                     break;
             }
-            itemListCollectionPanel_0.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), raceImageCache_0, _uiResourcesBitmaps, bitmap_8, bitmap_79, bitmap_80, bitmap_128, bitmap_129, bitmap_130, bitmap_131, bitmap_132, bitmap_126, bitmap_127, bitmap_28[30]);
+            itemListCollectionPanel_0.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall(), raceImageCache_0, _uiResourcesBitmaps, _planetaryFacilitiesImg, _ScrollUpArrowImg, _ScrollDownArrowImg, _fleetRangeTargetImg, _fleetRangeSystemImg, _fleetRangeAreaImg, _fleetRangeSectorImg, _fleetRangeAnyImg, _fleetAttackPostureImg, _fleetDefendPostureImg, bitmap_28[30]);
             method_666();
         }
 
@@ -4290,7 +4290,7 @@ namespace DistantWorlds {
             }
             if (gameEvent_1 != null)
             {
-                ctlGameEvent.BindData(_Game.Galaxy, gameEvent_1, bitmap_8, font_6, font_1, characterImageCache_0);
+                ctlGameEvent.BindData(_Game.Galaxy, gameEvent_1, _planetaryFacilitiesImg, font_6, font_1, characterImageCache_0);
             }
             else if (stellarObject != null)
             {
@@ -4298,7 +4298,7 @@ namespace DistantWorlds {
                 gameEvent_1 = new GameEvent(_Game.Galaxy, nextId, stellarObject);
                 _Game.Galaxy.GameEvents.Add(gameEvent_1);
                 stellarObject.GameEventId = nextId;
-                ctlGameEvent.BindData(_Game.Galaxy, gameEvent_1, bitmap_8, font_6, font_1, characterImageCache_0);
+                ctlGameEvent.BindData(_Game.Galaxy, gameEvent_1, _planetaryFacilitiesImg, font_6, font_1, characterImageCache_0);
             }
             ynbOfkDbGY.Visible = true;
             ynbOfkDbGY.BringToFront();
@@ -4320,7 +4320,7 @@ namespace DistantWorlds {
             ctlEventAction.Visible = true;
             ctlEventAction.Location = new Point(UiScale.S(5), UiScale.S(5));
             ctlEventAction.Size = new Size(UiScale.S(450), UiScale.S(622));
-            ctlEventAction.BindData(eventAction_0, gameEvent_1, font_6, font_7, font_1, _Game.Galaxy, bitmap_8, raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps, characterImageCache_0);
+            ctlEventAction.BindData(eventAction_0, gameEvent_1, font_6, font_7, font_1, _Game.Galaxy, _planetaryFacilitiesImg, raceImageCache_0.GetRaceImages(), _uiResourcesBitmaps, characterImageCache_0);
             pnlEditEventAction.Visible = true;
             pnlEditEventAction.BringToFront();
         }
@@ -4767,7 +4767,7 @@ namespace DistantWorlds {
             {
                 Character character = ctlCharacterSummary.Character;
                 pnlCharacterSkillTraitEditor.UnbindData(ref character);
-                ctlCharacterSummary.BindData(character, _Game.Galaxy, characterImageCache_0, bitmap_29, bitmap_31, bitmap_103, bool_26);
+                ctlCharacterSummary.BindData(character, _Game.Galaxy, characterImageCache_0, bitmap_29, _panelframeImg, _SpaceImg, bool_26);
                 method_425(character, empire_4, bool_26);
             }
             method_685();

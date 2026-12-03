@@ -4679,7 +4679,7 @@ namespace DistantWorlds
         {
             if (Environment.ProcessorCount > 1)
             {
-                bitmap_0 = PrecacheScaledBitmap(bitmap_47, 270, 270);
+                bitmap_0 = PrecacheScaledBitmap(_galaxyImg, 270, 270);
                 panel_0 = panel_1;
                 size_0 = picSaveLoadGalaxy.Size;
                 float_0 = (float)Math.PI * 2f;
@@ -4689,7 +4689,7 @@ namespace DistantWorlds
             }
             else
             {
-                picSaveLoadGalaxy.Image = bitmap_47;
+                picSaveLoadGalaxy.Image = _galaxyImg;
             }
         }
 
@@ -4831,8 +4831,8 @@ namespace DistantWorlds
             pnlSaveLoadProgress.Size = new Size(UiScale.S(320), UiScale.S(330));
             pnlSaveLoadProgress.Location = new Point((mainView.Width - pnlSaveLoadProgress.Width) / 2, (mainView.Height - pnlSaveLoadProgress.Height) / 2);
             pnlSaveLoadProgress.Font = UiScale.NewFont("Verdana", 11f, FontStyle.Bold);
-            Point location = new Point((pnlSaveLoadProgress.Width - bitmap_47.Width) / 2, (pnlSaveLoadProgress.Height - bitmap_47.Height) / 2 + UiScale.S(15));
-            picSaveLoadGalaxy.Size = new Size(bitmap_47.Width, bitmap_47.Height);
+            Point location = new Point((pnlSaveLoadProgress.Width - _galaxyImg.Width) / 2, (pnlSaveLoadProgress.Height - _galaxyImg.Height) / 2 + UiScale.S(15));
+            picSaveLoadGalaxy.Size = new Size(_galaxyImg.Width, _galaxyImg.Height);
             picSaveLoadGalaxy.Location = location;
             picSaveLoadGalaxy.BringToFront();
             int num = 0;

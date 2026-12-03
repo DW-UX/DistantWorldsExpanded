@@ -279,14 +279,14 @@ namespace DistantWorlds
             }
             int num3 = ImageSize / 2;
             GasCloudImage = ScaleLimitImage(Parent.bitmap_4, ImageSize, ImageSize, AlphaTransparency);
-            FirepowerImage = ScaleLimitImage(Parent.bitmap_38, num3, num3, AlphaTransparency);
-            RefuelImage = ScaleLimitImage(Parent.bitmap_55, num3, num3, AlphaTransparency);
-            AutomateImage = ScaleLimitImage(Parent.bitmap_53, num3, num3, AlphaTransparency);
-            DevelopmentImage = ScaleLimitImage(Parent.bitmap_32, num3, num3, AlphaTransparency);
-            ApprovalSmileImage = ScaleLimitImage(Parent.bitmap_33, num3, num3, AlphaTransparency);
-            ApprovalNeutralImage = ScaleLimitImage(Parent.bitmap_34, num3, num3, AlphaTransparency);
-            ApprovalSadImage = ScaleLimitImage(Parent.bitmap_35, num3, num3, AlphaTransparency);
-            ApprovalAngryImage = ScaleLimitImage(Parent.bitmap_36, num3, num3, AlphaTransparency);
+            FirepowerImage = ScaleLimitImage(Parent._firepowerImg, num3, num3, AlphaTransparency);
+            RefuelImage = ScaleLimitImage(Parent._refuelImg, num3, num3, AlphaTransparency);
+            AutomateImage = ScaleLimitImage(Parent._automateImg, num3, num3, AlphaTransparency);
+            DevelopmentImage = ScaleLimitImage(Parent._developmentLevelImg, num3, num3, AlphaTransparency);
+            ApprovalSmileImage = ScaleLimitImage(Parent._happyImg, num3, num3, AlphaTransparency);
+            ApprovalNeutralImage = ScaleLimitImage(Parent._neutralImg, num3, num3, AlphaTransparency);
+            ApprovalSadImage = ScaleLimitImage(Parent._sadImg, num3, num3, AlphaTransparency);
+            ApprovalAngryImage = ScaleLimitImage(Parent._angryImg, num3, num3, AlphaTransparency);
             FleetRangeTargetImage = ScaleLimitImage(fleetRangeTargetImage, num3, num3, AlphaTransparency);
             FleetRangeSystemImage = ScaleLimitImage(fleetRangeSystemImage, num3, num3, AlphaTransparency);
             FleetRangeAreaImage = ScaleLimitImage(fleetRangeAreaImage, num3, num3, AlphaTransparency);

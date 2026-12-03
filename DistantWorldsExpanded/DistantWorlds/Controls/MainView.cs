@@ -14,13 +14,15 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.Threading;
 using System.Windows.Forms;
-using System.ComponentModel;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace DistantWorlds.Controls
 {
@@ -109,7 +111,7 @@ namespace DistantWorlds.Controls
 
         internal int int_0;
 
-        internal Bitmap[] bitmap_0;
+        internal Bitmap[] _asteroidsImg;
 
         internal Texture2D[] texture2D_0;
 
@@ -425,7 +427,7 @@ namespace DistantWorlds.Controls
 
         internal bool bool_6;
 
-        internal Bitmap bitmap_4;
+        internal Bitmap _systemInfluenceEffectImg;
 
         private SectorCloudGenerator sectorCloudGenerator_1;
 
@@ -677,7 +679,7 @@ namespace DistantWorlds.Controls
             pen_6.StartCap = LineCap.Round;
             pen_6.EndCap = LineCap.Round;
             method_17();
-            bitmap_4 = new Bitmap(main_0.bitmap_187);
+            _systemInfluenceEffectImg = new Bitmap(main_0._systemInfluenceEffectImg);
             nebulaCloudGenerator_1.PopulateNoise(700);
             SetStyle(ControlStyles.OptimizedDoubleBuffer, value: true);
             SetStyle(ControlStyles.UserPaint, value: true);
@@ -698,7 +700,7 @@ namespace DistantWorlds.Controls
 
         private void method_0()
         {
-            if (main_0.bitmap_196 == null)
+            if (main_0._starsImg == null)
             {
                 return;
             }
@@ -713,12 +715,12 @@ namespace DistantWorlds.Controls
                     }
                 }
             }
-            bitmap_1 = new Bitmap[main_0.bitmap_196.Length];
-            for (int j = 0; j < main_0.bitmap_196.Length; j++)
+            bitmap_1 = new Bitmap[main_0._starsImg.Length];
+            for (int j = 0; j < main_0._starsImg.Length; j++)
             {
-                double num = (double)main_0.bitmap_196[j].Width / (double)main_0.bitmap_196[j].Height;
+                double num = (double)main_0._starsImg[j].Width / (double)main_0._starsImg[j].Height;
                 int num2 = (int)(60.0 / num);
-                bitmap_1[j] = main_0.PrecacheScaledBitmap(main_0.bitmap_196[j], 60, num2, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias, PixelFormat.Format32bppPArgb);
+                bitmap_1[j] = main_0.PrecacheScaledBitmap(main_0._starsImg[j], 60, num2, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias, PixelFormat.Format32bppPArgb);
             }
         }
 
@@ -1187,7 +1189,7 @@ namespace DistantWorlds.Controls
             }
             graphics_0.DrawString(main_0.string_21 + text, font_1, solidBrush_0, new System.Drawing.Point(10, 120));
             if (main_0._zoomFactor < 100.0)
-            {  
+            {
                 using StringFormat format = StringFormat.GenericTypographic;
                 SizeF sizeF = graphics_0.MeasureString(main_0.string_22, font_1, 500, format);
                 int num = base.Width - ((int)sizeF.Width + 40);
@@ -1197,9 +1199,9 @@ namespace DistantWorlds.Controls
             using SolidBrush brush = new SolidBrush(System.Drawing.Color.FromArgb(144, 144, 144));
             if (main_0._Game != null && main_0._Game.PlayerEmpire != null)
             {
-                if (main_0.bitmap_52 != null)
+                if (main_0._moneyImg != null)
                 {
-                    graphics_0.DrawImageUnscaled(main_0.bitmap_52, new System.Drawing.Point(num2 - (main_0.bitmap_52.Width + 52), 17));
+                    graphics_0.DrawImageUnscaled(main_0._moneyImg, new System.Drawing.Point(num2 - (main_0._moneyImg.Width + 52), 17));
                 }
                 graphics_0.DrawString(TextResolver.GetText("Money"), font_2, brush, new System.Drawing.Point(num2 - 40, 13));
                 if (main_0._Game.PlayerEmpire.StateMoney >= 0.0)
@@ -1522,6 +1524,7 @@ namespace DistantWorlds.Controls
                 }
                 method_244(main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor);
                 GraphicsDevice.Clear(Microsoft.Xna.Framework.Color.Black);
+                GraphicsDevice.Metrics = new GraphicsMetrics();
                 if (main_0._zoomFactor > 500.0)
                 {
                     spriteBatch_0.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone);
@@ -1658,6 +1661,8 @@ namespace DistantWorlds.Controls
                 }
                 spriteBatch_0.End();
                 spriteBatch_1.End();
+                var m = GraphicsDevice.Metrics;
+                Trace.WriteLine($"DrawsCount {m.DrawCount}  SpritesCount {m.SpriteCount}  TextureCount {m.TextureCount}  PrimitiveCount {m.PrimitiveCount} TextureCount {m.TextureCount} PixelShaderCount {m.PixelShaderCount} VertexShaderCount {m.VertexShaderCount}");
                 method_25();
                 method_20();
                 return;
@@ -2424,15 +2429,15 @@ namespace DistantWorlds.Controls
                 solidBrush_9 = new SolidBrush(System.Drawing.Color.FromArgb(127, 127, 127));
                 return;
             }
-            solidBrush_13?.Dispose();  
-            solidBrush_14?.Dispose();  
-            solidBrush_15?.Dispose();  
-            solidBrush_16?.Dispose();  
-            solidBrush_17?.Dispose();  
-            solidBrush_18?.Dispose();  
-            solidBrush_21?.Dispose();  
-            solidBrush_19?.Dispose();  
-            solidBrush_20?.Dispose();              
+            solidBrush_13?.Dispose();
+            solidBrush_14?.Dispose();
+            solidBrush_15?.Dispose();
+            solidBrush_16?.Dispose();
+            solidBrush_17?.Dispose();
+            solidBrush_18?.Dispose();
+            solidBrush_21?.Dispose();
+            solidBrush_19?.Dispose();
+            solidBrush_20?.Dispose();
             solidBrush_13 = new SolidBrush(System.Drawing.Color.FromArgb(160, 160, 160));
             solidBrush_14 = new SolidBrush(System.Drawing.Color.FromArgb(112, 112, 112));
             solidBrush_15 = new SolidBrush(System.Drawing.Color.FromArgb(72, 72, 72));
@@ -2442,11 +2447,11 @@ namespace DistantWorlds.Controls
             solidBrush_21 = new SolidBrush(System.Drawing.Color.FromArgb(192, 192, 192));
             solidBrush_19 = new SolidBrush(System.Drawing.Color.FromArgb(144, 144, 144));
             solidBrush_20 = new SolidBrush(System.Drawing.Color.FromArgb(104, 104, 104));
-            
-                solidBrush_6?.Dispose();
-                solidBrush_7?.Dispose();
-                solidBrush_8?.Dispose();
-                solidBrush_9?.Dispose();
+
+            solidBrush_6?.Dispose();
+            solidBrush_7?.Dispose();
+            solidBrush_8?.Dispose();
+            solidBrush_9?.Dispose();
             if (main_0._zoomFactor <= 20.0)
             {
                 solidBrush_6 = solidBrush_10;
@@ -2560,9 +2565,9 @@ namespace DistantWorlds.Controls
                 int num4 = (int)(((double)bitmap_7.Height - (double)num3) / 2.0);
                 Bitmap bitmap = null;
                 int num5 = habitat_1.PictureRef - GalaxyImages.HabitatImageOffsetVolcanic;
-                if (num5 >= 0 && num5 < main_0.bitmap_195.Length)
+                if (num5 >= 0 && num5 < main_0._habVolcanitCountImg.Length)
                 {
-                    bitmap = main_0.bitmap_195[habitat_1.PictureRef - GalaxyImages.HabitatImageOffsetVolcanic];
+                    bitmap = main_0._habVolcanitCountImg[habitat_1.PictureRef - GalaxyImages.HabitatImageOffsetVolcanic];
                 }
                 if (bitmap != null)
                 {
@@ -2635,12 +2640,12 @@ namespace DistantWorlds.Controls
                         case HabitatType.Continental:
                         case HabitatType.Ocean:
                             num = random.Next(0, 5);
-                            bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0.bitmap_192[num], num2, num4, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0.bitmap_192[num], num2, num4));
+                            bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0._nebulaeCloudOverlayImg[num], num2, num4, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0._nebulaeCloudOverlayImg[num], num2, num4));
                             break;
                         case HabitatType.Desert:
                         case HabitatType.Ice:
                             num = random.Next(0, 2);
-                            bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0.bitmap_193[num], num2, num4, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0.bitmap_193[num], num2, num4));
+                            bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0._nebulaeCloudSparseImg[num], num2, num4, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0._nebulaeCloudSparseImg[num], num2, num4));
                             break;
                     }
                     int num6 = 0;
@@ -2764,7 +2769,7 @@ namespace DistantWorlds.Controls
                 int val = (int)((double)habitat_1.Damage * 8.0);
                 val = Math.Min(7, Math.Max(val, 0));
                 Bitmap bitmap = null;
-                bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0.bitmap_194[val], num, num2, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0.bitmap_194[val], num, num2));
+                bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0._habQualityDamageImg[val], num, num2, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0._habQualityDamageImg[val], num, num2));
                 switch (habitat_1.HabitatIndex % 4)
                 {
                     case 0:
@@ -2807,7 +2812,7 @@ namespace DistantWorlds.Controls
             int num2 = bitmap_7.Width - num;
             int num3 = bitmap_7.Height - num;
             Bitmap bitmap = null;
-            bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0.bitmap_191, num2, num3, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0.bitmap_191, num2, num3, InterpolationMode.Low, CompositingQuality.HighSpeed, SmoothingMode.None));
+            bitmap = ((main_0.ZoomStatus == ZoomStatus.Zooming || main_0.ZoomStatus == ZoomStatus.Stabilizing) ? main_0.PrecacheScaledBitmap(main_0._shadingImg, num2, num3, InterpolationMode.NearestNeighbor, CompositingQuality.HighSpeed, SmoothingMode.None) : main_0.PrecacheScaledBitmap(main_0._shadingImg, num2, num3, InterpolationMode.Low, CompositingQuality.HighSpeed, SmoothingMode.None));
             Habitat systemStar = galaxy_0.Systems[habitat_1.SystemIndex].SystemStar;
             float num4 = (float)Galaxy.DetermineAngle(habitat_1.Xpos, habitat_1.Ypos, systemStar.Xpos, systemStar.Ypos);
             num4 *= -1f;
@@ -2850,13 +2855,13 @@ namespace DistantWorlds.Controls
                     bitmap_ = GetRescaledGasGiantRigns(habitat_1, int_11);
                 }
                 Bitmap bitmap = null;
-                if (habitat_1.Type == HabitatType.SuperNova && main_0 != null && main_0.bitmap_206 != null)
+                if (habitat_1.Type == HabitatType.SuperNova && main_0 != null && main_0._supernovaeImg != null)
                 {
-                    bitmap = main_0.bitmap_206[habitat_1.NovaImageIndexMajor];
+                    bitmap = main_0._supernovaeImg[habitat_1.NovaImageIndexMajor];
                 }
-                else if (habitat_1.Category == HabitatCategoryType.Star && main_0 != null && main_0.bitmap_196 != null)
+                else if (habitat_1.Category == HabitatCategoryType.Star && main_0 != null && main_0._starsImg != null)
                 {
-                    bitmap = main_0.bitmap_196[habitat_1.MapPictureRef];
+                    bitmap = main_0._starsImg[habitat_1.MapPictureRef];
                 }
                 else if (main_0 != null && main_0.habitatImageCache_0 != null)
                 {
@@ -2889,10 +2894,10 @@ namespace DistantWorlds.Controls
 
         internal Bitmap GetRescaledGasGiantRigns(Habitat habitat_1, int int_11)
         {
-            if (habitat_1 != null && main_0 != null && main_0.bitmap_1 != null)
+            if (habitat_1 != null && main_0 != null && main_0._planetaryRingsImgs != null)
             {
                 int num = habitat_1.HabitatIndex % 10;
-                Bitmap bitmap = main_0.bitmap_1[num];
+                Bitmap bitmap = main_0._planetaryRingsImgs[num];
                 double num2 = (double)int_11 / (double)habitat_1.Diameter;
                 double num3 = (double)habitat_1.Diameter / 500.00000000000006;
                 num2 *= num3;
@@ -2952,13 +2957,13 @@ namespace DistantWorlds.Controls
                 graphics.DrawImageUnscaled(bitmap_7, num, num2);
                 if (habitat_1.Ruin != null)
                 {
-                    int num7 = Math.Max(main_0.bitmap_2[habitat_1.Ruin.PictureRef].Width, main_0.bitmap_2[habitat_1.Ruin.PictureRef].Height);
+                    int num7 = Math.Max(main_0._ruinsImg[habitat_1.Ruin.PictureRef].Width, main_0._ruinsImg[habitat_1.Ruin.PictureRef].Height);
                     double num8 = main_0._zoomFactor * ((double)num7 / 45.0);
-                    int num9 = (int)((double)main_0.bitmap_2[habitat_1.Ruin.PictureRef].Width / num8);
-                    int num10 = (int)((double)main_0.bitmap_2[habitat_1.Ruin.PictureRef].Height / num8);
+                    int num9 = (int)((double)main_0._ruinsImg[habitat_1.Ruin.PictureRef].Width / num8);
+                    int num10 = (int)((double)main_0._ruinsImg[habitat_1.Ruin.PictureRef].Height / num8);
                     int num11 = num + bitmap_7.Width / 2 + (int)(habitat_1.Ruin.ParentX / num8) - num9 / 2;
                     int num12 = num2 + bitmap_7.Height / 2 + (int)(habitat_1.Ruin.ParentY / num8) - num10 / 2;
-                    graphics.DrawImage(rect: new System.Drawing.Rectangle(num11, num12, num9, num10), image: main_0.bitmap_2[habitat_1.Ruin.PictureRef]);
+                    graphics.DrawImage(rect: new System.Drawing.Rectangle(num11, num12, num9, num10), image: main_0._ruinsImg[habitat_1.Ruin.PictureRef]);
                 }
                 if (bitmap_8 != null)
                 {
@@ -3099,7 +3104,7 @@ namespace DistantWorlds.Controls
 
         private System.Drawing.Color method_62(Habitat habitat_1)
         {
-            System.Drawing.Color color_ = method_120(main_0.bitmap_196[habitat_1.MapPictureRef]);
+            System.Drawing.Color color_ = method_120(main_0._starsImg[habitat_1.MapPictureRef]);
             color_ = method_63(color_, habitat_1.Type);
             return method_226(color_, 48);
         }
@@ -3167,25 +3172,25 @@ namespace DistantWorlds.Controls
             }
             System.Drawing.Color empty = System.Drawing.Color.Empty;
             System.Drawing.Color empty2 = System.Drawing.Color.Empty;
-            System.Drawing.Color color_ = method_120(main_0.bitmap_196[habitat_1.MapPictureRef]);
+            System.Drawing.Color color_ = method_120(main_0._starsImg[habitat_1.MapPictureRef]);
             color_ = method_63(color_, habitat_1.Type);
             empty = method_65(color_, 0.5);
             empty2 = method_65(empty, 1.15);
             method_65(empty, 0.85);
-            Bitmap bitmap = main_0.bitmap_204[1];
+            Bitmap bitmap = main_0._starDiscImg[1];
             switch (habitat_1.Type)
             {
                 default:
-                    bitmap = main_0.bitmap_204[1];
+                    bitmap = main_0._starDiscImg[1];
                     break;
                 case HabitatType.WhiteDwarf:
                 case HabitatType.Neutron:
-                    bitmap = main_0.bitmap_204[2];
+                    bitmap = main_0._starDiscImg[2];
                     break;
             }
             if (habitat_1.Diameter > int_8)
             {
-                bitmap_5[0] = method_222(main_0.bitmap_204[0], empty);
+                bitmap_5[0] = method_222(main_0._starDiscImg[0], empty);
                 Bitmap bitmap2 = method_222(bitmap, empty2);
                 Bitmap bitmap3 = new Bitmap(bitmap2.Width, bitmap2.Height, PixelFormat.Format32bppPArgb);
                 using (Graphics graphics = Graphics.FromImage(bitmap3))
@@ -3200,7 +3205,7 @@ namespace DistantWorlds.Controls
             }
             else
             {
-                bitmap_5[0] = method_222(main_0.bitmap_204[0], empty);
+                bitmap_5[0] = method_222(main_0._starDiscImg[0], empty);
                 bitmap_5[1] = method_222(bitmap, empty2);
             }
             int_7 = habitat_1.MapPictureRef;
@@ -3250,7 +3255,7 @@ namespace DistantWorlds.Controls
             if (fighter_0.Health < 1f && !fighter_0.UnderConstruction)
             {
                 Bitmap bitmap_8 = bitmap;
-                bitmap = main_0.method_107(fighter_0, bitmap, main_0.bitmap_7[fighter_0.PictureRef]);
+                bitmap = main_0.method_107(fighter_0, bitmap, main_0._fighterBomber2Img[fighter_0.PictureRef]);
                 method_21(bitmap_8);
             }
             fighter_0.OverlayChanged = false;
@@ -3812,7 +3817,7 @@ namespace DistantWorlds.Controls
                                             }
                                             else if (habitat2.Type != HabitatType.BlackHole)
                                             {
-                                                bitmap2 = main_0.PrecacheScaledBitmap(main_0.bitmap_196[habitat2.MapPictureRef], int_, int_2);
+                                                bitmap2 = main_0.PrecacheScaledBitmap(main_0._starsImg[habitat2.MapPictureRef], int_, int_2);
                                             }
                                         }
                                         Bitmap item = null;
@@ -3868,7 +3873,7 @@ namespace DistantWorlds.Controls
                                             }
                                             else if (habitat2.Type != HabitatType.BlackHole)
                                             {
-                                                bitmap4 = main_0.PrecacheScaledBitmap(main_0.bitmap_196[habitat2.MapPictureRef], int_, int_2);
+                                                bitmap4 = main_0.PrecacheScaledBitmap(main_0._starsImg[habitat2.MapPictureRef], int_, int_2);
                                             }
                                         }
                                         Bitmap value2 = null;
@@ -3935,7 +3940,7 @@ namespace DistantWorlds.Controls
                             {
                                 double totalSeconds = currentDateTime.Subtract(dateTime_2).TotalSeconds;
                                 this.double_4 -= totalSeconds * 0.4;
-                                Bitmap bitmap6 = main_0.bitmap_199[0];
+                                Bitmap bitmap6 = main_0._blackhole1Img[0];
                                 new System.Drawing.Rectangle(0, 0, 10, 10);
                                 new System.Drawing.Rectangle(0, 0, 10, 10);
                                 double num42 = this.double_4 / 7.0;
@@ -4004,7 +4009,7 @@ namespace DistantWorlds.Controls
                                 num44 = (int)((double)int_2 * 0.08);
                                 num45 = num37 + (int_ - num43) / 2;
                                 num46 = num38 + (int_2 - num44) / 2;
-                                method_116(graphics_0, num45, num46, num43, num44, main_0.bitmap_200, currentDateTime, 15, 0.0, 0.0, System.Drawing.Color.Empty);
+                                method_116(graphics_0, num45, num46, num43, num44, main_0._blackhole2Img, currentDateTime, 15, 0.0, 0.0, System.Drawing.Color.Empty);
                                 method_177(graphics_0);
                                 dateTime_2 = currentDateTime;
                             }
@@ -4079,11 +4084,11 @@ namespace DistantWorlds.Controls
                                     graphics_0.DrawImage(bitmap_5[0], new System.Drawing.Rectangle(num37, num38, int_, int_2), new System.Drawing.Rectangle(0, 0, bitmap_5[0].Width, bitmap_5[0].Height), GraphicsUnit.Pixel);
                                 }
                                 double num47 = 1.65;
-                                Bitmap[] bitmap_3 = main_0.bitmap_201;
+                                Bitmap[] bitmap_3 = main_0._starRaysBImg;
                                 if (habitat2.Type == HabitatType.Neutron)
                                 {
                                     num47 = 2.3;
-                                    bitmap_3 = main_0.bitmap_202;
+                                    bitmap_3 = main_0._starRayCImg;
                                 }
                                 int num48 = (int)((double)int_ * num47);
                                 int num49 = (int)((double)int_2 * num47);
@@ -4519,9 +4524,9 @@ namespace DistantWorlds.Controls
                         {
                             if (currentDateTime.Subtract(builtObject5.LastShieldStrike).TotalMilliseconds < 200.0 && (double)builtObject5.LastShieldStrikeDirection > double.MinValue)
                             {
-                                Bitmap bitmap15 = method_217(main_0.bitmap_17, (float)((double)builtObject5.LastShieldStrikeDirection * -1.0 + Math.PI));
+                                Bitmap bitmap15 = method_217(main_0._shieldStrikeEffectImg, (float)((double)builtObject5.LastShieldStrikeDirection * -1.0 + Math.PI));
                                 bitmap15.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                                double num91 = (double)bitmap15.Width / (double)main_0.bitmap_17.Width;
+                                double num91 = (double)bitmap15.Width / (double)main_0._shieldStrikeEffectImg.Width;
                                 int num92 = (int)(num91 * (double)num65);
                                 int num93 = (int)(num91 * (double)num66);
                                 int num94 = num67 - (num92 - num65) / 2;
@@ -4548,7 +4553,7 @@ namespace DistantWorlds.Controls
                                 int int_18 = num68 - (num98 - num66) / 2;
                                 method_176(graphics_0);
                                 double double_3 = (double)builtObject5.LastTractorStrikeDirection * -1.0 + Math.PI;
-                                method_116(graphics_0, int_17, int_18, num97, num98, main_0.bitmap_215, currentDateTime, 10, double_3, 0.0, System.Drawing.Color.Empty);
+                                method_116(graphics_0, int_17, int_18, num97, num98, main_0._tractorBeamStrikeEffectImg, currentDateTime, 10, double_3, 0.0, System.Drawing.Color.Empty);
                                 method_177(graphics_0);
                             }
                             else
@@ -4568,7 +4573,7 @@ namespace DistantWorlds.Controls
                             {
                                 int num100 = (int)((builtObject5.Xpos - (double)num) / main_0._zoomFactor) - bitmap11.Width / 2 + base.Width / 2;
                                 int num101 = (int)((builtObject5.Ypos - (double)num2) / main_0._zoomFactor) - bitmap11.Height / 2 + base.Height / 2;
-                                method_190(num100 + (int)(double)bitmap11.Width + 2 - main_0.bitmap_43.Width, num101 - 2, graphics_0);
+                                method_190(num100 + (int)(double)bitmap11.Width + 2 - main_0._fleetLeaderImg.Width, num101 - 2, graphics_0);
                             }
                         }
                         if ((builtObject_0 != null && builtObject5 == builtObject_0) || (shipGroup_0 != null && builtObject5.ShipGroup == shipGroup_0))
@@ -4592,8 +4597,8 @@ namespace DistantWorlds.Controls
                 for (int num102 = 0; num102 < fightersForBuiltObjects.Count; num102++)
                 {
                     Fighter fighter = fightersForBuiltObjects[num102];
-                    int num103 = main_0.bitmap_6[fighter.PictureRef].Width;
-                    int num104 = main_0.bitmap_6[fighter.PictureRef].Height;
+                    int num103 = main_0._fighterBomber1Img[fighter.PictureRef].Width;
+                    int num104 = main_0._fighterBomber1Img[fighter.PictureRef].Height;
                     num103 = (int)((double)num103 / num54);
                     num104 = (int)((double)num104 / num54);
                     num103 = Math.Min(num103, (int)maxWidth);
@@ -4643,12 +4648,12 @@ namespace DistantWorlds.Controls
                         double size5 = (double)main_0.int_5[fighter.PictureRef] / Galaxy.BuiltObjectDrawResizeFactor;
                         if (fighter.Empire != null)
                         {
-                            bitmap16 = main_0.PrepareFighterImage(fighter, main_0.bitmap_6[fighter.PictureRef], fighter.Empire.MainColor, fighter.Empire.SecondaryColor, size5, fighter.Size, main_0._zoomFactor);
+                            bitmap16 = main_0.PrepareFighterImage(fighter, main_0._fighterBomber1Img[fighter.PictureRef], fighter.Empire.MainColor, fighter.Empire.SecondaryColor, size5, fighter.Size, main_0._zoomFactor);
                             bitmap17 = main_0.PrepareEngineExhaust(fighter, bitmap16);
                         }
                         else
                         {
-                            bitmap16 = main_0.PrepareFighterImage(fighter, main_0.bitmap_6[fighter.PictureRef], System.Drawing.Color.Gray, System.Drawing.Color.Gray, size5, fighter.Size, main_0._zoomFactor);
+                            bitmap16 = main_0.PrepareFighterImage(fighter, main_0._fighterBomber1Img[fighter.PictureRef], System.Drawing.Color.Gray, System.Drawing.Color.Gray, size5, fighter.Size, main_0._zoomFactor);
                             bitmap17 = main_0.PrepareEngineExhaust(fighter, bitmap16);
                         }
                         list_21.Add(fighter.FighterID);
@@ -4691,7 +4696,7 @@ namespace DistantWorlds.Controls
                     else
                     {
                         double size6 = (double)main_0.int_5[fighter2.PictureRef] / Galaxy.BuiltObjectDrawResizeFactor;
-                        bitmap18 = main_0.PrepareFighterImage(fighter2, main_0.bitmap_6[fighter2.PictureRef], fighter2.Empire.MainColor, fighter2.Empire.SecondaryColor, size6, fighter2.Size, main_0._zoomFactor);
+                        bitmap18 = main_0.PrepareFighterImage(fighter2, main_0._fighterBomber1Img[fighter2.PictureRef], fighter2.Empire.MainColor, fighter2.Empire.SecondaryColor, size6, fighter2.Size, main_0._zoomFactor);
                         bitmap20 = main_0.PrepareEngineExhaust(fighter2, bitmap18);
                         list_21.Add(fighter2.FighterID);
                         list_16.Add(bitmap18);
@@ -4755,9 +4760,9 @@ namespace DistantWorlds.Controls
                         {
                             if (currentDateTime.Subtract(fighter2.LastShieldStrike).TotalMilliseconds < 200.0 && (double)fighter2.LastShieldStrikeDirection > double.MinValue)
                             {
-                                Bitmap bitmap22 = method_217(main_0.bitmap_17, (float)((double)fighter2.LastShieldStrikeDirection * -1.0 + Math.PI));
+                                Bitmap bitmap22 = method_217(main_0._shieldStrikeEffectImg, (float)((double)fighter2.LastShieldStrikeDirection * -1.0 + Math.PI));
                                 bitmap22.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                                double num126 = (double)bitmap22.Width / (double)main_0.bitmap_17.Width;
+                                double num126 = (double)bitmap22.Width / (double)main_0._shieldStrikeEffectImg.Width;
                                 int num127 = (int)(num126 * (double)num112);
                                 int num128 = (int)(num126 * (double)num113);
                                 int num129 = num114 - (num127 - num112) / 2;
@@ -4819,8 +4824,8 @@ namespace DistantWorlds.Controls
                 for (int num135 = 0; num135 < creatureList.Count; num135++)
                 {
                     Creature creature2 = creatureList[num135];
-                    int num136 = main_0.bitmap_10[creature2.PictureRef][0].Width;
-                    int num137 = main_0.bitmap_10[creature2.PictureRef][0].Height;
+                    int num136 = main_0._creatures1Img[creature2.PictureRef][0].Width;
+                    int num137 = main_0._creatures1Img[creature2.PictureRef][0].Height;
                     num136 = (int)((double)num136 / num132);
                     num137 = (int)((double)num137 / num132);
                     num136 = Math.Min(num136, (int)maxWidth2);
@@ -4844,16 +4849,16 @@ namespace DistantWorlds.Controls
                         int pictureRef = creature2.PictureRef;
                         int num141 = pictureRef + 5;
                         double size7 = (double)main_0.sveqhmNacy[pictureRef] / Galaxy.CreatureDrawResizeFactor;
-                        array = new Bitmap[main_0.bitmap_10[pictureRef].Length];
-                        for (int num142 = 0; num142 < main_0.bitmap_10[pictureRef].Length; num142++)
+                        array = new Bitmap[main_0._creatures1Img[pictureRef].Length];
+                        for (int num142 = 0; num142 < main_0._creatures1Img[pictureRef].Length; num142++)
                         {
-                            array[num142] = main_0.PrepareCreatureImage(creature2, main_0.bitmap_10[pictureRef][num142], size7, creature2.Size, allowPreRotate: false);
+                            array[num142] = main_0.PrepareCreatureImage(creature2, main_0._creatures1Img[pictureRef][num142], size7, creature2.Size, allowPreRotate: false);
                         }
                         size7 = (double)main_0.sveqhmNacy[num141] / Galaxy.CreatureDrawResizeFactor;
-                        array2 = new Bitmap[main_0.bitmap_10[num141].Length];
-                        for (int num143 = 0; num143 < main_0.bitmap_10[num141].Length; num143++)
+                        array2 = new Bitmap[main_0._creatures1Img[num141].Length];
+                        for (int num143 = 0; num143 < main_0._creatures1Img[num141].Length; num143++)
                         {
-                            array2[num143] = main_0.PrepareCreatureImage(creature2, main_0.bitmap_10[num141][num143], size7, creature2.Size, allowPreRotate: false);
+                            array2[num143] = main_0.PrepareCreatureImage(creature2, main_0._creatures1Img[num141][num143], size7, creature2.Size, allowPreRotate: false);
                         }
                         list_24.Add(creature2.CreatureID);
                         list_22.Add(array);
@@ -4871,7 +4876,7 @@ namespace DistantWorlds.Controls
                     {
                         continue;
                     }
-                    Bitmap bitmap23 = main_0.method_108(creature2, array[0], main_0.bitmap_11[creature2.PictureRef][0]);
+                    Bitmap bitmap23 = main_0.method_108(creature2, array[0], main_0._creatures2Img[creature2.PictureRef][0]);
                     int num144 = bitmap23.Width;
                     int num145 = bitmap23.Height;
                     bitmap23 = method_218(bitmap23, creature2.CurrentHeading * -1f, GraphicsQuality.Medium);

@@ -132,7 +132,7 @@ namespace BaconDistantWorlds
       if (CustomBomberForm.playerEmpire.DominantRace != null)
       {
         CustomBomberForm.DesignPictureFamilyIndex = CustomBomberForm.playerEmpire.PirateEmpireBaseHabitat == null ? CustomBomberForm.playerEmpire.DominantRace.DesignPictureFamilyIndex : CustomBomberForm.playerEmpire.DominantRace.DesignPictureFamilyIndexPirates;
-        this.bomberPictureBox.Image = (Image) new Bitmap((Image) CustomBomberForm.main.bitmap_6[CustomBomberForm.DesignPictureFamilyIndex * 2 + 1]);
+        this.bomberPictureBox.Image = (Image) new Bitmap((Image) CustomBomberForm.main._fighterBomber1Img[CustomBomberForm.DesignPictureFamilyIndex * 2 + 1]);
         this.bomberName_textBox.Update();
       }
       this.Show();
@@ -337,7 +337,7 @@ namespace BaconDistantWorlds
       --CustomBomberForm.DesignPictureFamilyIndex;
       if (CustomBomberForm.DesignPictureFamilyIndex < 1)
         CustomBomberForm.DesignPictureFamilyIndex = CustomBomberForm.main._Game.Galaxy.Races.Count - 1;
-      Bitmap bitmap = new Bitmap((Image) CustomBomberForm.main.bitmap_6[CustomBomberForm.DesignPictureFamilyIndex * 2 + 1]);
+      Bitmap bitmap = new Bitmap((Image) CustomBomberForm.main._fighterBomber1Img[CustomBomberForm.DesignPictureFamilyIndex * 2 + 1]);
       this.bomberPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
       this.bomberPictureBox.Image = (Image) bitmap;
       this.bomberName_textBox.Update();
@@ -348,7 +348,7 @@ namespace BaconDistantWorlds
       ++CustomBomberForm.DesignPictureFamilyIndex;
       if (CustomBomberForm.DesignPictureFamilyIndex > CustomBomberForm.main._Game.Galaxy.Races.Count - 1)
         CustomBomberForm.DesignPictureFamilyIndex = 1;
-      Bitmap bitmap = new Bitmap((Image) CustomBomberForm.main.bitmap_6[CustomBomberForm.DesignPictureFamilyIndex * 2 + 1]);
+      Bitmap bitmap = new Bitmap((Image) CustomBomberForm.main._fighterBomber1Img[CustomBomberForm.DesignPictureFamilyIndex * 2 + 1]);
       this.bomberPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
       this.bomberPictureBox.Image = (Image) bitmap;
       this.bomberName_textBox.Update();

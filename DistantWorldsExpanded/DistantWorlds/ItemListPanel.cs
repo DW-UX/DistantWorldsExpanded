@@ -275,7 +275,7 @@ namespace DistantWorlds
             EmpireFlagImages = new Bitmap[Container.Parent._Game.Galaxy.NextEmpireID + 1];
             int num2 = (int)(50f * Container.SizeFactor);
             int int_ = (int)(30f * Container.SizeFactor);
-            PirateFlag = Container.method_3(Container.Parent.bitmap_49, num2, int_, Container.AlphaTransparency);
+            PirateFlag = Container.method_3(Container.Parent._pirateFlagImg, num2, int_, Container.AlphaTransparency);
             for (int k = 0; k < Container.Parent._Game.Galaxy.PirateEmpires.Count; k++)
             {
                 Empire empire = Container.Parent._Game.Galaxy.PirateEmpires[k];
@@ -869,14 +869,14 @@ namespace DistantWorlds
                     }
                     if (habitat2.Empire.Capital == habitat2)
                     {
-                        if (Container.Parent != null && Container.Parent.bitmap_44 != null)
+                        if (Container.Parent != null && Container.Parent._capitalImg != null)
                         {
-                            graphics_0.DrawImage(Container.Parent.bitmap_44, new Point(int_1 + UiScale.S(2), int_2 + UiScale.S(2)));
+                            graphics_0.DrawImage(Container.Parent._capitalImg, new Point(int_1 + UiScale.S(2), int_2 + UiScale.S(2)));
                         }
                     }
-                    else if (habitat2.Empire.Capitals.Contains(habitat2) && Container.Parent != null && Container.Parent.bitmap_43 != null)
+                    else if (habitat2.Empire.Capitals.Contains(habitat2) && Container.Parent != null && Container.Parent._fleetLeaderImg != null)
                     {
-                        graphics_0.DrawImage(Container.Parent.bitmap_43, new Point(int_1 + UiScale.S(2), int_2 + UiScale.S(2)));
+                        graphics_0.DrawImage(Container.Parent._fleetLeaderImg, new Point(int_1 + UiScale.S(2), int_2 + UiScale.S(2)));
                     }
                     CharacterList characterList = new CharacterList();
                     if (habitat2.Empire != null && habitat2.Empire.Characters != null)
@@ -946,7 +946,7 @@ namespace DistantWorlds
                             destRect = new Rectangle(num29 + num24, int_2 + num14, num10, num10);
                             graphics_0.DrawImage(bitmap5, destRect, srcRect, GraphicsUnit.Pixel);
                         }
-                        Bitmap bitmap_ = Container.Parent.bitmap_72;
+                        Bitmap bitmap_ = Container.Parent._buildImg;
                         srcRect = new Rectangle(0, 0, bitmap_.Width, bitmap_.Height);
                         destRect = new Rectangle(num29 + num23, int_2 + num14, num10, num10);
                         graphics_0.DrawImage(bitmap_, destRect, srcRect, GraphicsUnit.Pixel);
@@ -965,7 +965,7 @@ namespace DistantWorlds
                 }
                 else if (habitat2.Category == HabitatCategoryType.Star)
                 {
-                    Bitmap bitmap6 = Container.Parent.bitmap_196[habitat2.MapPictureRef];
+                    Bitmap bitmap6 = Container.Parent._starsImg[habitat2.MapPictureRef];
                     Rectangle srcRect2 = new Rectangle(0, 0, bitmap6.Width, bitmap6.Height);
                     Rectangle destRect2 = new Rectangle(int_1 + UiScale.S(5), int_2 + UiScale.S(5), Container.ImageSize, Container.ImageSize);
                     Container.Parent.method_112(graphics_0, GraphicsQuality.High);
@@ -1102,7 +1102,7 @@ namespace DistantWorlds
                         Rectangle destRect3 = new Rectangle(num31 + num10, int_2 + num14, num10, num10);
                         graphics_0.DrawImage(bitmap8, destRect3, srcRect3, GraphicsUnit.Pixel);
                     }
-                    Bitmap bitmap9 = Container.ScaleLimitImage(Container.Parent.bitmap_71, num10, num10, Container.AlphaTransparency);
+                    Bitmap bitmap9 = Container.ScaleLimitImage(Container.Parent._colonizeImg, num10, num10, Container.AlphaTransparency);
                     graphics_0.DrawImage(bitmap9, new Point(num31, int_2 + num14 + (num10 - bitmap9.Height) / 2));
                     Container.Parent.method_112(graphics_0, GraphicsQuality.Low);
                     return;
@@ -1126,7 +1126,7 @@ namespace DistantWorlds
                         destRect4 = new Rectangle(num32 + num10, int_2 + num14, num10, num10);
                         graphics_0.DrawImage(bitmap10, destRect4, srcRect4, GraphicsUnit.Pixel);
                     }
-                    Bitmap bitmap_2 = Container.Parent.bitmap_72;
+                    Bitmap bitmap_2 = Container.Parent._buildImg;
                     srcRect4 = new Rectangle(0, 0, bitmap_2.Width, bitmap_2.Height);
                     destRect4 = new Rectangle(num32, int_2 + num14, num10, num10);
                     graphics_0.DrawImage(bitmap_2, destRect4, srcRect4, GraphicsUnit.Pixel);
@@ -1228,7 +1228,7 @@ namespace DistantWorlds
                             {
                                 if (Container.TroopImage == null)
                                 {
-                                    Container.TroopImage = Container.ScaleLimitImage(Container.Parent.bitmap_23[Container.Parent._Game.PlayerEmpire.TroopPictureRef], num10, num10, Container.AlphaTransparency);
+                                    Container.TroopImage = Container.ScaleLimitImage(Container.Parent._troopCommonImg[Container.Parent._Game.PlayerEmpire.TroopPictureRef], num10, num10, Container.AlphaTransparency);
                                 }
                                 graphics_0.DrawImage(Container.TroopImage, new Point(num33, int_2 + num14 + (num10 - Container.TroopImage.Height) / 2));
                                 num33 += Container.TroopImage.Width + UiScale.S(2);
@@ -1248,7 +1248,7 @@ namespace DistantWorlds
                         {
                             if (Container.FighterImage == null)
                             {
-                                Bitmap bitmap11 = new Bitmap(Container.Parent.bitmap_6[ShipImageHelper.ResolveNewFighterImageIndex(Container.Parent._Game.PlayerEmpire.DominantRace, Container.Parent._Game.PlayerEmpire.PirateEmpireBaseHabitat != null)]);
+                                Bitmap bitmap11 = new Bitmap(Container.Parent._fighterBomber1Img[ShipImageHelper.ResolveNewFighterImageIndex(Container.Parent._Game.PlayerEmpire.DominantRace, Container.Parent._Game.PlayerEmpire.PirateEmpireBaseHabitat != null)]);
                                 if (bitmap11 != null)
                                 {
                                     bitmap11.RotateFlip(RotateFlipType.Rotate270FlipNone);
@@ -1291,7 +1291,7 @@ namespace DistantWorlds
                             return;
                         }
                         Container.Parent.method_112(graphics_0, GraphicsQuality.High);
-                        Bitmap bitmap_3 = Container.Parent.bitmap_72;
+                        Bitmap bitmap_3 = Container.Parent._buildImg;
                         Rectangle srcRect5 = new Rectangle(0, 0, bitmap_3.Width, bitmap_3.Height);
                         Rectangle destRect5 = new Rectangle(num33, int_2 + num14, num10, num10);
                         graphics_0.DrawImage(bitmap_3, destRect5, srcRect5, GraphicsUnit.Pixel);
@@ -1391,7 +1391,7 @@ namespace DistantWorlds
                     return;
                 }
                 Container.Parent.method_112(graphics_0, GraphicsQuality.High);
-                Bitmap bitmap_4 = Container.Parent.bitmap_72;
+                Bitmap bitmap_4 = Container.Parent._buildImg;
                 Rectangle srcRect6 = new Rectangle(0, 0, bitmap_4.Width, bitmap_4.Height);
                 Rectangle destRect6 = new Rectangle(num33, int_2 + num14, num10, num10);
                 graphics_0.DrawImage(bitmap_4, destRect6, srcRect6, GraphicsUnit.Pixel);
@@ -1502,7 +1502,7 @@ namespace DistantWorlds
                     {
                         if (Container.TroopImage == null)
                         {
-                            Container.TroopImage = Container.ScaleLimitImage(Container.Parent.bitmap_23[Container.Parent._Game.PlayerEmpire.TroopPictureRef], num10, num10, Container.AlphaTransparency);
+                            Container.TroopImage = Container.ScaleLimitImage(Container.Parent._troopCommonImg[Container.Parent._Game.PlayerEmpire.TroopPictureRef], num10, num10, Container.AlphaTransparency);
                         }
                         graphics_0.DrawImage(Container.TroopImage, new Point(num38, int_2 + num14 + (num10 - Container.TroopImage.Height) / 2));
                         num38 += Container.TroopImage.Width + UiScale.S(2);
@@ -1523,7 +1523,7 @@ namespace DistantWorlds
                 {
                     if (Container.FighterImage == null)
                     {
-                        Bitmap bitmap17 = new Bitmap(Container.Parent.bitmap_6[ShipImageHelper.ResolveNewFighterImageIndex(Container.Parent._Game.PlayerEmpire.DominantRace, Container.Parent._Game.PlayerEmpire.PirateEmpireBaseHabitat != null)]);
+                        Bitmap bitmap17 = new Bitmap(Container.Parent._fighterBomber1Img[ShipImageHelper.ResolveNewFighterImageIndex(Container.Parent._Game.PlayerEmpire.DominantRace, Container.Parent._Game.PlayerEmpire.PirateEmpireBaseHabitat != null)]);
                         if (bitmap17 != null)
                         {
                             bitmap17.RotateFlip(RotateFlipType.Rotate270FlipNone);
@@ -1733,13 +1733,13 @@ namespace DistantWorlds
                 case EmpireActivityType.Attack:
                     string_ = string.Format(TextResolver.GetText("Attack requested by EMPIRE"), empireActivity_0.RequestingEmpire.Name);
                     text = ((empireActivity_0.AssignedEmpire == null) ? string.Format(TextResolver.GetText("Assigned to: EMPIRE"), "(" + TextResolver.GetText("None") + ")", empireActivity_0.Price.ToString("0")) : ((empireActivity_0.BidTimeRemaining > 0L) ? string.Format(TextResolver.GetText("Current bid: EMPIRE"), empireActivity_0.AssignedEmpire.Name, empireActivity_0.Price.ToString("0")) : string.Format(TextResolver.GetText("Assigned to: EMPIRE"), empireActivity_0.AssignedEmpire.Name, empireActivity_0.Price.ToString("0"))));
-                    bitmap2 = Container.Parent.bitmap_100;
+                    bitmap2 = Container.Parent._pirateMissionAttackImg;
                     break;
                 case EmpireActivityType.Defend:
                     string_ = string.Format(TextResolver.GetText("Defense requested by EMPIRE"), empireActivity_0.RequestingEmpire.Name);
                     text = ((empireActivity_0.AssignedEmpire == null) ? string.Format(TextResolver.GetText("Assigned to: EMPIRE"), "(" + TextResolver.GetText("None") + ")", empireActivity_0.Price.ToString("0")) : ((empireActivity_0.BidTimeRemaining > 0L) ? string.Format(TextResolver.GetText("Current bid: EMPIRE"), empireActivity_0.AssignedEmpire.Name, empireActivity_0.Price.ToString("0")) : string.Format(TextResolver.GetText("Assigned to: EMPIRE"), empireActivity_0.AssignedEmpire.Name, empireActivity_0.Price.ToString("0"))));
                     string_2 = "(" + string.Format(TextResolver.GetText("Pirate Mission Completes DATE"), arg) + ")";
-                    bitmap2 = Container.Parent.bitmap_101;
+                    bitmap2 = Container.Parent._pirateMissionDefendImg;
                     break;
                 case EmpireActivityType.Smuggle:
                     num15 = galaxy_0.CountPirateFactionsAcceptedSmugglingMission(empireActivity_0.Target);
@@ -1762,7 +1762,7 @@ namespace DistantWorlds
                     text2 = TextResolver.GetText("Accept Smuggling Mission");
                     string_3 = "(" + string.Format(TextResolver.GetText("Smuggling bonus AMOUNT"), (empireActivity_0.Price * 100.0).ToString("0.0")) + ")";
                     string_2 = "(" + string.Format(TextResolver.GetText("Pirate Mission Completes DATE"), arg) + ")";
-                    bitmap2 = Container.Parent.bitmap_102;
+                    bitmap2 = Container.Parent._pirateMissionSmuggleImg;
                     break;
             }
             graphics_0.DrawImage(empireActivity_0.TargetEmpire.SmallFlagPicture, new Point(int_1 + num4, int_2 + num2));

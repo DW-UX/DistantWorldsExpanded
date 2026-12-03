@@ -252,7 +252,7 @@ namespace DistantWorlds
             ctlDesignComponentToolbox.Grid.Columns["Size"].Width = UiScale.S(50);
             ComponentList componentList = new ComponentList();
             componentList = ((!chkDesignComponentsShowLatest.Checked) ? method_290() : Kdxguwronl());
-            ctlDesignComponentToolbox.BindData(componentList, bitmap_21, _Game.Galaxy);
+            ctlDesignComponentToolbox.BindData(componentList, _componentsImg, _Game.Galaxy);
             btnAddComponentToDesign.Size = new Size(UiScale.S(30), UiScale.S(90));
             btnAddComponentToDesign.Location = new Point(UiScale.S(335), UiScale.S(316));
             btnRemoveComponentFromDesign.Size = new Size(UiScale.S(30), UiScale.S(90));
@@ -500,7 +500,7 @@ namespace DistantWorlds
             picRace.Location = new Point((pnlDiplomacyTalkPanel.Width - UiScale.S(280)) / 2, UiScale.S(45));
             picRace.BackColor = Color.Transparent;
             picRace.SizeMode = PictureBoxSizeMode.CenterImage;
-            Bitmap unscaledBitmap = method_118(empire_5, empire_5.DominantRace, 280, 280, bitmap_31, 7, empire_5.PirateEmpireBaseHabitat != null);
+            Bitmap unscaledBitmap = method_118(empire_5, empire_5.DominantRace, 280, 280, _panelframeImg, 7, empire_5.PirateEmpireBaseHabitat != null);
             Bitmap image2 = PrecacheScaledBitmap(unscaledBitmap, 282, 282, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
             picRace.Image = image2;
             ctlDiplomacyTradeThem.SetFont(19f);
@@ -567,7 +567,7 @@ namespace DistantWorlds
                 picRace.Size = new Size(UiScale.S(280), UiScale.S(280));
                 picRace.Location = new Point((pnlDiplomacyTalkPanel.Width - UiScale.S(280)) / 2, UiScale.S(45));
                 picRace.SizeMode = PictureBoxSizeMode.CenterImage;
-                Bitmap unscaledBitmap = method_118(empire_5, empire_5.DominantRace, 280, 280, bitmap_31, 7, empire_5.PirateEmpireBaseHabitat != null);
+                Bitmap unscaledBitmap = method_118(empire_5, empire_5.DominantRace, 280, 280, _panelframeImg, 7, empire_5.PirateEmpireBaseHabitat != null);
                 Bitmap image2 = PrecacheScaledBitmap(unscaledBitmap, 282, 282, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
                 picRace.Image = image2;
                 ctlDiplomacyTradeThem.Size = new Size(UiScale.S(280), UiScale.S(710));
@@ -671,7 +671,7 @@ namespace DistantWorlds
                 picRace.Size = new Size(UiScale.S(280), UiScale.S(280));
                 picRace.Location = new Point((pnlDiplomacyTalkPanel.Width - UiScale.S(280)) / 2, UiScale.S(45));
                 picRace.SizeMode = PictureBoxSizeMode.CenterImage;
-                Bitmap unscaledBitmap = method_118(empire_5, empire_5.DominantRace, 280, 280, bitmap_31, 7, empire_5.PirateEmpireBaseHabitat != null);
+                Bitmap unscaledBitmap = method_118(empire_5, empire_5.DominantRace, 280, 280, _panelframeImg, 7, empire_5.PirateEmpireBaseHabitat != null);
                 Bitmap image2 = PrecacheScaledBitmap(unscaledBitmap, 282, 282, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
                 picRace.Image = image2;
                 ctlDiplomacyTradeThem.SetFont(19f);

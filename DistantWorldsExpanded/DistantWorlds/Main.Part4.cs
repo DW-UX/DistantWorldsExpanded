@@ -537,7 +537,7 @@ namespace DistantWorlds {
                             Habitat habitat = (habitat_5 = (Habitat)object_7);
                             if (habitat.Ruin != null)
                             {
-                                bitmap = this.bitmap_2[habitat.Ruin.PictureRef];
+                                bitmap = this._ruinsImg[habitat.Ruin.PictureRef];
                             }
                             if (_Game.DisplayMessageExploration)
                             {
@@ -577,7 +577,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin9 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin9.PictureRef];
+                            bitmap = this._ruinsImg[ruin9.PictureRef];
                         }
                         empireMessageType = EmpireMessageType.ExplorationHabitat;
                         num = 2;
@@ -586,13 +586,13 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin3 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin3.PictureRef];
+                            bitmap = this._ruinsImg[ruin3.PictureRef];
                         }
                         empireMessageType = EmpireMessageType.ExplorationHabitat;
                         num = 2;
                         break;
                     case EventMessageType.CreatureOutbreak:
-                        bitmap = (Bitmap)bitmap_10[2][0].Clone();
+                        bitmap = (Bitmap)_creatures1Img[2][0].Clone();
                         num = 1;
                         if (object_7 != null && object_7 is Creature)
                         {
@@ -600,19 +600,19 @@ namespace DistantWorlds {
                             switch (creature2.Type)
                             {
                                 case CreatureType.Kaltor:
-                                    bitmap = (Bitmap)bitmap_10[2][0].Clone();
+                                    bitmap = (Bitmap)_creatures1Img[2][0].Clone();
                                     break;
                                 case CreatureType.RockSpaceSlug:
-                                    bitmap = (Bitmap)bitmap_10[0][0].Clone();
+                                    bitmap = (Bitmap)_creatures1Img[0][0].Clone();
                                     break;
                                 case CreatureType.DesertSpaceSlug:
-                                    bitmap = (Bitmap)bitmap_10[1][0].Clone();
+                                    bitmap = (Bitmap)_creatures1Img[1][0].Clone();
                                     break;
                                 case CreatureType.Ardilus:
-                                    bitmap = (Bitmap)bitmap_10[3][0].Clone();
+                                    bitmap = (Bitmap)_creatures1Img[3][0].Clone();
                                     break;
                                 case CreatureType.SilverMist:
-                                    bitmap = (Bitmap)bitmap_10[4][0].Clone();
+                                    bitmap = (Bitmap)_creatures1Img[4][0].Clone();
                                     num = 3;
                                     break;
                             }
@@ -624,7 +624,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin6 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin6.PictureRef];
+                            bitmap = this._ruinsImg[ruin6.PictureRef];
                         }
                         empireMessageType = EmpireMessageType.ExplorationHabitat;
                         num = 2;
@@ -633,7 +633,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin10 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin10.PictureRef];
+                            bitmap = this._ruinsImg[ruin10.PictureRef];
                         }
                         else if (object_7 is Race)
                         {
@@ -651,7 +651,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin2 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin2.PictureRef];
+                            bitmap = this._ruinsImg[ruin2.PictureRef];
                         }
                         else if (object_7 is BuiltObject)
                         {
@@ -666,7 +666,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin8 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin8.PictureRef];
+                            bitmap = this._ruinsImg[ruin8.PictureRef];
                         }
                         else if (object_7 is Habitat)
                         {
@@ -701,12 +701,12 @@ namespace DistantWorlds {
                         num = 2;
                         break;
                     case EventMessageType.PirateFactionJoinsYou:
-                        bitmap = bitmap_49;
+                        bitmap = _pirateFlagImg;
                         empireMessageType = EmpireMessageType.ExplorationBuiltObject;
                         num = 3;
                         break;
                     case EventMessageType.TreasureFound:
-                        bitmap = bitmap_52;
+                        bitmap = _moneyImg;
                         empireMessageType = EmpireMessageType.ExplorationHabitat;
                         num = 1;
                         break;
@@ -735,7 +735,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin.PictureRef];
+                            bitmap = this._ruinsImg[ruin.PictureRef];
                         }
                         empireMessageType = EmpireMessageType.ExplorationRuins;
                         num = 1;
@@ -746,7 +746,7 @@ namespace DistantWorlds {
                         num = 1;
                         break;
                     case EventMessageType.PirateAmbush:
-                        bitmap = bitmap_49;
+                        bitmap = _pirateFlagImg;
                         empireMessageType = EmpireMessageType.BattleUnderAttack;
                         num = 1;
                         break;
@@ -760,7 +760,7 @@ namespace DistantWorlds {
                         else if (object_7 is Ruin)
                         {
                             Ruin ruin7 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin7.PictureRef];
+                            bitmap = this._ruinsImg[ruin7.PictureRef];
                         }
                         else if (object_7 is BuiltObject)
                         {
@@ -791,7 +791,7 @@ namespace DistantWorlds {
                         if (object_7 is Ruin)
                         {
                             Ruin ruin5 = (Ruin)object_7;
-                            bitmap = this.bitmap_2[ruin5.PictureRef];
+                            bitmap = this._ruinsImg[ruin5.PictureRef];
                         }
                         else if (object_7 is Habitat)
                         {
@@ -827,7 +827,7 @@ namespace DistantWorlds {
                         }
                         else
                         {
-                            bitmap = bitmap_49;
+                            bitmap = _pirateFlagImg;
                         }
                         empireMessageType = EmpireMessageType.GeneralBadEvent;
                         num = 3;
@@ -901,7 +901,7 @@ namespace DistantWorlds {
                                 PlanetaryFacility planetaryFacility = (PlanetaryFacility)object_7;
                                 if (planetaryFacility != null)
                                 {
-                                    bitmap = bitmap_8[planetaryFacility.PictureRef];
+                                    bitmap = _planetaryFacilitiesImg[planetaryFacility.PictureRef];
                                 }
                                 break;
                             }
@@ -910,7 +910,7 @@ namespace DistantWorlds {
                                 PlanetaryFacilityDefinition planetaryFacilityDefinition = (PlanetaryFacilityDefinition)object_7;
                                 if (planetaryFacilityDefinition != null)
                                 {
-                                    bitmap = bitmap_8[planetaryFacilityDefinition.PictureRef];
+                                    bitmap = _planetaryFacilitiesImg[planetaryFacilityDefinition.PictureRef];
                                 }
                                 break;
                             }
@@ -937,7 +937,7 @@ namespace DistantWorlds {
                             if (object_7 is Ruin)
                             {
                                 Ruin ruin4 = (Ruin)object_7;
-                                bitmap = this.bitmap_2[ruin4.PictureRef];
+                                bitmap = this._ruinsImg[ruin4.PictureRef];
                                 break;
                             }
                             if (object_7 is BuiltObject)
@@ -964,7 +964,7 @@ namespace DistantWorlds {
                             if (object_7 is Creature)
                             {
                                 Creature creature = (Creature)object_7;
-                                bitmap = (Bitmap)bitmap_10[creature.PictureRef][0].Clone();
+                                bitmap = (Bitmap)_creatures1Img[creature.PictureRef][0].Clone();
                                 break;
                             }
                             if (object_7 is Character)
@@ -976,14 +976,14 @@ namespace DistantWorlds {
                             if (object_7 is DistantWorlds.Types.Component)
                             {
                                 DistantWorlds.Types.Component component = (DistantWorlds.Types.Component)object_7;
-                                bitmap = bitmap_21[component.PictureRef];
+                                bitmap = _componentsImg[component.PictureRef];
                                 if (component.Type == ComponentType.HyperDrive && component.Value1 < 5000)
                                 {
-                                    bitmap = bitmap_89;
+                                    bitmap = _warpjump_largeImg;
                                 }
                                 else if (component.Type == ComponentType.HabitationColonization && component.Value1 <= 30000000)
                                 {
-                                    bitmap = bitmap_90;
+                                    bitmap = _colonization_largeImg;
                                 }
                                 break;
                             }
@@ -992,15 +992,15 @@ namespace DistantWorlds {
                                 ResearchNode researchNode = (ResearchNode)object_7;
                                 if (researchNode.Components != null && researchNode.Components.Count > 0)
                                 {
-                                    bitmap = bitmap_21[researchNode.Components[0].PictureRef];
+                                    bitmap = _componentsImg[researchNode.Components[0].PictureRef];
                                 }
                                 else if (researchNode.ComponentImprovements != null && researchNode.ComponentImprovements.Count > 0 && researchNode.ComponentImprovements[0].ImprovedComponent != null)
                                 {
-                                    bitmap = bitmap_21[researchNode.ComponentImprovements[0].ImprovedComponent.PictureRef];
+                                    bitmap = _componentsImg[researchNode.ComponentImprovements[0].ImprovedComponent.PictureRef];
                                 }
                                 else if (researchNode.PlanetaryFacility != null)
                                 {
-                                    bitmap = bitmap_8[researchNode.PlanetaryFacility.PictureRef];
+                                    bitmap = _planetaryFacilitiesImg[researchNode.PlanetaryFacility.PictureRef];
                                 }
                                 break;
                             }
@@ -1009,15 +1009,15 @@ namespace DistantWorlds {
                                 ResearchNodeDefinition researchNodeDefinition = (ResearchNodeDefinition)object_7;
                                 if (researchNodeDefinition.Components != null && researchNodeDefinition.Components.Count > 0)
                                 {
-                                    bitmap = bitmap_21[researchNodeDefinition.Components[0].PictureRef];
+                                    bitmap = _componentsImg[researchNodeDefinition.Components[0].PictureRef];
                                 }
                                 else if (researchNodeDefinition.ComponentImprovements != null && researchNodeDefinition.ComponentImprovements.Count > 0 && researchNodeDefinition.ComponentImprovements[0].ImprovedComponent != null)
                                 {
-                                    bitmap = bitmap_21[researchNodeDefinition.ComponentImprovements[0].ImprovedComponent.PictureRef];
+                                    bitmap = _componentsImg[researchNodeDefinition.ComponentImprovements[0].ImprovedComponent.PictureRef];
                                 }
                                 else if (researchNodeDefinition.PlanetaryFacility != null)
                                 {
-                                    bitmap = bitmap_8[researchNodeDefinition.PlanetaryFacility.PictureRef];
+                                    bitmap = _planetaryFacilitiesImg[researchNodeDefinition.PlanetaryFacility.PictureRef];
                                 }
                                 break;
                             }
@@ -1047,7 +1047,7 @@ namespace DistantWorlds {
                                     }
                                     if (bitmap == null)
                                     {
-                                        bitmap = bitmap_189;
+                                        bitmap = _storyEventImg;
                                     }
                                     flag2 = true;
                                     break;
@@ -1065,12 +1065,12 @@ namespace DistantWorlds {
                                     if (bitmap == null)
                                     {
                                         Bitmap bitmap2 = method_652(eventAction.Empire, 200);
-                                        Bitmap bitmap3 = new Bitmap(bitmap_189);
+                                        Bitmap bitmap3 = new Bitmap(_storyEventImg);
                                         using (Graphics graphics = Graphics.FromImage(bitmap3))
                                         {
-                                            graphics.DrawImage(bitmap_189, new Point(0, 0));
-                                            int num2 = (bitmap_189.Width - bitmap2.Width) / 2;
-                                            int num3 = (bitmap_189.Height - bitmap2.Height) / 2;
+                                            graphics.DrawImage(_storyEventImg, new Point(0, 0));
+                                            int num2 = (_storyEventImg.Width - bitmap2.Width) / 2;
+                                            int num3 = (_storyEventImg.Height - bitmap2.Height) / 2;
                                             graphics.DrawImage(bitmap2, new Point(num2, num3));
                                         }
                                         bitmap2.Dispose();
@@ -1264,7 +1264,7 @@ namespace DistantWorlds {
                                 case RaceEventType.ScientificBreakthroughResearchProgress:
                                 case RaceEventType.CreativeReengineeringFreeCrashResearch:
                                 case RaceEventType.HistoricalDiscoveryExploreRuinsForResearchBoost:
-                                    bitmap = bitmap_83;
+                                    bitmap = _researchImg;
                                     break;
                             }
                         }
@@ -1277,7 +1277,7 @@ namespace DistantWorlds {
                             PlanetaryFacility planetaryFacility2 = (PlanetaryFacility)object_7;
                             if (planetaryFacility2 != null)
                             {
-                                bitmap = bitmap_8[planetaryFacility2.PictureRef];
+                                bitmap = _planetaryFacilitiesImg[planetaryFacility2.PictureRef];
                             }
                         }
                         empireMessageType = EmpireMessageType.GeneralGoodEvent;
@@ -1474,7 +1474,7 @@ namespace DistantWorlds {
                 switch (eventMessageType_1)
                 {
                     case EventMessageType.UncoverPirateAttackFundingAnotherEmpire:
-                        bitmap = bitmap_49;
+                        bitmap = _pirateFlagImg;
                         string_36 = TextResolver.GetText("Warn target empire about this secret deal");
                         string_37 = TextResolver.GetText("Keep this information to ourselves");
                         break;
@@ -2193,7 +2193,7 @@ namespace DistantWorlds {
             if (messageBoxEx.Show(this).ToLower(CultureInfo.InvariantCulture) == "yes")
             {
                 selectedStellarObject.ConstructionQueue.RemoveBuiltObject(shipUnderConstruction);
-                ctlConstructionYards.BindData(_Game.Galaxy, selectedStellarObject.ConstructionQueue.ConstructionYards, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                ctlConstructionYards.BindData(_Game.Galaxy, selectedStellarObject.ConstructionQueue.ConstructionYards, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 shipUnderConstruction.CompleteTeardown(_Game.Galaxy);
             }
         }
@@ -2269,7 +2269,7 @@ namespace DistantWorlds {
             if (messageBoxEx.Show(this).ToLower(CultureInfo.InvariantCulture) == "yes")
             {
                 selectedHabitat.ConstructionQueue.RemoveBuiltObject(shipUnderConstruction);
-                ctlColonyConstructionYard.BindData(_Game.Galaxy, selectedHabitat.ConstructionQueue.ConstructionYards, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                ctlColonyConstructionYard.BindData(_Game.Galaxy, selectedHabitat.ConstructionQueue.ConstructionYards, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 shipUnderConstruction.CompleteTeardown(_Game.Galaxy);
             }
         }
@@ -3023,7 +3023,7 @@ namespace DistantWorlds {
                     empireMessageList.Add(item);
                 }
             }
-            ctlMessageHistoryMessages.BindData(empireMessageList, bitmap_28, bitmap_8, characterImageCache_0, bitmap_82);
+            ctlMessageHistoryMessages.BindData(empireMessageList, bitmap_28, _planetaryFacilitiesImg, characterImageCache_0, _attackImg);
         }
 
         private void btnExpansionPlannerGotoTarget_Click(object sender, EventArgs e)
@@ -3101,7 +3101,7 @@ namespace DistantWorlds {
                 num = component_0.PictureRef;
                 componentResources = component_0.RequiredResources;
             }
-            pnlComponentGuideDetail.Ignite(_Game.Galaxy, component_0, bitmap_21[num], largeFont: true);
+            pnlComponentGuideDetail.Ignite(_Game.Galaxy, component_0, _componentsImg[num], largeFont: true);
             ctlComponentGuideResources.BindData(componentResources, _uiResourcesBitmaps);
         }
 
@@ -3401,7 +3401,7 @@ namespace DistantWorlds {
             ctlConstructionSummaryConstructionResources.Grid.Columns["Type"].Width = UiScale.S(290);
             ctlConstructionSummaryConstructionResources.Grid.Columns["Quantity"].Width = UiScale.S(50);
             ctlConstructionSummaryConstructionResources.BringToFront();
-            ctlConstructionSummaryComponents.BindData(design_3.Components, bitmap_21, _Game.Galaxy);
+            ctlConstructionSummaryComponents.BindData(design_3.Components, _componentsImg, _Game.Galaxy);
             ComponentResourceList componentResources = _Game.PlayerEmpire.ResolveResourcesFromComponents(design_3.Components);
             ctlConstructionSummaryConstructionResources.BindData(componentResources, _uiResourcesBitmaps);
             pnlConstructionSummary.BringToFront();
@@ -3994,7 +3994,7 @@ namespace DistantWorlds {
                 picRuinDetailImage.Size = new Size(UiScale.S(320), UiScale.S(160));
                 picRuinDetailImage.Location = new Point((pnlRuinDetail.Width - UiScale.S(15) - picRuinDetailImage.Width) / 2, UiScale.S(10));
                 picRuinDetailImage.SizeMode = PictureBoxSizeMode.Zoom;
-                picRuinDetailImage.Image = bitmap_2[ruin_0.PictureRef];
+                picRuinDetailImage.Image = _ruinsImg[ruin_0.PictureRef];
                 lblRuinDetailName.Font = font_2;
                 lblRuinDetailName.Text = ruin_0.Name;
                 lblRuinDetailName.Location = new Point((pnlRuinDetail.Width - UiScale.S(15) - lblRuinDetailName.Width) / 2, UiScale.S(190));
@@ -4065,7 +4065,7 @@ namespace DistantWorlds {
                 ctlResourceComponents.Size = new Size(UiScale.S(623), UiScale.S(463));
                 ctlResourceComponents.Location = new Point(UiScale.S(10), UiScale.S(30));
                 ComponentList components = _Game.Galaxy.ResolveComponentsThatUseResource(resource_0);
-                ctlResourceComponents.BindData(components, bitmap_21);
+                ctlResourceComponents.BindData(components, _componentsImg);
                 ctlResourceComponents.Grid.Columns["Picture"].Width = UiScale.S(30);
                 ctlResourceComponents.Grid.Columns["Name"].Width = UiScale.S(353);
                 ctlResourceComponents.Grid.Columns["Category"].Width = UiScale.S(80);
@@ -4920,7 +4920,7 @@ namespace DistantWorlds {
             pnlStoryEvent.Location = new Point(0, 0);
             pnlStoryEvent.BackColor = Color.Black;
             pnlStoryEvent.BackgroundImageLayout = ImageLayout.Zoom;
-            Bitmap bitmap = bitmap_189;
+            Bitmap bitmap = _storyEventImg;
             if (int_61 >= 2)
             {
                 bitmap = int_61 switch
@@ -4930,7 +4930,7 @@ namespace DistantWorlds {
                     2 => method_35("guardians.jpg"),
                     3 => method_35("shakturi.jpg"),
                     4 => method_35("guardians.jpg"),
-                    _ => bitmap_190,
+                    _ => _storyMessageImg,
                 };
             }
             pnlStoryEvent.BackgroundImage = bitmap;

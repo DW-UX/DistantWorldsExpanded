@@ -1193,11 +1193,11 @@ namespace DistantWorlds {
                             Bitmap bitmap = mainView.method_57(habitat.HabitatIndex - int_28);
                             if (habitat.Type == HabitatType.SuperNova)
                             {
-                                bitmap = bitmap_206[habitat.NovaImageIndexMajor];
+                                bitmap = _supernovaeImg[habitat.NovaImageIndexMajor];
                             }
                             else if (habitat.Category == HabitatCategoryType.Star)
                             {
-                                bitmap = bitmap_196[habitat.MapPictureRef];
+                                bitmap = _starsImg[habitat.MapPictureRef];
                             }
                             if (bitmap == null)
                             {
@@ -1400,9 +1400,9 @@ namespace DistantWorlds {
             else if (_Game.SelectedObject is Fighter)
             {
                 Fighter fighter = (Fighter)_Game.SelectedObject;
-                Bitmap image2 = new Bitmap(bitmap_6[fighter.PictureRef]);
+                Bitmap image2 = new Bitmap(_fighterBomber1Img[fighter.PictureRef]);
                 image2 = ((fighter.Empire == null) ? PrepareFighterImage(fighter, image2, Color.Gray, Color.Gray, 1.0, 1, 1.0) : PrepareFighterImage(fighter, image2, fighter.Empire.MainColor, fighter.Empire.SecondaryColor, 1.0, 1, 1.0));
-                pnlDetailInfo.SetData(_Game, _Game.Galaxy, image2, new Bitmap(bitmap_7[fighter.PictureRef]), fighter);
+                pnlDetailInfo.SetData(_Game, _Game.Galaxy, image2, new Bitmap(_fighterBomber2Img[fighter.PictureRef]), fighter);
             }
             else if (_Game.SelectedObject is Habitat)
             {
@@ -1413,13 +1413,13 @@ namespace DistantWorlds {
             else if (_Game.SelectedObject is Creature)
             {
                 Creature creature = (Creature)_Game.SelectedObject;
-                pnlDetailInfo.SetData(_Game, _Game.Galaxy, bitmap_10[creature.PictureRef][0], new Bitmap(bitmap_11[creature.PictureRef][0]), creature);
+                pnlDetailInfo.SetData(_Game, _Game.Galaxy, _creatures1Img[creature.PictureRef][0], new Bitmap(_creatures2Img[creature.PictureRef][0]), creature);
             }
             else if (_Game.SelectedObject is SystemInfo)
             {
                 SystemInfo systemInfo = (SystemInfo)_Game.SelectedObject;
                 Bitmap bitmap = null;
-                bitmap = ((systemInfo.SystemStar.Category != HabitatCategoryType.GasCloud) ? bitmap_196[systemInfo.SystemStar.MapPictureRef] : bitmap_4);
+                bitmap = ((systemInfo.SystemStar.Category != HabitatCategoryType.GasCloud) ? _starsImg[systemInfo.SystemStar.MapPictureRef] : bitmap_4);
                 pnlDetailInfo.SetData(_Game, _Game.Galaxy, bitmap, systemInfo);
             }
             else if (_Game.SelectedObject is ShipGroup)
@@ -1798,7 +1798,7 @@ namespace DistantWorlds {
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
-            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
             picSystemMap.Invalidate();
             gmapMain.SetPosition(habitat_7.Xpos, habitat_7.Ypos);
             gmapMain.Invalidate();
@@ -2650,7 +2650,7 @@ namespace DistantWorlds {
                         {
                             _Game.Galaxy.RemoveSystem(systemInfo4);
                             method_149();
-                            picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+                            picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
                         }
                     }
                     else
@@ -5194,7 +5194,7 @@ namespace DistantWorlds {
                     empire.ReviewDesignsBuiltObjectsImprovedComponents();
                     empire.ReviewResearchAbilities();
                     selectedEmpire = ctlEmpireDiplomaticRelationList.SelectedEmpire;
-                    ctlEmpireDiplomaticRelationList.BindData(_Game, _Game.PlayerEmpire, font_5, raceImageCache_0, bitmap_48, bitmap_51, bitmap_55, bitmap_81);
+                    ctlEmpireDiplomaticRelationList.BindData(_Game, _Game.PlayerEmpire, font_5, raceImageCache_0, _treatyImg, _charactersImg, _refuelImg, _mineImg);
                     ctlEmpireDiplomaticRelationList.SelectEmpire(selectedEmpire);
                     break;
             }

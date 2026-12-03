@@ -1216,25 +1216,25 @@ namespace DistantWorlds
                 menuExit.Size = new Size(num6, num11);
                 if (float_1 != 1f)
                 {
-                    main_0.bitmap_160 = GraphicsHelper.ScaleImage(main_0.bitmap_160, (int)((float)main_0.bitmap_160.Width * float_1), (int)((float)main_0.bitmap_160.Height * float_1), 1f);
-                    main_0.bitmap_159 = GraphicsHelper.ScaleImage(main_0.bitmap_159, (int)((float)main_0.bitmap_159.Width * float_1), (int)((float)main_0.bitmap_159.Height * float_1), 1f);
-                    main_0.bitmap_162 = GraphicsHelper.ScaleImage(main_0.bitmap_162, (int)((float)main_0.bitmap_162.Width * float_1), (int)((float)main_0.bitmap_162.Height * float_1), 1f);
-                    main_0.bitmap_161 = GraphicsHelper.ScaleImage(main_0.bitmap_161, (int)((float)main_0.bitmap_161.Width * float_1), (int)((float)main_0.bitmap_161.Height * float_1), 1f);
-                    main_0.bitmap_164 = GraphicsHelper.ScaleImage(main_0.bitmap_164, (int)((float)main_0.bitmap_164.Width * float_1), (int)((float)main_0.bitmap_164.Height * float_1), 1f);
-                    main_0.bitmap_163 = GraphicsHelper.ScaleImage(main_0.bitmap_163, (int)((float)main_0.bitmap_163.Width * float_1), (int)((float)main_0.bitmap_163.Height * float_1), 1f);
-                    main_0.bitmap_166 = GraphicsHelper.ScaleImage(main_0.bitmap_166, (int)((float)main_0.bitmap_166.Width * float_1), (int)((float)main_0.bitmap_166.Height * float_1), 1f);
-                    main_0.bitmap_165 = GraphicsHelper.ScaleImage(main_0.bitmap_165, (int)((float)main_0.bitmap_165.Width * float_1), (int)((float)main_0.bitmap_165.Height * float_1), 1f);
-                    main_0.bitmap_168 = GraphicsHelper.ScaleImage(main_0.bitmap_168, (int)((float)main_0.bitmap_168.Width * float_1), (int)((float)main_0.bitmap_168.Height * float_1), 1f);
-                    main_0.bitmap_167 = GraphicsHelper.ScaleImage(main_0.bitmap_167, (int)((float)main_0.bitmap_167.Width * float_1), (int)((float)main_0.bitmap_167.Height * float_1), 1f);
-                    main_0.bitmap_170 = GraphicsHelper.ScaleImage(main_0.bitmap_170, (int)((float)main_0.bitmap_170.Width * float_1), (int)((float)main_0.bitmap_170.Height * float_1), 1f);
-                    main_0.bitmap_169 = GraphicsHelper.ScaleImage(main_0.bitmap_169, (int)((float)main_0.bitmap_169.Width * float_1), (int)((float)main_0.bitmap_169.Height * float_1), 1f);
+                    main_0._Menu_Tutorials_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Tutorials_InactiveImg, (int)((float)main_0._Menu_Tutorials_InactiveImg.Width * float_1), (int)((float)main_0._Menu_Tutorials_InactiveImg.Height * float_1), 1f);
+                    main_0._Menu_Tutorials_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Tutorials_ActiveImg, (int)((float)main_0._Menu_Tutorials_ActiveImg.Width * float_1), (int)((float)main_0._Menu_Tutorials_ActiveImg.Height * float_1), 1f);
+                    main_0._Menu_StartNewGame_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_StartNewGame_InactiveImg, (int)((float)main_0._Menu_StartNewGame_InactiveImg.Width * float_1), (int)((float)main_0._Menu_StartNewGame_InactiveImg.Height * float_1), 1f);
+                    main_0._Menu_StartNewGame_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_StartNewGame_ActiveImg, (int)((float)main_0._Menu_StartNewGame_ActiveImg.Width * float_1), (int)((float)main_0._Menu_StartNewGame_ActiveImg.Height * float_1), 1f);
+                    main_0._Menu_LoadGame_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_LoadGame_InactiveImg, (int)((float)main_0._Menu_LoadGame_InactiveImg.Width * float_1), (int)((float)main_0._Menu_LoadGame_InactiveImg.Height * float_1), 1f);
+                    main_0._Menu_LoadGame_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_LoadGame_ActiveImg, (int)((float)main_0._Menu_LoadGame_ActiveImg.Width * float_1), (int)((float)main_0._Menu_LoadGame_ActiveImg.Height * float_1), 1f);
+                    main_0._Menu_Options_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Options_InactiveImg, (int)((float)main_0._Menu_Options_InactiveImg.Width * float_1), (int)((float)main_0._Menu_Options_InactiveImg.Height * float_1), 1f);
+                    main_0._Menu_Options_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Options_ActiveImg, (int)((float)main_0._Menu_Options_ActiveImg.Width * float_1), (int)((float)main_0._Menu_Options_ActiveImg.Height * float_1), 1f);
+                    main_0._Menu_ChangeTheme_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_ChangeTheme_InactiveImg, (int)((float)main_0._Menu_ChangeTheme_InactiveImg.Width * float_1), (int)((float)main_0._Menu_ChangeTheme_InactiveImg.Height * float_1), 1f);
+                    main_0._Menu_ChangeTheme_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_ChangeTheme_ActiveImg, (int)((float)main_0._Menu_ChangeTheme_ActiveImg.Width * float_1), (int)((float)main_0._Menu_ChangeTheme_ActiveImg.Height * float_1), 1f);
+                    main_0._Menu_Exit_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Exit_InactiveImg, (int)((float)main_0._Menu_Exit_InactiveImg.Width * float_1), (int)((float)main_0._Menu_Exit_InactiveImg.Height * float_1), 1f);
+                    main_0._Menu_Exit_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Exit_ActiveImg, (int)((float)main_0._Menu_Exit_ActiveImg.Width * float_1), (int)((float)main_0._Menu_Exit_ActiveImg.Height * float_1), 1f);
                 }
-                menuTutorials.InitializeMenuItem(main_0.bitmap_160, main_0.bitmap_159);
-                menuStartNewGame.InitializeMenuItem(main_0.bitmap_162, main_0.bitmap_161);
-                menuLoadGame.InitializeMenuItem(main_0.bitmap_164, main_0.bitmap_163);
-                menuOptions.InitializeMenuItem(main_0.bitmap_166, main_0.bitmap_165);
-                menuChangeTheme.InitializeMenuItem(main_0.bitmap_168, main_0.bitmap_167);
-                menuExit.InitializeMenuItem(main_0.bitmap_170, main_0.bitmap_169);
+                menuTutorials.InitializeMenuItem(main_0._Menu_Tutorials_InactiveImg, main_0._Menu_Tutorials_ActiveImg);
+                menuStartNewGame.InitializeMenuItem(main_0._Menu_StartNewGame_InactiveImg, main_0._Menu_StartNewGame_ActiveImg);
+                menuLoadGame.InitializeMenuItem(main_0._Menu_LoadGame_InactiveImg, main_0._Menu_LoadGame_ActiveImg);
+                menuOptions.InitializeMenuItem(main_0._Menu_Options_InactiveImg, main_0._Menu_Options_ActiveImg);
+                menuChangeTheme.InitializeMenuItem(main_0._Menu_ChangeTheme_InactiveImg, main_0._Menu_ChangeTheme_ActiveImg);
+                menuExit.InitializeMenuItem(main_0._Menu_Exit_InactiveImg, main_0._Menu_Exit_ActiveImg);
                 num10 = 0;
                 menuTutorials.Location = new Point((pnlButtons.Width - menuTutorials.Width) / 2, 0);
                 menuStartNewGame.Location = new Point((pnlButtons.Width - menuStartNewGame.Width) / 2, 0 + num8);
@@ -1260,28 +1260,28 @@ namespace DistantWorlds
                 menuGalactopedia.Location = new Point((num14 - num12) / 2, (num15 - num13) / 2);
                 if (float_1 != 1f)
                 {
-                    main_0.bitmap_172 = GraphicsHelper.ScaleImage(main_0.bitmap_172, float_1, 1f);
-                    main_0.bitmap_171 = GraphicsHelper.ScaleImage(main_0.bitmap_171, float_1, 1f);
+                    main_0._Menu_Galactopedia_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Galactopedia_InactiveImg, float_1, 1f);
+                    main_0._Menu_Galactopedia_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Galactopedia_ActiveImg, float_1, 1f);
                 }
-                menuGalactopedia.InitializeMenuItem(main_0.bitmap_172, main_0.bitmap_171);
+                menuGalactopedia.InitializeMenuItem(main_0._Menu_Galactopedia_InactiveImg, main_0._Menu_Galactopedia_ActiveImg);
                 menuCheckForUpdates.Size = new Size(num16, num17);
                 menuCheckForUpdates.Location = new Point((num18 - num16) / 2, (num19 - num17) / 2);
                 if (float_1 != 1f)
                 {
-                    main_0.bitmap_175 = GraphicsHelper.ScaleImage(main_0.bitmap_175, float_1, 1f);
-                    main_0.bitmap_174 = GraphicsHelper.ScaleImage(main_0.bitmap_174, float_1, 1f);
+                    main_0._Menu_CheckForUpdates_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_CheckForUpdates_InactiveImg, float_1, 1f);
+                    main_0._Menu_CheckForUpdates_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_CheckForUpdates_ActiveImg, float_1, 1f);
                 }
-                menuCheckForUpdates.InitializeMenuItem(main_0.bitmap_175, main_0.bitmap_174);
+                menuCheckForUpdates.InitializeMenuItem(main_0._Menu_CheckForUpdates_InactiveImg, main_0._Menu_CheckForUpdates_ActiveImg);
                 int num20 = (int)(105f * float_1);
                 int num21 = (int)(60f * float_1);
                 menuCredits.Size = new Size(num20, num21);
                 menuCredits.Location = new Point(num - (num20 + UiScale.S(10)), num2 - (num21 + UiScale.S(10)));
                 if (float_1 != 1f)
                 {
-                    main_0.bitmap_173 = GraphicsHelper.ScaleImage(main_0.bitmap_173, float_1, 1f);
-                    main_0.iEycGdoMqb = GraphicsHelper.ScaleImage(main_0.iEycGdoMqb, float_1, 1f);
+                    main_0._Menu_Credits_InactiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Credits_InactiveImg, float_1, 1f);
+                    main_0._Menu_Credits_ActiveImg = GraphicsHelper.ScaleImage(main_0._Menu_Credits_ActiveImg, float_1, 1f);
                 }
-                menuCredits.InitializeMenuItem(main_0.bitmap_173, main_0.iEycGdoMqb);
+                menuCredits.InitializeMenuItem(main_0._Menu_Credits_InactiveImg, main_0._Menu_Credits_ActiveImg);
                 lnkTutorial.Location = new Point((pnlButtons.Width - lnkTutorial.Width) / 2, num10);
                 lnkPlayScenario.Location = new Point((pnlButtons.Width - lnkPlayScenario.Width) / 2, num10 + num8);
                 lnkNewGame.Location = new Point((pnlButtons.Width - lnkNewGame.Width) / 2, num10 + num8 * 2);
@@ -1494,15 +1494,15 @@ namespace DistantWorlds
             resourceSystem_0 = Galaxy.ResourceSystemStatic;
             string string_3 = Application.StartupPath + "\\images\\";
             string string_4 = Application.StartupPath + "\\Customization\\" + string_2 + "\\images\\";
-            main_0.bitmap_6 = new Bitmap[22];
+            main_0._fighterBomber1Img = new Bitmap[22];
             main_0.int_5 = new int[22];
-            main_0.bitmap_7 = new Bitmap[22];
+            main_0._fighterBomber2Img = new Bitmap[22];
             main_0.list_2 = new List<Rectangle>[22];
-            main_0.bitmap_23 = new Bitmap[20];
-            main_0.bitmap_24 = new Bitmap[20];
-            main_0.bitmap_25 = new Bitmap[20];
-            main_0.bitmap_26 = new Bitmap[20];
-            main_0.bitmap_27 = new Bitmap[20];
+            main_0._troopCommonImg = new Bitmap[20];
+            main_0._troopArmoredImg = new Bitmap[20];
+            main_0._troopArtileryImg = new Bitmap[20];
+            main_0._troopSpecialForcesImg = new Bitmap[20];
+            main_0._troopPirateRaiderImg = new Bitmap[20];
             main_0.habitatImageCache_0.Initialize(Application.StartupPath, string_2, initialLoad: false);
             main_0.builtObjectImageCache_0.Initialize(Application.StartupPath, string_2);
             Galaxy.FlagShapes = Galaxy.LoadFlagShapes(Application.StartupPath, string_2);
@@ -5177,7 +5177,7 @@ namespace DistantWorlds
             lblJumpStartYourEmpireRaceName.Font = font_9;
             lblJumpStartYourEmpireRaceName.Text = empty;
             Bitmap bitmap = (Bitmap)picJumpStartYourEmpireRace.Image;
-            Bitmap image = main_0.method_118(null, selectedRace, picJumpStartYourEmpireRace.Width, picJumpStartYourEmpireRace.Height, main_0.bitmap_31, 6, bool_28: false);
+            Bitmap image = main_0.method_118(null, selectedRace, picJumpStartYourEmpireRace.Width, picJumpStartYourEmpireRace.Height, main_0._panelframeImg, 6, bool_28: false);
             picJumpStartYourEmpireRace.Image = image;
             if (bitmap != null && bitmap.PixelFormat != 0)
             {

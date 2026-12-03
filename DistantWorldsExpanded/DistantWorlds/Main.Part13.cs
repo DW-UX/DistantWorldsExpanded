@@ -115,19 +115,19 @@ namespace DistantWorlds
             string_14 = new string[20];
             string_15 = new string[20];
             habitatImageCache_0 = new HabitatImageCache();
-            bitmap_1 = new Bitmap[15];
-            bitmap_2 = new Bitmap[16];
-            bitmap_3 = new Bitmap[9];
+            _planetaryRingsImgs = new Bitmap[15];
+            _ruinsImg = new Bitmap[16];
+            _charactersRoleImg = new Bitmap[9];
             characterImageCache_0 = new CharacterImageCache();
-            bitmap_6 = new Bitmap[22];
+            _fighterBomber1Img = new Bitmap[22];
             int_5 = new int[22];
-            bitmap_7 = new Bitmap[22];
+            _fighterBomber2Img = new Bitmap[22];
             list_2 = new List<Rectangle>[22];
-            bitmap_8 = new Bitmap[33];
-            bitmap_9 = new Bitmap[5];
-            bitmap_10 = new Bitmap[10][];
+            _planetaryFacilitiesImg = new Bitmap[33];
+            _plaguesImg = new Bitmap[5];
+            _creatures1Img = new Bitmap[10][];
             sveqhmNacy = new int[10];
-            bitmap_11 = new Bitmap[10][];
+            _creatures2Img = new Bitmap[10][];
             texture2D_0 = new Texture2D[10][];
             torpedoEffectImg = new Bitmap[8];
             beamEffectImg = new Bitmap[9];
@@ -135,18 +135,18 @@ namespace DistantWorlds
             hyperDenyEffectImg = new Bitmap[1];
             assaultPodEffectImg = new Bitmap[1];
             troopWeaponEffectImg = new Bitmap[4];
-            planetaryShieldEffectImg = new Bitmap[2];
+            _planetaryShieldEffectImg = new Bitmap[2];
             bitmap_19 = new Bitmap[20][];
             bitmap_20 = new Bitmap[120];
             texture2D_1 = new Texture2D[120];
-            bitmap_21 = new Bitmap[130];
+            _componentsImg = new Bitmap[130];
             bitmap_22 = new Bitmap[2];
             _uiResourcesBitmaps = new Bitmap[41];
-            bitmap_23 = new Bitmap[20];
-            bitmap_24 = new Bitmap[20];
-            bitmap_25 = new Bitmap[20];
-            bitmap_26 = new Bitmap[20];
-            bitmap_27 = new Bitmap[20];
+            _troopCommonImg = new Bitmap[20];
+            _troopArmoredImg = new Bitmap[20];
+            _troopArtileryImg = new Bitmap[20];
+            _troopSpecialForcesImg = new Bitmap[20];
+            _troopPirateRaiderImg = new Bitmap[20];
             bitmap_28 = new Bitmap[62];
             bitmap_29 = new Bitmap[29];
             bitmap_30 = new Bitmap[8];
@@ -1081,7 +1081,7 @@ namespace DistantWorlds
             {
                 list.Add(item.Result);
             }
-            bitmap_196 = list.ToArray();
+            _starsImg = list.ToArray();
             List<Bitmap> list2 = new List<Bitmap>();
             List<Bitmap> list3 = new List<Bitmap>();
             files = Directory.GetFiles(text + "flares\\", "*.png");
@@ -1110,8 +1110,8 @@ namespace DistantWorlds
                 //bitmap.Dispose();
             }
             Task.WaitAll(taskList2.ToArray());
-            bitmap_197 = list2.ToArray();
-            bitmap_198 = list3.ToArray();
+            _starFlares32Img = list2.ToArray();
+            _starFlares16Img = list3.ToArray();
         }
 
         private Bitmap method_23(Bitmap bitmap_225, int int_64)
@@ -1158,23 +1158,23 @@ namespace DistantWorlds
             {
                 return;
             }
-            GraphicsHelper.DisposeImageArray(bitmap_199);
-            GraphicsHelper.DisposeImageArray(bitmap_200);
-            GraphicsHelper.DisposeImageArray(bitmap_201);
-            GraphicsHelper.DisposeImageArray(bitmap_202);
-            GraphicsHelper.DisposeImageArray(bitmap_204);
-            GraphicsHelper.DisposeImageArray(bitmap_206);
+            GraphicsHelper.DisposeImageArray(_blackhole1Img);
+            GraphicsHelper.DisposeImageArray(_blackhole2Img);
+            GraphicsHelper.DisposeImageArray(_starRaysBImg);
+            GraphicsHelper.DisposeImageArray(_starRayCImg);
+            GraphicsHelper.DisposeImageArray(_starDiscImg);
+            GraphicsHelper.DisposeImageArray(_supernovaeImg);
 
             List<Task> taskList = new List<Task>();
-            bitmap_199 = new Bitmap[2];
+            _blackhole1Img = new Bitmap[2];
             for (int i = 0; i < 2; i++)
             {
                 string string_33 = "star_blackhole_" + i + ".png";
                 int localI = i;
                 //bitmap_199[i] = method_10(customizationStars, gameImageStars, string_33, bool_28: true);
-                taskList.Add(Task.Run(() => bitmap_199[localI] = method_10(customizationStars, gameImageStars, string_33, bool_28: true)));
+                taskList.Add(Task.Run(() => _blackhole1Img[localI] = method_10(customizationStars, gameImageStars, string_33, bool_28: true)));
             }
-            bitmap_200 = new Bitmap[100];
+            _blackhole2Img = new Bitmap[100];
             for (int j = 0; j < 100; j++)
             {
                 string string_34 = "blackhole\\BlkHole-" + (j + 1).ToString("0000") + ".png";
@@ -1190,34 +1190,34 @@ namespace DistantWorlds
                     Bitmap bitmap = method_10(customizationStars, gameImageStars, string_34, bool_28: true);
                     int int_ = (int)((double)bitmap.Width * 0.1);
                     Bitmap bitmap2 = method_24(bitmap, int_);
-                    bitmap_200[localJ] = PrecacheScaledBitmap(bitmap2, 100, 100, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
+                    _blackhole2Img[localJ] = PrecacheScaledBitmap(bitmap2, 100, 100, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
                     bitmap.Dispose();
                     bitmap2.Dispose();
                 }));
             }
-            bitmap_201 = new Bitmap[100];
+            _starRaysBImg = new Bitmap[100];
             for (int k = 0; k < 100; k++)
             {
                 string string_35 = "rays\\CoronaB-" + (k + 1).ToString("0000") + ".png";
                 //bitmap_201[k] = method_10(customizationStars, gameImageStars, string_35, bool_28: true);
                 int localK = k;
-                taskList.Add(Task.Run(() => bitmap_201[localK] = method_10(customizationStars, gameImageStars, string_35, bool_28: true)));
+                taskList.Add(Task.Run(() => _starRaysBImg[localK] = method_10(customizationStars, gameImageStars, string_35, bool_28: true)));
             }
-            bitmap_202 = new Bitmap[100];
+            _starRayCImg = new Bitmap[100];
             for (int l = 0; l < 100; l++)
             {
                 string string_36 = "rays\\CoronaC-" + (l + 1).ToString("0000") + ".png";
                 //bitmap_202[l] = method_10(customizationStars, gameImageStars, string_36, bool_28: true);
                 int localL = l;
-                taskList.Add(Task.Run(() => bitmap_202[localL] = method_10(customizationStars, gameImageStars, string_36, bool_28: true)));
+                taskList.Add(Task.Run(() => _starRayCImg[localL] = method_10(customizationStars, gameImageStars, string_36, bool_28: true)));
             }
-            bitmap_204 = new Bitmap[3];
+            _starDiscImg = new Bitmap[3];
             for (int m = 0; m < 3; m++)
             {
                 string string_37 = "star_disc_" + m.ToString("0") + ".png";
                 //bitmap_204[m] = method_10(customizationStars, gameImageStars, string_37, bool_28: true);
                 int localM = m;
-                taskList.Add(Task.Run(() => bitmap_204[localM] = method_10(customizationStars, gameImageStars, string_37, bool_28: true)));
+                taskList.Add(Task.Run(() => _starDiscImg[localM] = method_10(customizationStars, gameImageStars, string_37, bool_28: true)));
             }
             string path = gameImages + "environment\\supernovae\\";
             if (!string.IsNullOrEmpty(customizationPath))
@@ -1233,7 +1233,7 @@ namespace DistantWorlds
                 }
             }
             string[] files2 = Directory.GetFiles(path, "*.png");
-            bitmap_206 = new Bitmap[files2.Length];
+            _supernovaeImg = new Bitmap[files2.Length];
             for (int n = 0; n < files2.Length; n++)
             {
                 string string_38 = files2[n];
@@ -1244,7 +1244,7 @@ namespace DistantWorlds
                     Bitmap bitmap4 = bitmap3;
                     bitmap3 = method_21(bitmap3);
                     bitmap4.Dispose();
-                    bitmap_206[localN] = bitmap3;
+                    _supernovaeImg[localN] = bitmap3;
                 }));
             }
             Task.WaitAll(taskList.ToArray());
@@ -1254,8 +1254,8 @@ namespace DistantWorlds
         {
             string path = string_30 + "environment\\nebulae\\";
             string[] files = Directory.GetFiles(path, "*.png");
-            GraphicsHelper.DisposeImageArray(cloudeImagesArray);
-            cloudeImagesArray = new Bitmap[files.Length];
+            GraphicsHelper.DisposeImageArray(nebulaeCloudeImagesArray);
+            nebulaeCloudeImagesArray = new Bitmap[files.Length];
             List<Task> taskList = new List<Task>();
             for (int i = 0; i < files.Length; i++)
             {
@@ -1267,7 +1267,7 @@ namespace DistantWorlds
                     Bitmap bitmap2 = bitmap;
                     bitmap = method_21(bitmap);
                     bitmap2.Dispose();
-                    cloudeImagesArray[localI] = bitmap;
+                    nebulaeCloudeImagesArray[localI] = bitmap;
                 }));
             }
             UpdateSplashProgress();
@@ -1295,22 +1295,22 @@ namespace DistantWorlds
                     text3 = text4;
                 }
             }
-            if (list_3 != null)
+            if (_hyperEnterImg != null)
             {
-                for (int i = 0; i < list_3.Count; i++)
+                for (int i = 0; i < _hyperEnterImg.Count; i++)
                 {
-                    GraphicsHelper.DisposeImageArray(list_3[i]);
+                    GraphicsHelper.DisposeImageArray(_hyperEnterImg[i]);
                 }
             }
-            if (list_4 != null)
+            if (_hyperExitImg != null)
             {
-                for (int j = 0; j < list_4.Count; j++)
+                for (int j = 0; j < _hyperExitImg.Count; j++)
                 {
-                    GraphicsHelper.DisposeImageArray(list_4[j]);
+                    GraphicsHelper.DisposeImageArray(_hyperExitImg[j]);
                 }
             }
-            list_3 = new List<Bitmap[]>();
-            list_4 = new List<Bitmap[]>();
+            _hyperEnterImg = new List<Bitmap[]>();
+            _hyperExitImg = new List<Bitmap[]>();
             double double_8 = double_7 * 0.9;
             string[] directories3 = Directory.GetDirectories(text);
             string[] directories4 = Directory.GetDirectories(text3);
@@ -1335,7 +1335,7 @@ namespace DistantWorlds
                     break;
                 }
                 string[] files = Directory.GetFiles(text + text5 + "\\", "frame_*.png");
-                list_3.Add(new Bitmap[files.Length]);
+                _hyperEnterImg.Add(new Bitmap[files.Length]);
                 for (int l = 0; l < files.Length; l++)
                 {
                     string text6 = text + text5 + "\\frame_" + l + ".png";
@@ -1351,8 +1351,8 @@ namespace DistantWorlds
                         Bitmap bitmap2 = bitmap;
                         bitmap = method_21(bitmap);
                         bitmap2.Dispose();
-                        list_3[localK][localL] = bitmap;
-                        list_3[localK][localL].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                        _hyperEnterImg[localK][localL] = bitmap;
+                        _hyperEnterImg[localK][localL].RotateFlip(RotateFlipType.Rotate90FlipNone);
                     }));
                 }
                 if (!Directory.Exists(text3 + text5 + "\\"))
@@ -1360,7 +1360,7 @@ namespace DistantWorlds
                     break;
                 }
                 string[] files2 = Directory.GetFiles(text3 + text5 + "\\", "frame_*.png");
-                list_4.Add(new Bitmap[files2.Length]);
+                _hyperExitImg.Add(new Bitmap[files2.Length]);
                 for (int m = 0; m < files2.Length; m++)
                 {
                     string text7 = text3 + text5 + "\\frame_" + m + ".png";
@@ -1376,8 +1376,8 @@ namespace DistantWorlds
                         Bitmap bitmap4 = bitmap3;
                         bitmap3 = method_21(bitmap3);
                         bitmap4.Dispose();
-                        list_4[localK][localM] = bitmap3;
-                        list_4[localK][localM].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                        _hyperExitImg[localK][localM] = bitmap3;
+                        _hyperExitImg[localK][localM].RotateFlip(RotateFlipType.Rotate90FlipNone);
                     }));
                 }
             }
@@ -1392,10 +1392,10 @@ namespace DistantWorlds
             string currentEnginesDir = gameImagesEffects + "enginethrusters\\";
             string custEngines = customizationEffects + "enginethrusters\\";
 
-            GraphicsHelper.DisposeImageArray(bitmap_209);
-            GraphicsHelper.DisposeImageArray(planetaryShieldEffectImg);
-            GraphicsHelper.DisposeImageArray(bitmap_210);
-            GraphicsHelper.DisposeImageArray(bitmap_215);
+            GraphicsHelper.DisposeImageArray(_engineThrusters);
+            GraphicsHelper.DisposeImageArray(_planetaryShieldEffectImg);
+            GraphicsHelper.DisposeImageArray(_miningEffectImg);
+            GraphicsHelper.DisposeImageArray(_tractorBeamStrikeEffectImg);
             if (Directory.Exists(custEngines))
             {
                 string[] files = Directory.GetFiles(custEngines, "*.png");
@@ -1430,42 +1430,42 @@ namespace DistantWorlds
             {
                 string_32 = customizationEffects + "other\\shieldstrike.png";
             }
-            taskList2.Add(Task.Run(() => bitmap_17 = method_12(string_32, bool_28: true)));
+            taskList2.Add(Task.Run(() => _shieldStrikeEffectImg = method_12(string_32, bool_28: true)));
             string text6 = gameImagesEffects + "other\\";
             if (File.Exists(customizationEffects + "other\\planetaryshield_0.png"))
             {
-                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[0] = method_12(customizationEffects + "other\\planetaryshield_0.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => _planetaryShieldEffectImg[0] = method_12(customizationEffects + "other\\planetaryshield_0.png", bool_28: true)));
             }
             else
             {
-                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[0] = method_12(text6 + "planetaryshield_0.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => _planetaryShieldEffectImg[0] = method_12(text6 + "planetaryshield_0.png", bool_28: true)));
             }
             if (File.Exists(customizationEffects + "other\\planetaryshield_1.png"))
             {
-                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[1] = method_12(customizationEffects + "other\\planetaryshield_1.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => _planetaryShieldEffectImg[1] = method_12(customizationEffects + "other\\planetaryshield_1.png", bool_28: true)));
             }
             else
             {
-                taskList2.Add(Task.Run(() => planetaryShieldEffectImg[1] = method_12(text6 + "planetaryshield_1.png", bool_28: true)));
+                taskList2.Add(Task.Run(() => _planetaryShieldEffectImg[1] = method_12(text6 + "planetaryshield_1.png", bool_28: true)));
             }
             string string_33 = gameImagesEffects + "lights\\light.png";
             if (File.Exists(customizationEffects + "lights\\light.png"))
             {
                 string_33 = customizationEffects + "lights\\light.png";
             }
-            taskList2.Add(Task.Run(() => bitmap_5 = method_12(string_33, bool_28: true)));
+            taskList2.Add(Task.Run(() => _lightsEffectImg = method_12(string_33, bool_28: true)));
             string string_34 = gameImagesEffects + "longrangescanners\\lrs.png";
             if (File.Exists(customizationEffects + "longrangescanners\\lrs.png"))
             {
                 string_34 = customizationEffects + "longrangescanners\\lrs.png";
             }
-            taskList2.Add(Task.Run(() => bitmap_188 = method_12(string_34, bool_28: true)));
+            taskList2.Add(Task.Run(() => _longRangeScannerEffectImg = method_12(string_34, bool_28: true)));
             string string_35 = gameImagesEffects + "systeminfluence\\systeminfluence.png";
             if (File.Exists(customizationEffects + "systeminfluence\\systeminfluence.png"))
             {
                 string_35 = customizationEffects + "systeminfluence\\systeminfluence.png";
             }
-            taskList2.Add(Task.Run(() => bitmap_187 = method_12(string_35, bool_28: true)));
+            taskList2.Add(Task.Run(() => _systemInfluenceEffectImg = method_12(string_35, bool_28: true)));
             string text7 = gameImagesEffects + "mining\\";
             if (Directory.Exists(customizationEffects + "mining\\"))
             {
@@ -1477,7 +1477,7 @@ namespace DistantWorlds
             }
             files2 = Directory.GetFiles(text7, "*.png");
             int num = files2.Length;
-            bitmap_210 = new Bitmap[num];
+            _miningEffectImg = new Bitmap[num];
             for (int j = 0; j < num; j++)
             {
                 int localJ = j;
@@ -1486,7 +1486,7 @@ namespace DistantWorlds
                     string string_36 = text7 + "Frame_" + (localJ + 1).ToString("000") + ".png";
                     Bitmap bitmap2 = method_13(string_36, bool_28: true, imageScale);
                     bitmap2.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                    bitmap_210[localJ] = bitmap2;
+                    _miningEffectImg[localJ] = bitmap2;
                 }));
             }
             string text8 = gameImagesEffects + "gasmining\\";
@@ -1500,8 +1500,8 @@ namespace DistantWorlds
             }
             files2 = Directory.GetFiles(text8, "*.png");
             int num2 = files2.Length;
-            GraphicsHelper.DisposeImageArray(bitmap_211);
-            bitmap_211 = new Bitmap[num2];
+            GraphicsHelper.DisposeImageArray(_gasMiningEffectImg);
+            _gasMiningEffectImg = new Bitmap[num2];
             for (int k = 0; k < num2; k++)
             {
                 int localK = k;
@@ -1510,7 +1510,7 @@ namespace DistantWorlds
                     string string_37 = text8 + "Frame_" + (localK + 1).ToString("000") + ".png";
                     Bitmap bitmap2 = method_13(string_37, bool_28: true, imageScale);
                     bitmap2.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                    bitmap_211[localK] = bitmap2;
+                    _gasMiningEffectImg[localK] = bitmap2;
                 }));
             }
             string text9 = gameImagesEffects + "construction\\";
@@ -1524,8 +1524,8 @@ namespace DistantWorlds
             }
             files2 = Directory.GetFiles(text9, "*.png");
             int num3 = files2.Length;
-            GraphicsHelper.DisposeImageArray(bitmap_212);
-            bitmap_212 = new Bitmap[num3];
+            GraphicsHelper.DisposeImageArray(_constructionEffectImg);
+            _constructionEffectImg = new Bitmap[num3];
             for (int l = 0; l < num3; l++)
             {
                 int localL = l;
@@ -1534,7 +1534,7 @@ namespace DistantWorlds
                     string string_38 = text9 + "Frame_" + (localL + 1).ToString("000") + ".png";
                     Bitmap bitmap2 = method_13(string_38, bool_28: true, imageScale);
                     bitmap2.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                    bitmap_212[localL] = bitmap2;
+                    _constructionEffectImg[localL] = bitmap2;
                 }));
             }
             string text10 = gameImagesEffects + "tractorbeamstrike\\";
@@ -1548,7 +1548,7 @@ namespace DistantWorlds
             }
             files2 = Directory.GetFiles(text10, "*.png");
             int num4 = files2.Length;
-            bitmap_215 = new Bitmap[num4];
+            _tractorBeamStrikeEffectImg = new Bitmap[num4];
             for (int m = 0; m < num4; m++)
             {
                 int localM = m;
@@ -1557,7 +1557,7 @@ namespace DistantWorlds
                     string string_39 = text10 + (localM + 1).ToString("00") + ".png";
                     Bitmap bitmap2 = method_13(string_39, bool_28: true, imageScale);
                     bitmap2.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                    bitmap_215[localM] = bitmap2;
+                    _tractorBeamStrikeEffectImg[localM] = bitmap2;
                 }));
             }
             Task.WaitAll(taskList.ToArray());
@@ -1566,7 +1566,7 @@ namespace DistantWorlds
                 if (item.Result != null)
                 { list.Add(item.Result); }
             }
-            bitmap_209 = list.ToArray();
+            _engineThrusters = list.ToArray();
             Task.WaitAll(taskList2.ToArray());
         }
 
@@ -1579,11 +1579,11 @@ namespace DistantWorlds
             taskList.Add(Task.Run(() =>
             {
                 string shadowsFilePath = "shadow\\shading.png";
-                bitmap_191 = method_10(custOverlays, gameOverlays, shadowsFilePath, bool_28: true);
-                FastBitmap fastBitmap = new FastBitmap(bitmap_191);
-                for (int i = 0; i < bitmap_191.Width; i++)
+                _shadingImg = method_10(custOverlays, gameOverlays, shadowsFilePath, bool_28: true);
+                FastBitmap fastBitmap = new FastBitmap(_shadingImg);
+                for (int i = 0; i < _shadingImg.Width; i++)
                 {
-                    for (int j = 0; j < bitmap_191.Height; j++)
+                    for (int j = 0; j < _shadingImg.Height; j++)
                     {
                         Color pixel = fastBitmap.GetPixel(ref i, ref j);
                         int alpha = (int)((double)(pixel.R + pixel.G + pixel.B) / 3.0);
@@ -1595,11 +1595,11 @@ namespace DistantWorlds
                     }
                 }
                 fastBitmap.Release();
-                bitmap_191.RotateFlip(RotateFlipType.Rotate270FlipNone);
+                _shadingImg.RotateFlip(RotateFlipType.Rotate270FlipNone);
             }));
 
 
-            bitmap_192 = new Bitmap[GalaxyImages.CloudImageCount];
+            _nebulaeCloudOverlayImg = new Bitmap[GalaxyImages.CloudImageCount];
             for (int k = 0; k < GalaxyImages.CloudImageCount; k++)
             {
                 string shadowsFilePath = "clouds\\cloudOverlay_" + k + ".png";
@@ -1624,11 +1624,11 @@ namespace DistantWorlds
                     }
                     fastBitmap2.Release();
                     bitmap.RotateFlip(RotateFlipType.Rotate270FlipNone);
-                    bitmap_192[localK] = bitmap;
+                    _nebulaeCloudOverlayImg[localK] = bitmap;
                 }));
             }
 
-            bitmap_193 = new Bitmap[GalaxyImages.CloudSparseImageCount];
+            _nebulaeCloudSparseImg = new Bitmap[GalaxyImages.CloudSparseImageCount];
             for (int n = 0; n < GalaxyImages.CloudSparseImageCount; n++)
             {
                 string shadowsFilePath = "cloudssparse\\cloudOverlaySparse_" + n + ".png";
@@ -1652,11 +1652,11 @@ namespace DistantWorlds
                     }
                     fastBitmap3.Release();
                     bitmap2.RotateFlip(RotateFlipType.Rotate270FlipNone);
-                    bitmap_193[localN] = bitmap2;
+                    _nebulaeCloudSparseImg[localN] = bitmap2;
                 }));
             }
 
-            bitmap_194 = new Bitmap[GalaxyImages.HabitatQualityDamageImageCount];
+            _habQualityDamageImg = new Bitmap[GalaxyImages.HabitatQualityDamageImageCount];
             taskList.Add(Task.Run(() =>
             {
 
@@ -1692,7 +1692,7 @@ namespace DistantWorlds
                         }
                     }
                     fastBitmap4.Release();
-                    bitmap_194[num5] = bitmap3;
+                    _habQualityDamageImg[num5] = bitmap3;
                     num3 += num4;
                 }
             }));
@@ -1706,7 +1706,7 @@ namespace DistantWorlds
                     path = text;
                 }
             }
-            bitmap_195 = new Bitmap[GalaxyImages.HabitatImageCountVolcanic];
+            _habVolcanitCountImg = new Bitmap[GalaxyImages.HabitatImageCountVolcanic];
             string[] files2 = Directory.GetFiles(path, "VolcanicG*");
             for (int num7 = 0; num7 < GalaxyImages.HabitatImageCountVolcanic; num7++)
             {
@@ -1715,7 +1715,7 @@ namespace DistantWorlds
                 {
                     Bitmap bitmap4 = method_12(files2[localNum7], bool_28: true);
                     bitmap4.MakeTransparent();
-                    bitmap_195[localNum7] = bitmap4;
+                    _habVolcanitCountImg[localNum7] = bitmap4;
                 }));
             }
 
@@ -1731,7 +1731,7 @@ namespace DistantWorlds
                 taskList.Add(Task.Run(() =>
                 {
                     PlanetaryRingsGenerator planetaryRingsGenerator = new PlanetaryRingsGenerator();
-                    bitmap_1[localI] = planetaryRingsGenerator.GenerateRings(localI, 700);
+                    _planetaryRingsImgs[localI] = planetaryRingsGenerator.GenerateRings(localI, 700);
                 }));
             }
             Task.WaitAll(taskList.ToArray());
@@ -1741,8 +1741,8 @@ namespace DistantWorlds
         {
             string text = string_30 + "ui\\plagues\\";
             string text2 = string_31 + "ui\\plagues\\";
-            GraphicsHelper.DisposeImageArray(bitmap_9);
-            bitmap_9 = new Bitmap[Galaxy.PlaguesStatic.Count];
+            GraphicsHelper.DisposeImageArray(_plaguesImg);
+            _plaguesImg = new Bitmap[Galaxy.PlaguesStatic.Count];
             List<Task> taskList = new List<Task>();
             for (int i = 0; i < Galaxy.PlaguesStatic.Count; i++)
             {
@@ -1756,11 +1756,11 @@ namespace DistantWorlds
                 if (File.Exists(text4))
                 {
                     int localI = i;
-                    taskList.Add(Task.Run(() => bitmap_9[localI] = method_12(text4, bool_28: true)));
+                    taskList.Add(Task.Run(() => _plaguesImg[localI] = method_12(text4, bool_28: true)));
                 }
                 else
                 {
-                    bitmap_9[i] = new Bitmap(1, 1, PixelFormat.Format32bppPArgb);
+                    _plaguesImg[i] = new Bitmap(1, 1, PixelFormat.Format32bppPArgb);
                 }
             }
             Task.WaitAll(taskList.ToArray());
@@ -1772,8 +1772,8 @@ namespace DistantWorlds
             string text2 = string_31 + "environment\\planetaryfacilities\\";
             List<Task> taskList = new List<Task>();
 
-            GraphicsHelper.DisposeImageArray(bitmap_8);
-            bitmap_8 = new Bitmap[Galaxy.PlanetaryFacilityDefinitionsStatic.Count];
+            GraphicsHelper.DisposeImageArray(_planetaryFacilitiesImg);
+            _planetaryFacilitiesImg = new Bitmap[Galaxy.PlanetaryFacilityDefinitionsStatic.Count];
             for (int i = 0; i < Galaxy.PlanetaryFacilityDefinitionsStatic.Count; i++)
             {
                 string text3 = "facility_" + i + ".png";
@@ -1786,11 +1786,11 @@ namespace DistantWorlds
                 }
                 if (File.Exists(text4))
                 {
-                    taskList.Add(Task.Run(() => bitmap_8[localI] = method_12(text4, bool_28: true)));
+                    taskList.Add(Task.Run(() => _planetaryFacilitiesImg[localI] = method_12(text4, bool_28: true)));
                 }
                 else
                 {
-                    bitmap_8[i] = new Bitmap(1, 1, PixelFormat.Format32bppPArgb);
+                    _planetaryFacilitiesImg[i] = new Bitmap(1, 1, PixelFormat.Format32bppPArgb);
                 }
             }
             Task.WaitAll(taskList.ToArray());
@@ -1824,8 +1824,8 @@ namespace DistantWorlds
                     }
                 }
             }
-            GraphicsHelper.DisposeImageArray(bitmap_2);
-            bitmap_2 = new Bitmap[list.Count];
+            GraphicsHelper.DisposeImageArray(_ruinsImg);
+            _ruinsImg = new Bitmap[list.Count];
             for (int k = 0; k < list.Count; k++)
             {
                 string text3 = "ruin_" + k + ".png";
@@ -1839,11 +1839,11 @@ namespace DistantWorlds
                 }
                 if (File.Exists(text4))
                 {
-                    taskList.Add(Task.Run(() => bitmap_2[localK] = method_12(text4, bool_28: true)));
+                    taskList.Add(Task.Run(() => _ruinsImg[localK] = method_12(text4, bool_28: true)));
                 }
                 else
                 {
-                    bitmap_2[localK] = new Bitmap(1, 1, PixelFormat.Format32bppPArgb);
+                    _ruinsImg[localK] = new Bitmap(1, 1, PixelFormat.Format32bppPArgb);
                 }
             }
             Task.WaitAll(taskList.ToArray());
@@ -1851,7 +1851,7 @@ namespace DistantWorlds
 
         private Bitmap method_35(string string_30)
         {
-            Bitmap result = bitmap_190;
+            Bitmap result = _storyMessageImg;
             string text = Application.StartupPath + "\\images\\ui\\chrome\\";
             string text2 = text + string_30;
             if (File.Exists(text2))
@@ -1897,19 +1897,19 @@ namespace DistantWorlds
             {
                 bitmap.MakeTransparent(Color.Black);
             }
-            if (bitmap_6[int_64] != null)
+            if (_fighterBomber1Img[int_64] != null)
             {
-                bitmap_6[int_64].Dispose();
-                bitmap_6[int_64] = null;
+                _fighterBomber1Img[int_64].Dispose();
+                _fighterBomber1Img[int_64] = null;
             }
-            if (bitmap_7[int_64] != null)
+            if (_fighterBomber2Img[int_64] != null)
             {
-                bitmap_7[int_64].Dispose();
-                bitmap_7[int_64] = null;
+                _fighterBomber2Img[int_64].Dispose();
+                _fighterBomber2Img[int_64] = null;
             }
-            bitmap_6[int_64] = bitmap;
+            _fighterBomber1Img[int_64] = bitmap;
             int_5[int_64] = method_8(bitmap);
-            bitmap_7[int_64] = bitmap3;
+            _fighterBomber2Img[int_64] = bitmap3;
             list_2[int_64] = list_;
             int_64++;
         }
@@ -2005,7 +2005,7 @@ namespace DistantWorlds
                 //if (num < num2 && (Directory.Exists(text3) || Directory.Exists(text4)))
                 if (Directory.Exists(text3) || Directory.Exists(text4))
                 {
-                    if (bitmap_6.Length <= int_)
+                    if (_fighterBomber1Img.Length <= int_)
                     {
                         method_40(24, 2);
                     }
@@ -2025,14 +2025,14 @@ namespace DistantWorlds
             Bitmap[] array = null;
             int[] array2 = null;
             List<Rectangle>[] array3 = null;
-            array = new Bitmap[bitmap_6.Length];
-            Array.Copy(bitmap_6, array, bitmap_6.Length);
-            bitmap_6 = new Bitmap[bitmap_6.Length + int_65];
-            Array.Copy(array, bitmap_6, array.Length);
-            array = new Bitmap[bitmap_7.Length];
-            Array.Copy(bitmap_7, array, bitmap_7.Length);
-            bitmap_7 = new Bitmap[bitmap_7.Length + int_65];
-            Array.Copy(array, bitmap_7, array.Length);
+            array = new Bitmap[_fighterBomber1Img.Length];
+            Array.Copy(_fighterBomber1Img, array, _fighterBomber1Img.Length);
+            _fighterBomber1Img = new Bitmap[_fighterBomber1Img.Length + int_65];
+            Array.Copy(array, _fighterBomber1Img, array.Length);
+            array = new Bitmap[_fighterBomber2Img.Length];
+            Array.Copy(_fighterBomber2Img, array, _fighterBomber2Img.Length);
+            _fighterBomber2Img = new Bitmap[_fighterBomber2Img.Length + int_65];
+            Array.Copy(array, _fighterBomber2Img, array.Length);
             array2 = new int[int_5.Length];
             Array.Copy(int_5, array2, int_5.Length);
             int_5 = new int[int_5.Length + int_65];
@@ -2045,8 +2045,8 @@ namespace DistantWorlds
 
         private void LoadCreaturesImpl(string string_30, string string_31, string string_32, int int_64, double double_7, int int_65)
         {
-            bitmap_10[int_65] = new Bitmap[int_64];
-            bitmap_11[int_65] = new Bitmap[int_64];
+            _creatures1Img[int_65] = new Bitmap[int_64];
+            _creatures2Img[int_65] = new Bitmap[int_64];
             texture2D_0[int_65] = new Texture2D[int_64];
             for (int i = 0; i < int_64; i++)
             {
@@ -2056,17 +2056,17 @@ namespace DistantWorlds
                 {
                     string_33 = text;
                 }
-                bitmap_10[int_65][i] = method_13(string_33, bool_28: true, double_7);
-                bitmap_10[int_65][i].RotateFlip(RotateFlipType.Rotate90FlipNone);
-                bitmap_10[int_65][i].MakeTransparent();
+                _creatures1Img[int_65][i] = method_13(string_33, bool_28: true, double_7);
+                _creatures1Img[int_65][i].RotateFlip(RotateFlipType.Rotate90FlipNone);
+                _creatures1Img[int_65][i].MakeTransparent();
                 if (i == 0)
                 {
-                    sveqhmNacy[int_65] = method_8(bitmap_10[int_65][i]);
+                    sveqhmNacy[int_65] = method_8(_creatures1Img[int_65][i]);
                 }
-                Bitmap bitmap = bitmap_10[int_65][i];
-                bitmap_10[int_65][i] = method_9(bitmap_10[int_65][i], 0, Color.Transparent);
+                Bitmap bitmap = _creatures1Img[int_65][i];
+                _creatures1Img[int_65][i] = method_9(_creatures1Img[int_65][i], 0, Color.Transparent);
                 bitmap.Dispose();
-                bitmap_11[int_65][i] = method_104(bitmap_10[int_65][i], Color.Black);
+                _creatures2Img[int_65][i] = method_104(_creatures1Img[int_65][i], Color.Black);
             }
             //int_65++;
         }
@@ -2103,11 +2103,11 @@ namespace DistantWorlds
             {
                 num = raceList.Count;
             }
-            bitmap_23 = new Bitmap[num + 1];
-            bitmap_24 = new Bitmap[num + 1];
-            bitmap_25 = new Bitmap[num + 1];
-            bitmap_26 = new Bitmap[num + 1];
-            bitmap_27 = new Bitmap[num + 1];
+            _troopCommonImg = new Bitmap[num + 1];
+            _troopArmoredImg = new Bitmap[num + 1];
+            _troopArtileryImg = new Bitmap[num + 1];
+            _troopSpecialForcesImg = new Bitmap[num + 1];
+            _troopPirateRaiderImg = new Bitmap[num + 1];
             ReaderWriterLockSlim[] readerWriterLockSlim = new ReaderWriterLockSlim[num + 1];
 
             for (int i = 0; i < num; i++)
@@ -2123,12 +2123,12 @@ namespace DistantWorlds
                 string local2 = text2 + text3;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_23[localI] = method_12(local2, bool_28: false);
-                    if (bitmap_23[localI] == null)
+                    _troopCommonImg[localI] = method_12(local2, bool_28: false);
+                    if (_troopCommonImg[localI] == null)
                     {
-                        bitmap_23[localI] = method_12(local1, bool_28: true);
+                        _troopCommonImg[localI] = method_12(local1, bool_28: true);
                     }
-                    bitmap_23[localI].MakeTransparent();
+                    _troopCommonImg[localI].MakeTransparent();
                 }));
                 Task.WaitAll(taskList.ToArray());
                 taskList.Clear();
@@ -2137,90 +2137,90 @@ namespace DistantWorlds
                 string local4 = text2 + text3;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_24[localI] = method_12(local4, bool_28: false);
-                    if (bitmap_24[localI] == null)
+                    _troopArmoredImg[localI] = method_12(local4, bool_28: false);
+                    if (_troopArmoredImg[localI] == null)
                     {
-                        bitmap_24[localI] = method_12(local3, bool_28: false);
+                        _troopArmoredImg[localI] = method_12(local3, bool_28: false);
                     }
-                    if (bitmap_24[localI] == null)
+                    if (_troopArmoredImg[localI] == null)
                     {
                         readerWriterLockSlim[localI].EnterWriteLock();
-                        bitmap_24[localI] = new Bitmap(bitmap_23[localI]);
+                        _troopArmoredImg[localI] = new Bitmap(_troopCommonImg[localI]);
                         readerWriterLockSlim[localI].ExitWriteLock();
                     }
-                    bitmap_24[localI].MakeTransparent();
+                    _troopArmoredImg[localI].MakeTransparent();
                 }));
                 text3 = "Troop_" + i + "_Artillery.png";
                 string local5 = text + text3;
                 string local6 = text2 + text3;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_25[localI] = method_12(local6, bool_28: false);
-                    if (bitmap_25[localI] == null)
+                    _troopArtileryImg[localI] = method_12(local6, bool_28: false);
+                    if (_troopArtileryImg[localI] == null)
                     {
-                        bitmap_25[localI] = method_12(local5, bool_28: false);
+                        _troopArtileryImg[localI] = method_12(local5, bool_28: false);
                     }
-                    if (bitmap_25[localI] == null)
+                    if (_troopArtileryImg[localI] == null)
                     {
                         readerWriterLockSlim[localI].EnterWriteLock();
-                        bitmap_25[localI] = new Bitmap(bitmap_23[localI]);
+                        _troopArtileryImg[localI] = new Bitmap(_troopCommonImg[localI]);
                         readerWriterLockSlim[localI].ExitWriteLock();
                     }
-                    bitmap_25[localI].MakeTransparent();
+                    _troopArtileryImg[localI].MakeTransparent();
                 }));
                 text3 = "Troop_" + i + "_SpecialForces.png";
                 string local7 = text + text3;
                 string local8 = text2 + text3;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_26[localI] = method_12(local8, bool_28: false);
-                    if (bitmap_26[localI] == null)
+                    _troopSpecialForcesImg[localI] = method_12(local8, bool_28: false);
+                    if (_troopSpecialForcesImg[localI] == null)
                     {
-                        bitmap_26[localI] = method_12(local7, bool_28: false);
+                        _troopSpecialForcesImg[localI] = method_12(local7, bool_28: false);
                     }
-                    if (bitmap_26[localI] == null)
+                    if (_troopSpecialForcesImg[localI] == null)
                     {
                         readerWriterLockSlim[localI].EnterWriteLock();
-                        bitmap_26[localI] = new Bitmap(bitmap_23[localI]);
+                        _troopSpecialForcesImg[localI] = new Bitmap(_troopCommonImg[localI]);
                         readerWriterLockSlim[localI].ExitWriteLock();   
                     }
-                    bitmap_26[localI].MakeTransparent();
+                    _troopSpecialForcesImg[localI].MakeTransparent();
                 }));
                 text3 = "Troop_" + i + "_PirateRaider.png";
                 string local9 = text + text3;
                 string local10 = text2 + text3;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_27[localI] = method_12(local10, bool_28: false);
-                    if (bitmap_27[localI] == null)
+                    _troopPirateRaiderImg[localI] = method_12(local10, bool_28: false);
+                    if (_troopPirateRaiderImg[localI] == null)
                     {
-                        bitmap_27[localI] = method_12(local9, bool_28: false);
+                        _troopPirateRaiderImg[localI] = method_12(local9, bool_28: false);
                     }
-                    if (bitmap_27[localI] == null)
+                    if (_troopPirateRaiderImg[localI] == null)
                     {
                         readerWriterLockSlim[localI].EnterWriteLock();
-                        bitmap_27[localI] = new Bitmap(bitmap_23[localI]);
+                        _troopPirateRaiderImg[localI] = new Bitmap(_troopCommonImg[localI]);
                         readerWriterLockSlim[localI].ExitWriteLock();
                     }
-                    bitmap_27[localI].MakeTransparent();
+                    _troopPirateRaiderImg[localI].MakeTransparent();
                 }));
             }
             string local11 = text + "RoboticTroop.png";
             string local12 = text2 + "RoboticTroop.png";
             taskList.Add(Task.Run(() =>
             {
-                bitmap_23[num] = method_12(local12, bool_28: false);
-                if (bitmap_23[num] == null)
+                _troopCommonImg[num] = method_12(local12, bool_28: false);
+                if (_troopCommonImg[num] == null)
                 {
-                    bitmap_23[num] = method_12(local11, bool_28: true);
+                    _troopCommonImg[num] = method_12(local11, bool_28: true);
                 }
-                bitmap_23[num].MakeTransparent();
+                _troopCommonImg[num].MakeTransparent();
             }));
             Task.WaitAll(taskList.ToArray());
-            bitmap_24[num] = new Bitmap(bitmap_23[num]);
-            bitmap_25[num] = new Bitmap(bitmap_23[num]);
-            bitmap_26[num] = new Bitmap(bitmap_23[num]);
-            bitmap_27[num] = new Bitmap(bitmap_23[num]);
+            _troopArmoredImg[num] = new Bitmap(_troopCommonImg[num]);
+            _troopArtileryImg[num] = new Bitmap(_troopCommonImg[num]);
+            _troopSpecialForcesImg[num] = new Bitmap(_troopCommonImg[num]);
+            _troopPirateRaiderImg[num] = new Bitmap(_troopCommonImg[num]);
         }
 
         internal void LoadRacesImg(string string_30, string string_31, string string_32)
@@ -2355,8 +2355,8 @@ namespace DistantWorlds
             {
                 taskList.Add(Task.Run(() => bitmap_22[1] = method_12(custmomPath + "damaged.png", bool_28: true)));
             }
-            bitmap_21 = new Bitmap[Galaxy.ComponentDefinitionsStatic.Length];
-            for (int i = 0; i < bitmap_21.Length; i++)
+            _componentsImg = new Bitmap[Galaxy.ComponentDefinitionsStatic.Length];
+            for (int i = 0; i < _componentsImg.Length; i++)
             {
                 int localI = i;
                 bool flag = true;
@@ -2399,10 +2399,10 @@ namespace DistantWorlds
                 }
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_21[localI] = method_12(imgPath, bool_28: true);
+                    _componentsImg[localI] = method_12(imgPath, bool_28: true);
                     if (!flag)
                     {
-                        bitmap_21[localI].MakeTransparent(Color.FromArgb(21, 21, 28));
+                        _componentsImg[localI].MakeTransparent(Color.FromArgb(21, 21, 28));
                     }
                 }));
             }

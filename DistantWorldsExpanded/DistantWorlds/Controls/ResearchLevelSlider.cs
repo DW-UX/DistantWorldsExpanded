@@ -84,8 +84,8 @@ namespace DistantWorlds.Controls
             DistantWorlds.Types.Component component = DistantWorlds.Types.Component.EvaluateLatest(researchArea_0.Category, double_0);
             if (component != null)
             {
-                Size size = method_0(main_0.bitmap_21[component.ComponentID], 20);
-                picLatestComponent.Image = method_2(main_0.bitmap_21[component.ComponentID], size.Width, size.Height);
+                Size size = method_0(main_0._componentsImg[component.ComponentID], 20);
+                picLatestComponent.Image = method_2(main_0._componentsImg[component.ComponentID], size.Width, size.Height);
                 lblLatestComponent.Text = component.Name;
             }
             else
@@ -189,55 +189,55 @@ namespace DistantWorlds.Controls
             switch (componentCategoryType_0)
             {
                 case ComponentCategoryType.WeaponBeam:
-                    result = main_0.bitmap_21[0];
+                    result = main_0._componentsImg[0];
                     break;
                 case ComponentCategoryType.WeaponTorpedo:
-                    result = main_0.bitmap_21[8];
+                    result = main_0._componentsImg[8];
                     break;
                 case ComponentCategoryType.WeaponArea:
-                    result = main_0.bitmap_21[16];
+                    result = main_0._componentsImg[16];
                     break;
                 case ComponentCategoryType.Armor:
-                    result = main_0.bitmap_21[24];
+                    result = main_0._componentsImg[24];
                     break;
                 case ComponentCategoryType.Shields:
-                    result = main_0.bitmap_21[28];
+                    result = main_0._componentsImg[28];
                     break;
                 case ComponentCategoryType.Engine:
-                    result = main_0.bitmap_21[40];
+                    result = main_0._componentsImg[40];
                     break;
                 case ComponentCategoryType.HyperDrive:
-                    result = main_0.bitmap_21[52];
+                    result = main_0._componentsImg[52];
                     break;
                 case ComponentCategoryType.Reactor:
-                    result = main_0.bitmap_21[60];
+                    result = main_0._componentsImg[60];
                     break;
                 case ComponentCategoryType.EnergyCollector:
-                    result = main_0.bitmap_21[68];
+                    result = main_0._componentsImg[68];
                     break;
                 case ComponentCategoryType.Extractor:
-                    result = main_0.bitmap_21[73];
+                    result = main_0._componentsImg[73];
                     break;
                 case ComponentCategoryType.Manufacturer:
-                    result = main_0.bitmap_21[80];
+                    result = main_0._componentsImg[80];
                     break;
                 case ComponentCategoryType.Storage:
-                    result = main_0.bitmap_21[95];
+                    result = main_0._componentsImg[95];
                     break;
                 case ComponentCategoryType.Sensor:
-                    result = main_0.bitmap_21[107];
+                    result = main_0._componentsImg[107];
                     break;
                 case ComponentCategoryType.Computer:
-                    result = main_0.bitmap_21[127];
+                    result = main_0._componentsImg[127];
                     break;
                 case ComponentCategoryType.Labs:
-                    result = main_0.bitmap_21[136];
+                    result = main_0._componentsImg[136];
                     break;
                 case ComponentCategoryType.Construction:
-                    result = main_0.bitmap_21[148];
+                    result = main_0._componentsImg[148];
                     break;
                 case ComponentCategoryType.Habitation:
-                    result = main_0.bitmap_21[163];
+                    result = main_0._componentsImg[163];
                     break;
             }
             return result;

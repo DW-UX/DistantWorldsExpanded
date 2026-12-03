@@ -156,7 +156,7 @@ namespace DistantWorlds
                 secondaryColor = fighter_0.Empire.SecondaryColor;
             }
             int pictureRef = fighter_0.PictureRef;
-            Bitmap image = main_0.bitmap_6[pictureRef];
+            Bitmap image = main_0._fighterBomber1Img[pictureRef];
             image = main_0.PrepareFighterImage(fighter_0, image, mainColor, secondaryColor, 1.0, 1, 1.0);
             image.RotateFlip(RotateFlipType.Rotate270FlipNone);
             int int_ = int_0 * 2;

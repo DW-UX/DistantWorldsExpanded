@@ -356,7 +356,7 @@ namespace DistantWorlds {
                 Bitmap bitmap2 = bitmap_29[method_121(race_1)];
                 if (bool_28)
                 {
-                    bitmap2 = bitmap_189;
+                    bitmap2 = _storyEventImg;
                 }
                 Rectangle destRect = method_120(bitmap2.Width, bitmap2.Height, int_67, int_68);
                 Rectangle srcRect = new Rectangle(0, 0, bitmap2.Width, bitmap2.Height);
@@ -560,7 +560,7 @@ namespace DistantWorlds {
             }
             if (bool_19)
             {
-                picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+                picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
                 picSystem.ShowFleetPostures = true;
                 picSystem.ShowBuiltObjects = true;
                 mainView.animationSystem_0.ClearAnimations();
@@ -580,7 +580,7 @@ namespace DistantWorlds {
                 mainView.ClearPreprocessedCreatureImages();
                 mainView.FadeGalaxyBackground();
                 mainView.InvalidateMain();
-                picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
+                picSystem.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: true, int_28, int_35, drawViewIndicator: true, erasePrevious: true, clearFirst: false, showIndicatorLines: false, string.Empty);
                 picSystem.ShowBuiltObjects = true;
                 picSystem.ShowFleetPostures = true;
                 bool_20 = false;
@@ -1534,8 +1534,8 @@ namespace DistantWorlds {
                                 double num19 = (double)sveqhmNacy[creature2.PictureRef] / Galaxy.CreatureDrawResizeFactor;
                                 double d = (double)creature2.Size / num19;
                                 d = Math.Sqrt(d);
-                                int num20 = (int)((double)bitmap_10[creature2.PictureRef][0].Width * d * num13);
-                                int num21 = (int)((double)bitmap_10[creature2.PictureRef][0].Height * d * num13);
+                                int num20 = (int)((double)_creatures1Img[creature2.PictureRef][0].Width * d * num13);
+                                int num21 = (int)((double)_creatures1Img[creature2.PictureRef][0].Height * d * num13);
                                 int num22 = (int)creature2.Xpos;
                                 int num23 = (int)creature2.Ypos;
                                 int num24 = (int)(_zoomFactor * 1.3);
@@ -1583,8 +1583,8 @@ namespace DistantWorlds {
                                     double num36 = (double)int_5[fighter.PictureRef] / Galaxy.BuiltObjectDrawResizeFactor;
                                     double d2 = (double)fighter.Size / num36;
                                     d2 = Math.Sqrt(d2);
-                                    int num37 = (int)((double)bitmap_6[fighter.PictureRef].Width * d2 * num13);
-                                    int num38 = (int)((double)bitmap_6[fighter.PictureRef].Height * d2 * num13);
+                                    int num37 = (int)((double)_fighterBomber1Img[fighter.PictureRef].Width * d2 * num13);
+                                    int num38 = (int)((double)_fighterBomber1Img[fighter.PictureRef].Height * d2 * num13);
                                     int num39 = (int)fighter.Xpos;
                                     int num40 = (int)fighter.Ypos;
                                     int num41 = (int)(_zoomFactor * 1.3);
@@ -1951,7 +1951,7 @@ namespace DistantWorlds {
             int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
             picSystemMap.Clear(graphics_2);
             picSystemMap.SetSelectedHabitat(habitat_9);
-            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
@@ -2021,7 +2021,7 @@ namespace DistantWorlds {
                 habitat_8 = habitat;
             }
             method_213(habitat_8);
-            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, num4, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: false, num4, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat.Name);
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
@@ -2061,7 +2061,7 @@ namespace DistantWorlds {
             {
                 int solIndexStart = _Game.Galaxy.Habitats.IndexOf(habitat);
                 int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
-                picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
+                picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
                 int_13 = (int)habitat.Xpos;
                 int_14 = (int)habitat.Ypos;
                 method_149();
@@ -2092,7 +2092,7 @@ namespace DistantWorlds {
             habitat_8 = habitat;
             int solIndexStart = _Game.Galaxy.Habitats.IndexOf(habitat_7);
             int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
-            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: false, solIndexStart, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: false, showIndicatorLines: true, habitat_7.Name);
             if (habitat != null)
             {
                 if (habitat.LandscapePictureRef >= 0)
@@ -2176,7 +2176,7 @@ namespace DistantWorlds {
                 _Game.Galaxy.Habitats[j].DoTasks(_Game.Galaxy.CurrentDateTime);
             }
             int scaleFactor = Galaxy.MaxSolarSystemSize * 2 / picSystemMap.ClientRectangle.Width;
-            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, bitmap_187, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
+            picSystemMap.Ignite(this, nebulaeImg, galaxyBackdropImg, _systemInfluenceEffectImg, _Game.Galaxy, relativeToView: false, num, scaleFactor, drawViewIndicator: false, erasePrevious: false, clearFirst: true, showIndicatorLines: true, habitat_7.Name);
             Bitmap backgroundPicture = mainView.method_54(habitat_8, pnlHabitatInfo.ClientSize.Width);
             pnlHabitatInfo.SetData(_Game, _Game.Galaxy, backgroundPicture, habitat_8);
             method_147(habitat_8);
@@ -2212,14 +2212,14 @@ namespace DistantWorlds {
             method_127();
             method_126();
             bool_21 = true;
-            btnPlayPause.Image = bitmap_46;
+            btnPlayPause.Image = _pauseresume_PauseImg;
             _Game.Galaxy.Pause();
         }
 
         private void method_155()
         {
             bool_21 = false;
-            btnPlayPause.Image = bitmap_45;
+            btnPlayPause.Image = _pauseresume_PlayImg;
             BaconMain.BaconInitialize(this);
             _ExpModMain.ModInitialize(this);
             _Game.Galaxy.Resume();
@@ -2576,28 +2576,28 @@ namespace DistantWorlds {
                 bitmap2.RotateFlip(RotateFlipType.Rotate270FlipNone);
                 bitmap3.RotateFlip(RotateFlipType.Rotate270FlipNone);
                 bitmap4.RotateFlip(RotateFlipType.Rotate270FlipNone);
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Colonies"), bitmap_37, typeof(Habitat));
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Colonies"), _colonyImg, typeof(Habitat));
                 itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Characters"), raceImageCache_0.GetEmpireDominantRaceImage(_Game.PlayerEmpire), typeof(Character));
                 itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Space Ports") + " / " + TextResolver.GetText("Construction Yards"), bitmap, typeof(BuiltObject));
                 itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Mining Stations"), bitmap3, typeof(BuiltObject));
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Construction Ships"), bitmap_72, typeof(BuiltObject));
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Construction Ships"), _buildImg, typeof(BuiltObject));
                 itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Exploration Ships"), bitmap2, typeof(BuiltObject));
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Enemy Targets"), bitmap_82, typeof(PrioritizedTarget));
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Fleets"), bitmap_43, typeof(ShipGroup));
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Military Ships"), bitmap_38, typeof(BuiltObject), new List<string[]> { new string[2]
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Enemy Targets"), _attackImg, typeof(PrioritizedTarget));
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Fleets"), _fleetLeaderImg, typeof(ShipGroup));
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Military Ships"), _firepowerImg, typeof(BuiltObject), new List<string[]> { new string[2]
             {
                 TextResolver.GetText("Excluding Ships in Fleets"),
                 TextResolver.GetText("Including Ships in Fleets")
             } });
                 if (_Game.PlayerEmpire.PirateEmpireBaseHabitat == null)
                 {
-                    itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Colonies"), bitmap_71, typeof(Habitat), new List<string[]> { new string[2]
+                    itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Colonies"), _colonizeImg, typeof(Habitat), new List<string[]> { new string[2]
                 {
                     TextResolver.GetText("Hiding low-quality colonies"),
                     TextResolver.GetText("Showing low-quality colonies")
                 } });
                 }
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Pirate Missions"), bitmap_49, typeof(EmpireActivity), new List<string[]>
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Pirate Missions"), _pirateFlagImg, typeof(EmpireActivity), new List<string[]>
             {
                 new string[3]
                 {
@@ -2613,13 +2613,13 @@ namespace DistantWorlds {
                     TextResolver.GetText("Pirate Missions List Type Defend")
                 }
             }, 3.3175f);
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Mining Locations"), bitmap_81, typeof(Habitat), new List<string[]> { new string[2]
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Mining Locations"), _mineImg, typeof(Habitat), new List<string[]> { new string[2]
             {
                 TextResolver.GetText("Excluding Asteroids"),
                 TextResolver.GetText("Including Asteroids")
             } });
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Research Locations"), bitmap_92, typeof(Habitat));
-                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Resort Locations"), bitmap_93, typeof(Habitat));
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Research Locations"), _research_smallImg, typeof(Habitat));
+                itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Potential Resort Locations"), _sceneryImg, typeof(Habitat));
                 itemListCollectionPanel_0.AddPanel(TextResolver.GetText("Special Locations"), bitmap4, typeof(GalaxyLocation));
                 itemListCollectionPanel_0.ActivePanelArea = new Rectangle(itemListCollectionPanel_0.Area.Left + itemListCollectionPanel_0.SelectionButtonWidth, itemListCollectionPanel_0.Area.Top, itemListCollectionPanel_0.Area.Width - itemListCollectionPanel_0.SelectionButtonWidth, itemListCollectionPanel_0.Area.Height);
             }
@@ -3210,7 +3210,7 @@ namespace DistantWorlds {
             {
                 ctlColonyCharacterTroops.BindData(selectedHabitat.Empire, selectedHabitat.Characters, selectedHabitat.InvadingCharacters, selectedHabitat.Troops, selectedHabitat.TroopsToRecruit, selectedHabitat.InvadingTroops, characterImageCache_0);
                 ctlColonyResources.BindData(selectedHabitat.Resources, _uiResourcesBitmaps);
-                ctlColonyCargo.BindData(selectedHabitat.Cargo, bitmap_21, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
+                ctlColonyCargo.BindData(selectedHabitat.Cargo, _componentsImg, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
                 if (selectedHabitat.CalculateStrategicResourceSupplyGrowthFactor() < 1.0)
                 {
                     lblColonyCargoStrategicResourcesLow.Text = TextResolver.GetText("Insufficient Strategic Resources For Growth");
@@ -3255,12 +3255,12 @@ namespace DistantWorlds {
                 }
                 if (selectedHabitat.ConstructionQueue != null)
                 {
-                    ctlColonyConstructionYard.BindData(_Game.Galaxy, selectedHabitat.ConstructionQueue.ConstructionYards, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                    ctlColonyConstructionYard.BindData(_Game.Galaxy, selectedHabitat.ConstructionQueue.ConstructionYards, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                     ctlColonyConstructionYardWaitQueue.BindData(selectedHabitat.ConstructionQueue.ConstructionWaitQueue, _Game.Galaxy);
                 }
                 else
                 {
-                    ctlColonyConstructionYard.BindData(_Game.Galaxy, null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                    ctlColonyConstructionYard.BindData(_Game.Galaxy, null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                     ctlColonyConstructionYardWaitQueue.BindData(null, _Game.Galaxy);
                 }
                 Empire empire = selectedHabitat.Empire;
@@ -3269,7 +3269,7 @@ namespace DistantWorlds {
                     empire = _Game.PlayerEmpire;
                 }
                 pnlColonyConstructionYardPurchaser.BindData(empire, selectedHabitat.ConstructionQueue, selectedHabitat, _Game.Galaxy, allowPrivateConstruction: false);
-                ctlColonyDockingBay.BindData(selectedHabitat.DockingBays, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                ctlColonyDockingBay.BindData(selectedHabitat.DockingBays, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 ctlColonyDockingBayWaitQueue.BindData(selectedHabitat.DockingBayWaitQueue, _Game.Galaxy);
                 ctlColonyFacilities.BindData(_Game.Galaxy, selectedHabitat.Facilities, selectedHabitat);
                 PlanetaryFacilityDefinitionList planetaryFacilityDefinitionList = selectedHabitat.ResolveBuildableFacilities();
@@ -3278,7 +3278,7 @@ namespace DistantWorlds {
                     planetaryFacilityDefinitionList = selectedHabitat.ResolveBuildableFacilitiesPirates(_Game.PlayerEmpire);
                 }
                 planetaryFacilityDefinitionList.AddRange(selectedHabitat.ResolveBuildableWonders());
-                cmbColonyFacilitiesToBuild.BindData(_Game.PlayerEmpire, planetaryFacilityDefinitionList, bitmap_8);
+                cmbColonyFacilitiesToBuild.BindData(_Game.PlayerEmpire, planetaryFacilityDefinitionList, _planetaryFacilitiesImg);
                 txtColonyName.Text = selectedHabitat.Name;
                 numColonyTaxRate.Maximum = Math.Max(100m, numColonyTaxRate.Value);
                 numColonyTaxRate.Value = (decimal)(Math.Max(0f, selectedHabitat.TaxRate) * 100f);
@@ -3298,19 +3298,19 @@ namespace DistantWorlds {
             {
                 ctlColonyCharacterTroops.BindData(null, null, null, null, null, null, characterImageCache_0);
                 ctlColonyResources.BindData(null, _uiResourcesBitmaps);
-                ctlColonyCargo.BindData(null, bitmap_21, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
+                ctlColonyCargo.BindData(null, _componentsImg, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
                 lblColonyCargoStrategicResourcesLow.Text = string.Empty;
                 lblColonyCargoConstructionResourceShortage.Text = string.Empty;
                 ctlColonyPopulation.BindData(null);
                 cmbColonyPopulationPolicyRaceFamily.SetSelectedPolicy(ColonyPopulationPolicy.Assimilate);
                 cmbColonyPopulationPolicyAllOthers.SetSelectedPolicy(ColonyPopulationPolicy.Assimilate);
-                ctlColonyConstructionYard.BindData(_Game.Galaxy, null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                ctlColonyConstructionYard.BindData(_Game.Galaxy, null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 pnlColonyConstructionYardPurchaser.BindData(null, null, null, _Game.Galaxy, allowPrivateConstruction: false);
                 ctlColonyConstructionYardWaitQueue.BindData(null, _Game.Galaxy);
-                ctlColonyDockingBay.BindData(null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                ctlColonyDockingBay.BindData(null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 ctlColonyDockingBayWaitQueue.BindData(null, _Game.Galaxy);
                 ctlColonyFacilities.BindData(_Game.Galaxy, null, null);
-                cmbColonyFacilitiesToBuild.BindData(_Game.PlayerEmpire, null, bitmap_8);
+                cmbColonyFacilitiesToBuild.BindData(_Game.PlayerEmpire, null, _planetaryFacilitiesImg);
                 txtColonyName.Text = string.Empty;
                 numColonyTaxRate.Value = 0m;
                 btnColonyShowRuin.Enabled = false;
@@ -3480,22 +3480,22 @@ namespace DistantWorlds {
                     }
                     if (stellarObject is BuiltObject && ((BuiltObject)stellarObject).ManufacturingQueue != null)
                     {
-                        duExoPvEoA.BindData(((BuiltObject)stellarObject).ManufacturingQueue.Manufacturers, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
-                        ctlConstructionYardManufacturerWaitQueue.BindData(((BuiltObject)stellarObject).ManufacturingQueue.ComponentWaitQueue, bitmap_21);
+                        duExoPvEoA.BindData(((BuiltObject)stellarObject).ManufacturingQueue.Manufacturers, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYardManufacturerWaitQueue.BindData(((BuiltObject)stellarObject).ManufacturingQueue.ComponentWaitQueue, _componentsImg);
                     }
                     else
                     {
-                        duExoPvEoA.BindData(null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
-                        ctlConstructionYardManufacturerWaitQueue.BindData(null, bitmap_21);
+                        duExoPvEoA.BindData(null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYardManufacturerWaitQueue.BindData(null, _componentsImg);
                     }
                     if (stellarObject.ConstructionQueue != null)
                     {
-                        ctlConstructionYards.BindData(_Game.Galaxy, stellarObject.ConstructionQueue.ConstructionYards, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYards.BindData(_Game.Galaxy, stellarObject.ConstructionQueue.ConstructionYards, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                         ctlConstructionYardWaitQueue.BindData(stellarObject.ConstructionQueue.ConstructionWaitQueue, _Game.Galaxy);
                     }
                     else
                     {
-                        ctlConstructionYards.BindData(_Game.Galaxy, null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYards.BindData(_Game.Galaxy, null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                         ctlConstructionYardWaitQueue.BindData(null, _Game.Galaxy);
                     }
                 }
@@ -3510,43 +3510,43 @@ namespace DistantWorlds {
                     pnlColonyConstructionYardPurchaser.BindData(empire2, habitat.ConstructionQueue, habitat, _Game.Galaxy, allowPrivateConstruction: false);
                     if (habitat.ConstructionQueue != null)
                     {
-                        ctlConstructionYards.BindData(_Game.Galaxy, habitat.ConstructionQueue.ConstructionYards, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYards.BindData(_Game.Galaxy, habitat.ConstructionQueue.ConstructionYards, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                         ctlConstructionYardWaitQueue.BindData(habitat.ConstructionQueue.ConstructionWaitQueue, _Game.Galaxy);
                     }
                     else
                     {
-                        ctlConstructionYards.BindData(_Game.Galaxy, null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYards.BindData(_Game.Galaxy, null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                         ctlConstructionYardWaitQueue.BindData(null, _Game.Galaxy);
                     }
                     if (habitat.ManufacturingQueue != null)
                     {
-                        duExoPvEoA.BindData(habitat.ManufacturingQueue.Manufacturers, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
-                        ctlConstructionYardManufacturerWaitQueue.BindData(habitat.ManufacturingQueue.ComponentWaitQueue, bitmap_21);
+                        duExoPvEoA.BindData(habitat.ManufacturingQueue.Manufacturers, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYardManufacturerWaitQueue.BindData(habitat.ManufacturingQueue.ComponentWaitQueue, _componentsImg);
                     }
                     else
                     {
-                        duExoPvEoA.BindData(null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
-                        ctlConstructionYardManufacturerWaitQueue.BindData(null, bitmap_21);
+                        duExoPvEoA.BindData(null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
+                        ctlConstructionYardManufacturerWaitQueue.BindData(null, _componentsImg);
                     }
                 }
                 else
                 {
-                    ctlConstructionYards.BindData(_Game.Galaxy, null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                    ctlConstructionYards.BindData(_Game.Galaxy, null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                     pnlBuiltObjectConstructionYardPurchaser.BindData(null, null, null, _Game.Galaxy, allowPrivateConstruction: false);
                     pnlColonyConstructionYardPurchaser.BindData(null, null, null, _Game.Galaxy, allowPrivateConstruction: false);
-                    duExoPvEoA.BindData(null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                    duExoPvEoA.BindData(null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                     ctlConstructionYardWaitQueue.BindData(null, _Game.Galaxy);
-                    ctlConstructionYardManufacturerWaitQueue.BindData(null, bitmap_21);
+                    ctlConstructionYardManufacturerWaitQueue.BindData(null, _componentsImg);
                 }
             }
             else
             {
-                ctlConstructionYards.BindData(_Game.Galaxy, null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                ctlConstructionYards.BindData(_Game.Galaxy, null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 pnlBuiltObjectConstructionYardPurchaser.BindData(null, null, null, _Game.Galaxy, allowPrivateConstruction: false);
                 pnlColonyConstructionYardPurchaser.BindData(null, null, null, _Game.Galaxy, allowPrivateConstruction: false);
-                duExoPvEoA.BindData(null, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+                duExoPvEoA.BindData(null, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
                 ctlConstructionYardWaitQueue.BindData(null, _Game.Galaxy);
-                ctlConstructionYardManufacturerWaitQueue.BindData(null, bitmap_21);
+                ctlConstructionYardManufacturerWaitQueue.BindData(null, _componentsImg);
             }
         }
 
@@ -3848,7 +3848,7 @@ namespace DistantWorlds {
             ctlCharacterList.Size = new Size(UiScale.S(360), UiScale.S(250));
             ctlCharacterList.Location = new Point(UiScale.S(10), UiScale.S(30));
             ctlCharacterList.BringToFront();
-            ctlCharacterList.BindData(characterImageCache_0, _Game.PlayerEmpire.Characters, _Game.Galaxy, bitmap_91);
+            ctlCharacterList.BindData(characterImageCache_0, _Game.PlayerEmpire.Characters, _Game.Galaxy, _blankImg);
             btnCharacterInfoClose.Size = new Size(UiScale.S(150), UiScale.S(25));
             btnCharacterInfoClose.Location = new Point(UiScale.S(220), UiScale.S(290));
             method_174(null, null);
@@ -3998,7 +3998,7 @@ namespace DistantWorlds {
                     btnBuiltObjectSelect.Enabled = false;
                     btnBuiltObjectViewDesign.Enabled = false;
                 }
-                ctlBuiltObjectCargo.BindData(selectedStellarObject.Cargo, bitmap_21, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
+                ctlBuiltObjectCargo.BindData(selectedStellarObject.Cargo, _componentsImg, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
                 if (selectedStellarObject is BuiltObject)
                 {
                     BuiltObject builtObject2 = (BuiltObject)selectedStellarObject;
@@ -4115,7 +4115,7 @@ namespace DistantWorlds {
             }
             else
             {
-                ctlBuiltObjectCargo.BindData(null, bitmap_21, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
+                ctlBuiltObjectCargo.BindData(null, _componentsImg, _uiResourcesBitmaps, builtObjectImageCache_0.GetImagesSmall(), _Game.Galaxy);
                 lblBuiltObjectCargoConstructionResourceShortage.Text = string.Empty;
                 ctlBuiltObjectCharactersTroops.BindData(null, null, null, null, null, null, characterImageCache_0);
                 method_179(null);
@@ -4157,11 +4157,11 @@ namespace DistantWorlds {
         {
             if (builtObject_8 != null)
             {
-                ctlWeapons.BindData(builtObject_8.Weapons, bitmap_21);
+                ctlWeapons.BindData(builtObject_8.Weapons, _componentsImg);
             }
             else
             {
-                ctlWeapons.BindData(null, bitmap_21);
+                ctlWeapons.BindData(null, _componentsImg);
             }
             ctlWeapons.Size = new Size(UiScale.S(600), UiScale.S(275));
             ctlWeapons.Location = new Point(0, 0);
@@ -4195,7 +4195,7 @@ namespace DistantWorlds {
             }
             ctlDockingBays.Size = new Size(UiScale.S(555), UiScale.S(130));
             ctlDockingBays.Location = new Point(0, 0);
-            ctlDockingBays.BindData(dockingBays, bitmap_21, builtObjectImageCache_0.GetImagesSmall());
+            ctlDockingBays.BindData(dockingBays, _componentsImg, builtObjectImageCache_0.GetImagesSmall());
             ctlDockingBays.BringToFront();
             ctlDockingBays.Grid.Columns["ComponentPicture"].Width = UiScale.S(40);
             ctlDockingBays.Grid.Columns["ShipEmpire"].Width = UiScale.S(30);
@@ -4849,7 +4849,7 @@ namespace DistantWorlds {
             ctlEmpireDiplomaticRelationList.Width = num2;
             ctlEmpireDiplomaticRelationList.RelationViewWidth = UiScale.S(180);
             ctlEmpireDiplomaticRelationList.Location = new Point(UiScale.S(10), UiScale.S(10));
-            ctlEmpireDiplomaticRelationList.BindData(_Game, _Game.PlayerEmpire, font_5, raceImageCache_0, bitmap_48, bitmap_51, bitmap_55, bitmap_81);
+            ctlEmpireDiplomaticRelationList.BindData(_Game, _Game.PlayerEmpire, font_5, raceImageCache_0, _treatyImg, _charactersImg, _refuelImg, _mineImg);
             ctlEmpireDiplomaticRelationList.BringToFront();
             btnEmpireTalk.Size = new Size(UiScale.S(195), UiScale.S(50));
             btnEmpireTalk.Text = TextResolver.GetText("Speak");
