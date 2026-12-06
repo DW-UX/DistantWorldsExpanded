@@ -3432,7 +3432,7 @@ namespace DistantWorlds
         private void method_353(int upsCounter)
         {
             mainView.bool_8 = true;
-            if (mainView.bool_11)
+            if (mainView._drawXNA)
             {
                 mainView.DrawMainViewXna(upsCounter);
                 Thread.Sleep(1);

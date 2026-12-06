@@ -128,7 +128,7 @@ namespace DistantWorlds
             _creatures1Img = new Bitmap[10][];
             sveqhmNacy = new int[10];
             _creatures2Img = new Bitmap[10][];
-            texture2D_0 = new Texture2D[10][];
+            _creatures1Texture = new Texture2D[10][];
             torpedoEffectImg = new Bitmap[8];
             beamEffectImg = new Bitmap[9];
             areaEffectImg = new Bitmap[4];
@@ -136,9 +136,9 @@ namespace DistantWorlds
             assaultPodEffectImg = new Bitmap[1];
             troopWeaponEffectImg = new Bitmap[4];
             _planetaryShieldEffectImg = new Bitmap[2];
-            bitmap_19 = new Bitmap[20][];
-            bitmap_20 = new Bitmap[120];
-            texture2D_1 = new Texture2D[120];
+            _explosionEffectImg = new Bitmap[20][];
+            _planetDestroyImg = new Bitmap[120];
+            _explosionEffectTexture = new Texture2D[120];
             _componentsImg = new Bitmap[130];
             bitmap_22 = new Bitmap[2];
             _uiResourcesBitmaps = new Bitmap[41];
@@ -299,7 +299,7 @@ namespace DistantWorlds
             dateTime_5 = DateTime.MinValue;
             string_27 = string.Empty;
             list_6 = new List<object>();
-            object_4 = new object();
+            _lockObj4 = new Lock();
             int_41 = 200;
             int_42 = 50;
             int_43 = 100;
@@ -520,8 +520,8 @@ namespace DistantWorlds
                 }
                 ZoomStatus = ZoomStatus.Zooming;
                 _zoomFactor = double_7;
-                method_5();
-                if (!mainView.bool_9)
+                ClearNebulaeImg();
+                if (!mainView._drawStarFieldXNA)
                 {
                     mainView.method_14(_Game.StarFieldSize);
                 }
@@ -531,11 +531,11 @@ namespace DistantWorlds
             }
         }
 
-        internal void method_5()
+        internal void ClearNebulaeImg()
         {
             mainView.ClearNebulaeImagesScaled();
             mainView.bool_0 = false;
-            if (!mainView.bool_11)
+            if (!mainView._drawXNA)
             {
                 mainView.ClearPrecachedHabitatBitmaps();
                 mainView.ClearPreprocessedBuiltObjectImages();
@@ -2047,7 +2047,7 @@ namespace DistantWorlds
         {
             _creatures1Img[int_65] = new Bitmap[int_64];
             _creatures2Img[int_65] = new Bitmap[int_64];
-            texture2D_0[int_65] = new Texture2D[int_64];
+            _creatures1Texture[int_65] = new Texture2D[int_64];
             for (int i = 0; i < int_64; i++)
             {
                 string string_33 = string_30 + string_32 + i.ToString("00000") + ".png";

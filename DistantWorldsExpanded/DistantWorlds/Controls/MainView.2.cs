@@ -79,7 +79,7 @@ namespace DistantWorlds.Controls
             method_176(graphics2);
             graphics2.Clear(System.Drawing.Color.Transparent);
             graphics2.DrawImageUnscaled(bitmap, new System.Drawing.Point(0, 0));
-            method_21(bitmap);
+            FillDisposeImgList(bitmap);
             if (float_2 == 1f)
             {
                 graphics2.DrawImage(bitmap_8, rectangleF_2, rectangleF_1, GraphicsUnit.Pixel);
@@ -96,7 +96,7 @@ namespace DistantWorlds.Controls
                 }
                 bitmap3 = method_16(bitmap3, float_2);
                 graphics2.DrawImageUnscaled(bitmap3, new System.Drawing.Point(0, 0));
-                method_21(bitmap3);
+                FillDisposeImgList(bitmap3);
                 return bitmap2;
             }
             return bitmap2;
@@ -200,7 +200,7 @@ namespace DistantWorlds.Controls
                 method_175(graphics2);
                 graphics2.Clear(System.Drawing.Color.Black);
                 graphics2.DrawImageUnscaled(bitmap, new System.Drawing.Point(0, 0));
-                method_21(bitmap);
+                FillDisposeImgList(bitmap);
                 if (val == 1f)
                 {
                     graphics2.DrawImage(main_0.galaxyBackdropImg, rectangleF, rectangleF_, GraphicsUnit.Pixel);
@@ -223,7 +223,7 @@ namespace DistantWorlds.Controls
                     }
                     bitmap3 = method_16(bitmap3, val);
                     graphics2.DrawImageUnscaled(bitmap3, new System.Drawing.Point(0, 0));
-                    method_21(bitmap3);
+                    FillDisposeImgList(bitmap3);
                 }
                 if (main_0.ZoomStatus != ZoomStatus.Stabilizing && main_0.ZoomStatus != 0)
                 {
@@ -235,8 +235,8 @@ namespace DistantWorlds.Controls
                 }
                 Bitmap bitmap4 = method_150(rectangleF, rectangleF_, (float)num4, num2);
                 graphics2.DrawImage(bitmap4, 0, 0);
-                method_21(bitmap4);
-                if (main_0.ZoomStatus == ZoomStatus.Stabilizing || main_0.ZoomStatus == ZoomStatus.Stable || (bool_11 && !main_0.gameOptions_0.CleanGalaxyView))
+                FillDisposeImgList(bitmap4);
+                if (main_0.ZoomStatus == ZoomStatus.Stabilizing || main_0.ZoomStatus == ZoomStatus.Stable || (_drawXNA && !main_0.gameOptions_0.CleanGalaxyView))
                 {
                     using ImageAttributes imageAttr = method_236(0.25);
                     RectangleF rectangleF2 = method_123(method_125(), 2f);
@@ -272,7 +272,7 @@ namespace DistantWorlds.Controls
                     }
                     System.Drawing.Rectangle destRect = new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height);
                     graphics2.DrawImage(bitmap5, destRect, 0, 0, bitmap5.Width, bitmap5.Height, GraphicsUnit.Pixel, imageAttr);
-                    method_21(bitmap5);
+                    FillDisposeImgList(bitmap5);
                 }
                 if (main_0.gameOptions_0.MapOverlayLongRangeScanners)
                 {
@@ -325,13 +325,13 @@ namespace DistantWorlds.Controls
                             method_175(graphics2);
                             graphics2.DrawImage(bitmap6, new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height), 0, 0, bitmap.Width, bitmap.Height, GraphicsUnit.Pixel, imageAttr3);
                         }
-                        method_21(bitmap6);
+                        FillDisposeImgList(bitmap6);
                     }
                 }
             }
             Bitmap bitmap_ = main_0.bitmap_185;
             main_0.bitmap_185 = bitmap2;
-            method_21(bitmap_);
+            FillDisposeImgList(bitmap_);
             RectangleF rectangleF_2 = new RectangleF(rectangleF_.X, rectangleF_.Y, rectangleF.Width, rectangleF.Height);
             main_0.rectangleF_2 = rectangleF_2;
             main_0.float_1 = (float)num4;
@@ -375,7 +375,7 @@ namespace DistantWorlds.Controls
             {
                 if (bitmap_8.Width != bitmap_7.Width || bitmap_8.Height != bitmap_7.Height)
                 {
-                    method_21(bitmap_8);
+                    FillDisposeImgList(bitmap_8);
                     bitmap_8 = new Bitmap(bitmap_7.Width, bitmap_7.Height, PixelFormat.Format32bppPArgb);
                 }
             }
@@ -1007,7 +1007,7 @@ namespace DistantWorlds.Controls
             method_177(graphics_0);
         }
 
-        private void method_165(SpriteBatch spriteBatch_2, Fighter fighter_0, DateTime dateTime_5, int int_11, int int_12)
+        private void DrawFighterWeaponsEffects(SpriteBatch spriteBatch_2, Fighter fighter_0, DateTime dateTime_5, int int_11, int int_12)
         {
             int weaponImageIndex = fighter_0.Specification.WeaponImageIndex;
             for (int i = 0; i < fighter_0.Weapons.Count; i++)
@@ -1053,7 +1053,7 @@ namespace DistantWorlds.Controls
                     case ComponentCategoryType.WeaponBeam:
                         {
                             Texture2D texture2D2 = null;
-                            texture2D2 = ((weaponImageIndex < 0 || weaponImageIndex >= beamEffect2dTexture.Length) ? beamEffect2dTexture[0] : beamEffect2dTexture[weaponImageIndex]);
+                            texture2D2 = ((weaponImageIndex < 0 || weaponImageIndex >= _beamEffect2dTexture.Length) ? _beamEffect2dTexture[0] : _beamEffect2dTexture[weaponImageIndex]);
                             int int_13 = 0;
                             int int_14 = 0;
                             float float_ = 1f;
@@ -1085,11 +1085,11 @@ namespace DistantWorlds.Controls
                                 switch (fighterWeapon.Type)
                                 {
                                     case ComponentType.WeaponTorpedo:
-                                        num6 = ((weaponImageIndex >= 0 && weaponImageIndex < torpedoEffect2dTexture.Length) ? weaponImageIndex : 0);
+                                        num6 = ((weaponImageIndex >= 0 && weaponImageIndex < _torpedoEffect2dTexture.Length) ? weaponImageIndex : 0);
                                         num7 = Math.PI;
                                         break;
                                     case ComponentType.WeaponMissile:
-                                        num6 = ((weaponImageIndex >= 0 && weaponImageIndex < torpedoEffect2dTexture.Length) ? weaponImageIndex : 0);
+                                        num6 = ((weaponImageIndex >= 0 && weaponImageIndex < _torpedoEffect2dTexture.Length) ? weaponImageIndex : 0);
                                         num7 = 0.0;
                                         num9 = fighterWeapon.Heading;
                                         num12 = 2.0;
@@ -1102,7 +1102,7 @@ namespace DistantWorlds.Controls
                             {
                                 rotationAngle = (float)num9;
                             }
-                            Texture2D texture2D = torpedoEffect2dTexture[num6];
+                            Texture2D texture2D = _torpedoEffect2dTexture[num6];
                             num12 = (double)num11 / (double)texture2D.Width;
                             XnaDrawingHelper.DrawTexture(spriteBatch_0, texture2D, num4, num5, rotationAngle, (float)num12, color, offsetPositionByCenter: false);
                             break;
@@ -1121,11 +1121,11 @@ namespace DistantWorlds.Controls
             method_177(graphics_0);
         }
 
-        private void method_167(SpriteBatch spriteBatch_2, BuiltObject builtObject_1, DateTime dateTime_5, int int_11, int int_12)
+        private void DrawBuiltObjWeaponEffects(SpriteBatch spriteBatch_2, BuiltObject builtObject_1, DateTime dateTime_5, int int_11, int int_12)
         {
             for (int i = 0; i < builtObject_1.Weapons.Count; i++)
             {
-                method_171(spriteBatch_2, builtObject_1.Weapons[i], builtObject_1, dateTime_5, int_11, int_12);
+                DrawBuiltObjectWeaponEffectImpl(spriteBatch_2, builtObject_1.Weapons[i], builtObject_1, dateTime_5, int_11, int_12);
             }
         }
 
@@ -1139,11 +1139,11 @@ namespace DistantWorlds.Controls
             }
         }
 
-        private void method_169(SpriteBatch spriteBatch_2, Habitat habitat_1, DateTime dateTime_5, int int_11, int int_12)
+        private void DrawHabitatWeaponEffects(SpriteBatch spriteBatch_2, Habitat habitat_1, DateTime dateTime_5, int int_11, int int_12)
         {
             if (habitat_1.GiantIonCannonPresent && habitat_1.GiantIonCannon != null)
             {
-                method_171(spriteBatch_2, habitat_1.GiantIonCannon, habitat_1, dateTime_5, int_11, int_12);
+                DrawBuiltObjectWeaponEffectImpl(spriteBatch_2, habitat_1.GiantIonCannon, habitat_1, dateTime_5, int_11, int_12);
             }
         }
 
@@ -1506,7 +1506,7 @@ namespace DistantWorlds.Controls
             imageAttributes?.Dispose();
         }
 
-        private void method_171(SpriteBatch spriteBatch_2, Weapon weapon_0, StellarObject stellarObject_0, DateTime dateTime_5, int int_11, int int_12)
+        private void DrawBuiltObjectWeaponEffectImpl(SpriteBatch spriteBatch_2, Weapon weapon_0, StellarObject stellarObject_0, DateTime dateTime_5, int int_11, int int_12)
         {
             if (!(weapon_0.DistanceTravelled >= 0f))
             {
@@ -1523,9 +1523,9 @@ namespace DistantWorlds.Controls
             Component component = weapon_0.Component;
             if (weapon_0.Power == float.MaxValue)
             {
-                int num = Galaxy.Rnd.Next(0, texture2D_8.Length);
+                int num = Galaxy.Rnd.Next(0, _explosionEffectTextures.Length);
                 int num2 = Galaxy.Rnd.Next(10, 16);
-                DistantWorlds.Animation animation = new DistantWorlds.Animation(texture2D_8[num], dateTime_5, 20, int_11, int_12, num2, num2);
+                DistantWorlds.Animation animation = new DistantWorlds.Animation(_explosionEffectTextures[num], dateTime_5, 20, int_11, int_12, num2, num2);
                 animation.DisposeTexturesWhenComplete = false;
                 animationSystem_1.AddAnimation(animation);
                 return;
@@ -1598,7 +1598,7 @@ namespace DistantWorlds.Controls
                             num45 = (double)weapon_0.BombardDamage * 2.5;
                             num45 = Math.Min(num45, 60.0);
                             num43 = 0;
-                            num43 = ((component.SpecialImageIndex >= 0 && component.SpecialImageIndex < torpedoEffect2dTexture.Length) ? component.SpecialImageIndex : 0);
+                            num43 = ((component.SpecialImageIndex >= 0 && component.SpecialImageIndex < _torpedoEffect2dTexture.Length) ? component.SpecialImageIndex : 0);
                             switch (component.Type)
                             {
                                 default:
@@ -1650,7 +1650,7 @@ namespace DistantWorlds.Controls
                         double num48 = 1.0;
                         if (num43 < 0)
                         {
-                            num43 = ((weapon_0.Component.SpecialImageIndex >= 0 && weapon_0.Component.SpecialImageIndex < torpedoEffect2dTexture.Length) ? weapon_0.Component.SpecialImageIndex : 0);
+                            num43 = ((weapon_0.Component.SpecialImageIndex >= 0 && weapon_0.Component.SpecialImageIndex < _torpedoEffect2dTexture.Length) ? weapon_0.Component.SpecialImageIndex : 0);
                             switch (weapon_0.Component.Type)
                             {
                                 case ComponentType.WeaponTorpedo:
@@ -1676,7 +1676,7 @@ namespace DistantWorlds.Controls
                         {
                             rotationAngle2 = (float)num46;
                         }
-                        Texture2D texture2D3 = torpedoEffect2dTexture[num43];
+                        Texture2D texture2D3 = _torpedoEffect2dTexture[num43];
                         num48 *= (double)(num14 / (float)texture2D3.Width);
                         XnaDrawingHelper.DrawTexture(spriteBatch_0, texture2D3, num9, num10, rotationAngle2, (float)num48, color, offsetPositionByCenter: false);
                         System.Drawing.Rectangle item2 = new System.Drawing.Rectangle((int)num13 - 1, (int)num12 - 1, (int)num14 + 2, (int)num15 + 2);
@@ -1713,11 +1713,11 @@ namespace DistantWorlds.Controls
                         System.Drawing.Color color_ = GraphicsHelper.OscillateColor(System.Drawing.Color.FromArgb(val3, 0, 0, 108), System.Drawing.Color.FromArgb(val3, 54, 0, 108), dateTime_5);
                         double num41 = (double)dateTime_5.Second + (double)dateTime_5.Millisecond / 1000.0;
                         double double_3 = Math.PI / 10.0 * (num41 % 20.0);
-                        method_118(spriteBatch_2, int_15, int_16, num40, num40, texture2D_12[0], dateTime_5, double_3, color_);
+                        DrawBlackHole1(spriteBatch_2, int_15, int_16, num40, num40, _blackHole1EffectTexture[0], dateTime_5, double_3, color_);
                         int num42 = (int)((double)weapon_0.BombardDamage * 2.0 / main_0._zoomFactor);
                         int int_17 = num38 - num42 / 2;
                         int int_18 = num39 - num42 / 2;
-                        method_117(spriteBatch_2, int_17, int_18, num42, num42, texture2D_13, dateTime_5, 25, 0.0, 0.0, System.Drawing.Color.FromArgb(val3, 255, 255, 255));
+                        DrawBLackHole2(spriteBatch_2, int_17, int_18, num42, num42, _blackHole2EffectTexture, dateTime_5, 25, 0.0, 0.0, System.Drawing.Color.FromArgb(val3, 255, 255, 255));
                         break;
                     }
                 case ComponentType.WeaponBeam:
@@ -1736,7 +1736,7 @@ namespace DistantWorlds.Controls
                         switch (component.Type)
                         {
                             case ComponentType.AssaultPod:
-                                texture2D2 = assaultEffect2dTexture[0];
+                                texture2D2 = _assaultEffect2dTexture[0];
                                 break;
                             case ComponentType.WeaponBeam:
                             case ComponentType.WeaponPointDefense:
@@ -1748,7 +1748,7 @@ namespace DistantWorlds.Controls
                             case ComponentType.WeaponRailGun:
                             case ComponentType.WeaponSuperPhaser:
                             case ComponentType.WeaponSuperRailGun:
-                                texture2D2 = ((component.SpecialImageIndex < 0 || component.SpecialImageIndex >= beamEffect2dTexture.Length) ? beamEffect2dTexture[0] : beamEffect2dTexture[component.SpecialImageIndex]);
+                                texture2D2 = ((component.SpecialImageIndex < 0 || component.SpecialImageIndex >= _beamEffect2dTexture.Length) ? _beamEffect2dTexture[0] : _beamEffect2dTexture[component.SpecialImageIndex]);
                                 break;
                         }
                         int int_13 = 0;
@@ -1870,7 +1870,7 @@ namespace DistantWorlds.Controls
                                 double rotationAngle = Galaxy.Rnd.NextDouble() * Math.PI * 2.0;
                                 double num34 = 0.0;
                                 double num35 = 0.0;
-                                DistantWorlds.Animation animation2 = new DistantWorlds.Animation(texture2D_33, galaxy_0.CurrentDateTime, 100, target3.Xpos + num34, target3.Ypos + num35, val2, val2, rotationAngle, System.Drawing.Color.Empty);
+                                DistantWorlds.Animation animation2 = new DistantWorlds.Animation(_constructionEffectTexture, galaxy_0.CurrentDateTime, 100, target3.Xpos + num34, target3.Ypos + num35, val2, val2, rotationAngle, System.Drawing.Color.Empty);
                                 animation2.DisposeTexturesWhenComplete = false;
                                 animationSystem_1.AddAnimation(animation2);
                             }
@@ -1888,8 +1888,8 @@ namespace DistantWorlds.Controls
                     {
                         Texture2D texture2D = null;
                         int num6 = 0;
-                        num6 = ((component.SpecialImageIndex >= 0 && component.SpecialImageIndex < areaEffect2dTexture.Length) ? component.SpecialImageIndex : 0);
-                        texture2D = areaEffect2dTexture[num6];
+                        num6 = ((component.SpecialImageIndex >= 0 && component.SpecialImageIndex < _areaEffect2dTexture.Length) ? component.SpecialImageIndex : 0);
+                        texture2D = _areaEffect2dTexture[num6];
                         float num7 = weapon_0.DistanceTravelled / (float)weapon_0.Range;
                         int val = 255;
                         if (num7 < 0.02f)
@@ -1952,7 +1952,7 @@ namespace DistantWorlds.Controls
             }
         }
 
-        private void method_173(SpriteBatch spriteBatch_2, Habitat habitat_1, int int_11, int int_12, int int_13, int int_14, DateTime dateTime_5)
+        private void DrawPlanetaryShieldEffects(SpriteBatch spriteBatch_2, Habitat habitat_1, int int_11, int int_12, int int_13, int int_14, DateTime dateTime_5)
         {
             if (habitat_1 != null && habitat_1.PlanetaryShieldPresent)
             {
@@ -1972,7 +1972,7 @@ namespace DistantWorlds.Controls
                 int_14 += num4 * 2;
                 System.Drawing.Rectangle destination = new System.Drawing.Rectangle(int_11, int_12, int_13, int_14);
                 System.Drawing.Color tintColor = System.Drawing.Color.FromArgb((int)(num3 * 255f), 255, 255, 255);
-                XnaDrawingHelper.DrawTexture(spriteBatch_2, planetaryShieldEffect2dTexture[0], destination, 0f, tintColor);
+                XnaDrawingHelper.DrawTexture(spriteBatch_2, _planetaryShieldEffect2dTexture[0], destination, 0f, tintColor);
             }
         }
 
@@ -2040,11 +2040,11 @@ namespace DistantWorlds.Controls
         public void DrawGasCloudToMain(Bitmap gasCloudImage, Habitat gasCloud, int x, int y, int width, int height, Graphics graphics)
         {
             method_136(gasCloud);
-            if (bitmap_2 == null)
+            if (_nebulaeCloudImage == null)
             {
                 return;
             }
-            RectangleF rectangleF_ = method_174(bitmap_2, 1.0);
+            RectangleF rectangleF_ = method_174(_nebulaeCloudImage, 1.0);
             RectangleF rectangleF = method_137(gasCloud, rectangleF_);
             if (rectangleF != System.Drawing.Rectangle.Empty)
             {
@@ -2062,9 +2062,9 @@ namespace DistantWorlds.Controls
                 float num4 = rectangleF.Height * (float)double_3;
                 rectangleF = new RectangleF(num, num2, num3, num4);
                 rectangleF.Offset(rectangleF_0.X * -1f, rectangleF_0.Y * -1f);
-                RectangleF destRect = method_140(gasCloud, bitmap_2);
+                RectangleF destRect = method_140(gasCloud, _nebulaeCloudImage);
                 method_176(graphics);
-                graphics.DrawImage(bitmap_3, destRect, rectangleF, GraphicsUnit.Pixel);
+                graphics.DrawImage(_nebulaeCloudImg3, destRect, rectangleF, GraphicsUnit.Pixel);
                 method_177(graphics);
             }
         }
@@ -2072,11 +2072,11 @@ namespace DistantWorlds.Controls
         public void DrawGasCloudToMainXna(SpriteBatch spriteBatch, Bitmap gasCloudImage, Habitat gasCloud, int x, int y, int width, int height)
         {
             method_136(gasCloud);
-            if (bitmap_2 == null || texture2D_56 == null)
+            if (_nebulaeCloudImage == null || _nebulaeCloudTexture == null)
             {
                 return;
             }
-            RectangleF rectangleF_ = method_174(bitmap_2, 1.0);
+            RectangleF rectangleF_ = method_174(_nebulaeCloudImage, 1.0);
             RectangleF rectangleF = method_137(gasCloud, rectangleF_);
             if (rectangleF != System.Drawing.Rectangle.Empty)
             {
@@ -2094,8 +2094,8 @@ namespace DistantWorlds.Controls
                 float num4 = rectangleF.Height * (float)double_3;
                 rectangleF = new RectangleF(num, num2, num3, num4);
                 rectangleF.Offset(rectangleF_0.X * -1f, rectangleF_0.Y * -1f);
-                RectangleF rectangleF2 = method_140(gasCloud, bitmap_2);
-                XnaDrawingHelper.DrawTexture(source: new System.Drawing.Rectangle((int)rectangleF.X, (int)rectangleF.Y, (int)rectangleF.Width, (int)rectangleF.Height), destination: new System.Drawing.Rectangle((int)rectangleF2.X, (int)rectangleF2.Y, (int)rectangleF2.Width, (int)rectangleF2.Height), spriteBatch: spriteBatch, texture: texture2D_57);
+                RectangleF rectangleF2 = method_140(gasCloud, _nebulaeCloudImage);
+                XnaDrawingHelper.DrawTexture(source: new System.Drawing.Rectangle((int)rectangleF.X, (int)rectangleF.Y, (int)rectangleF.Width, (int)rectangleF.Height), destination: new System.Drawing.Rectangle((int)rectangleF2.X, (int)rectangleF2.Y, (int)rectangleF2.Width, (int)rectangleF2.Height), spriteBatch: spriteBatch, texture: _nebulaeCloudTexture3);
             }
         }
 
@@ -2341,7 +2341,7 @@ namespace DistantWorlds.Controls
             pen.Dispose();
         }
 
-        private Texture2D method_178(BuiltObject builtObject_1, bool bool_13)
+        private Texture2D GetShipSymbol(BuiltObject builtObject_1, bool bool_13)
         {
             Texture2D result = null;
             if (bool_13)
@@ -2349,30 +2349,30 @@ namespace DistantWorlds.Controls
                 switch (builtObject_1.Role)
                 {
                     case BuiltObjectRole.Military:
-                        result = texture2D_40;
+                        result = _galaxyShipSymbolMilitaryTexture;
                         break;
                     case BuiltObjectRole.Freight:
-                        result = texture2D_41;
+                        result = _galaxyShipSymbolFreightTexture;
                         break;
                     case BuiltObjectRole.Passenger:
-                        result = texture2D_43;
+                        result = _galaxyShipSymbolPassengerTexture;
                         break;
                     case BuiltObjectRole.Exploration:
                     case BuiltObjectRole.Colony:
-                        result = texture2D_39;
+                        result = _galaxyShipSymbolColOrExpTexture;
                         break;
                     case BuiltObjectRole.Build:
-                        result = texture2D_38;
+                        result = _galaxyShipSymbolBuildTexture;
                         break;
                     case BuiltObjectRole.Resource:
-                        result = texture2D_42;
+                        result = _galaxyShipSymbolResourceTexture;
                         break;
                     case BuiltObjectRole.Base:
                         switch (builtObject_1.SubRole)
                         {
                             case BuiltObjectSubRole.GasMiningStation:
                             case BuiltObjectSubRole.MiningStation:
-                                result = texture2D_37;
+                                result = _galaxyShipSymbolMiningStnTexture;
                                 break;
                             case BuiltObjectSubRole.Outpost:
                             case BuiltObjectSubRole.SmallSpacePort:
@@ -2385,7 +2385,7 @@ namespace DistantWorlds.Controls
                             case BuiltObjectSubRole.HighTechResearchStation:
                             case BuiltObjectSubRole.MonitoringStation:
                             case BuiltObjectSubRole.DefensiveBase:
-                                result = texture2D_36;
+                                result = _galaxyShipSymbolBaseTexture;
                                 break;
                         }
                         break;
@@ -2396,30 +2396,30 @@ namespace DistantWorlds.Controls
                 switch (builtObject_1.Role)
                 {
                     case BuiltObjectRole.Military:
-                        result = texture2D_48;
+                        result = _shipSymbolMilitaryTexture;
                         break;
                     case BuiltObjectRole.Freight:
-                        result = texture2D_49;
+                        result = _shipSymbolFreightTexture;
                         break;
                     case BuiltObjectRole.Passenger:
-                        result = texture2D_51;
+                        result = _shipSymbolPassengerTexture;
                         break;
                     case BuiltObjectRole.Exploration:
                     case BuiltObjectRole.Colony:
-                        result = texture2D_47;
+                        result = _shipSymbolColOrExpTexture;
                         break;
                     case BuiltObjectRole.Build:
-                        result = texture2D_46;
+                        result = _shipSymbolBuildTexture;
                         break;
                     case BuiltObjectRole.Resource:
-                        result = texture2D_50;
+                        result = _shipSymbolResourceTexture;
                         break;
                     case BuiltObjectRole.Base:
                         switch (builtObject_1.SubRole)
                         {
                             case BuiltObjectSubRole.GasMiningStation:
                             case BuiltObjectSubRole.MiningStation:
-                                result = texture2D_45;
+                                result = _shipSymbolGasMiningBaseTexture;
                                 break;
                             case BuiltObjectSubRole.Outpost:
                             case BuiltObjectSubRole.SmallSpacePort:
@@ -2432,7 +2432,7 @@ namespace DistantWorlds.Controls
                             case BuiltObjectSubRole.HighTechResearchStation:
                             case BuiltObjectSubRole.MonitoringStation:
                             case BuiltObjectSubRole.DefensiveBase:
-                                result = texture2D_44;
+                                result = _shipSymbolBaseTexture;
                                 break;
                         }
                         break;
@@ -2449,7 +2449,7 @@ namespace DistantWorlds.Controls
                 System.Drawing.Color color_ = System.Drawing.Color.FromArgb(240, 240, 240);
                 color = method_215(color, color_, time);
             }
-            Texture2D texture2D = method_178(builtObject, galaxyLevel);
+            Texture2D texture2D = GetShipSymbol(builtObject, galaxyLevel);
             float num = 1.2f;
             if (builtObject.Role == BuiltObjectRole.Military)
             {
@@ -2624,7 +2624,7 @@ namespace DistantWorlds.Controls
 
         public void InvalidateMain()
         {
-            if (!bool_11)
+            if (!_drawXNA)
             {
                 Invalidate();
             }
@@ -2632,7 +2632,7 @@ namespace DistantWorlds.Controls
 
         public void ClearMain()
         {
-            if (!bool_11)
+            if (!_drawXNA)
             {
                 using (Graphics graphics = CreateGraphics())
                 {
@@ -2657,7 +2657,7 @@ namespace DistantWorlds.Controls
                 int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
-                Bitmap bitmap = main_0.bitmap_19[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
+                Bitmap bitmap = main_0._explosionEffectImg[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
                 System.Drawing.Rectangle srcRect = new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height);
                 System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(int_, int_2, explosionSize, num);
                 if (explosionSize > 80)
@@ -2688,7 +2688,7 @@ namespace DistantWorlds.Controls
             method_177(graphics_0);
         }
 
-        private void method_180(SpriteBatch spriteBatch_2, Habitat habitat_1, double double_15)
+        private void DrawHabitatExplosionEffect(SpriteBatch spriteBatch_2, Habitat habitat_1, double double_15)
         {
             if (habitat_1.Explosions == null || habitat_1.Explosions.Count <= 0)
             {
@@ -2704,7 +2704,7 @@ namespace DistantWorlds.Controls
                 int int_2 = (int)((double)((int)(habitat_1.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
-                Texture2D texture = texture2D_8[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
+                Texture2D texture = _explosionEffectTextures[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
                 System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(int_, int_2, explosionSize, num);
                 XnaDrawingHelper.DrawTexture(spriteBatch_2, texture, rectangle, 0f);
                 list_3.Add(rectangle);
@@ -2747,7 +2747,7 @@ namespace DistantWorlds.Controls
                 int int_2 = (int)((double)((int)(stellarObject_0.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
-                Bitmap bitmap = main_0.bitmap_19[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
+                Bitmap bitmap = main_0._explosionEffectImg[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
                 System.Drawing.Rectangle srcRect = new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height);
                 System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(int_, int_2, explosionSize, num);
                 if (explosionSize > 50)
@@ -2778,19 +2778,17 @@ namespace DistantWorlds.Controls
             method_177(graphics_0);
         }
 
-        private void method_183(SpriteBatch spriteBatch_2, BuiltObject builtObject_1, double double_15)
+        private void DrawBuiltObjectExplosionEffects(SpriteBatch spriteBatch_2, BuiltObject builtObject_1, double double_15)
         {
-            Explosion[] explosion_ = builtObject_1.Explosions.ToArray();
-            method_185(spriteBatch_2, builtObject_1, explosion_, double_15);
+            DrawBuiltObjectExplosionEffectsImpl(spriteBatch_2, builtObject_1, builtObject_1.Explosions.CloneThreadSafe(), double_15);
         }
 
-        private void method_184(SpriteBatch spriteBatch_2, Fighter fighter_0, double double_15)
+        private void DrawFighterExplosionEffects(SpriteBatch spriteBatch_2, Fighter fighter_0, double double_15)
         {
-            Explosion[] explosion_ = fighter_0.Explosions.ToArray();
-            method_185(spriteBatch_2, fighter_0, explosion_, double_15);
+            DrawBuiltObjectExplosionEffectsImpl(spriteBatch_2, fighter_0, fighter_0.Explosions.CloneThreadSafe(), double_15);
         }
 
-        private void method_185(SpriteBatch spriteBatch_2, StellarObject stellarObject_0, Explosion[] explosion_0, double double_15)
+        private void DrawBuiltObjectExplosionEffectsImpl(SpriteBatch spriteBatch_2, StellarObject stellarObject_0, List<Explosion> explosion_0, double double_15)
         {
             foreach (Explosion explosion in explosion_0)
             {
@@ -2800,7 +2798,7 @@ namespace DistantWorlds.Controls
                 int int_2 = (int)((double)((int)(stellarObject_0.Ypos + (double)explosion.ExplosionOffsetY) - (main_0.int_14 + main_0.vhadzRiecM + num / 2)) / main_0._zoomFactor) + base.Height / 2;
                 explosionSize = (int)((double)explosionSize / double_15);
                 num = (int)((double)num / double_15);
-                Texture2D texture = texture2D_8[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
+                Texture2D texture = _explosionEffectTextures[explosion.ExplosionImageIndex][explosion.ExplosionCurrentImage];
                 System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(int_, int_2, explosionSize, num);
                 XnaDrawingHelper.DrawTexture(spriteBatch_2, texture, rectangle, 0f);
                 list_3.Add(rectangle);
@@ -2834,7 +2832,7 @@ namespace DistantWorlds.Controls
             explosionSize = (int)((double)explosionSize / double_15);
             num = (int)((double)num / double_15);
             Bitmap bitmap = null;
-            bitmap = ((habitat_1.Diameter > 50) ? main_0.bitmap_20[habitat_1.Explosion.ExplosionCurrentImage] : main_0.bitmap_19[0][habitat_1.Explosion.ExplosionCurrentImage]);
+            bitmap = ((habitat_1.Diameter > 50) ? main_0._planetDestroyImg[habitat_1.Explosion.ExplosionCurrentImage] : main_0._explosionEffectImg[0][habitat_1.Explosion.ExplosionCurrentImage]);
             System.Drawing.Rectangle srcRect = new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height);
             System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(int_, int_2, explosionSize, num);
             method_176(graphics_0);
@@ -2855,7 +2853,7 @@ namespace DistantWorlds.Controls
             }
         }
 
-        private void method_187(SpriteBatch spriteBatch_2, Habitat habitat_1, double double_15)
+        private void DrawHabitatExplosion2(SpriteBatch spriteBatch_2, Habitat habitat_1, double double_15)
         {
             if (habitat_1.Explosion == null)
             {
@@ -2871,18 +2869,18 @@ namespace DistantWorlds.Controls
             bool flag = true;
             if (habitat_1.Diameter <= 50)
             {
-                texture2D = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, main_0.bitmap_19[0][habitat_1.Explosion.ExplosionCurrentImage]);
+                texture2D = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, main_0._explosionEffectImg[0][habitat_1.Explosion.ExplosionCurrentImage]);
             }
             else
             {
-                texture2D = main_0.texture2D_1[habitat_1.Explosion.ExplosionCurrentImage];
+                texture2D = main_0._explosionEffectTexture[habitat_1.Explosion.ExplosionCurrentImage];
                 flag = false;
             }
             System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(int_, int_2, explosionSize, num);
             XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D, rectangle, 0f);
             if (flag)
             {
-                method_22(texture2D);
+                FillDisposeTextureList(texture2D);
             }
             list_3.Add(rectangle);
             if (!habitat_1.Explosion.ExplosionSoundPlayed)
@@ -2914,9 +2912,9 @@ namespace DistantWorlds.Controls
             graphics_0.DrawImageUnscaled(main_0._fleetLeaderImg, int_11, int_12);
         }
 
-        private void method_191(SpriteBatch spriteBatch_2, int int_11, int int_12)
+        private void DrawFleetLeader(SpriteBatch spriteBatch_2, int int_11, int int_12)
         {
-            XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D_10, int_11, int_12, 0f, 1f);
+            XnaDrawingHelper.DrawTexture(spriteBatch_2, _fleetLeaderTexture20, int_11, int_12, 0f, 1f);
         }
 
         private void method_192(int int_11, int int_12, Empire empire_0, Graphics graphics_0)
@@ -3133,7 +3131,7 @@ namespace DistantWorlds.Controls
             pen.Dispose();
         }
 
-        private void method_212(SpriteBatch spriteBatch_2, float float_0, float float_1, float float_2, float float_3)
+        private void DrawSelectedHabitatCircle(SpriteBatch spriteBatch_2, float float_0, float float_1, float float_2, float float_3)
         {
             method_213();
             float num = float_2 - float_0;
@@ -3537,7 +3535,7 @@ namespace DistantWorlds.Controls
             return System.Drawing.Color.FromArgb(color_18.A, red, green, blue);
         }
 
-        private void method_234(SpriteBatch spriteBatch_2, Galaxy galaxy_1, long long_1, Habitat habitat_1, System.Drawing.Color color_18, System.Drawing.Rectangle rectangle_5, double double_15, double double_16)
+        private void DrawStarFlare32(SpriteBatch spriteBatch_2, Galaxy galaxy_1, long long_1, Habitat habitat_1, System.Drawing.Color color_18, System.Drawing.Rectangle rectangle_5, double double_15, double double_16)
         {
             color_18 = method_233(color_18, 1.3f);
             System.Drawing.Rectangle destination = new System.Drawing.Rectangle(rectangle_5.Location, rectangle_5.Size);
@@ -3550,14 +3548,14 @@ namespace DistantWorlds.Controls
                 num2 += (int)num;
             }
             double num3 = Math.Min(1.0, Math.Max(0.0, (double)num2 / (double)num));
-            int num4 = (int)((long_1 - habitat_1.HabitatIndex) % (num * texture2D_19.Length) / num);
+            int num4 = (int)((long_1 - habitat_1.HabitatIndex) % (num * _starFlares32Texture.Length) / num);
             int num5 = num4 + 1;
-            if (num5 >= texture2D_19.Length)
+            if (num5 >= _starFlares32Texture.Length)
             {
-                num5 -= texture2D_19.Length;
+                num5 -= _starFlares32Texture.Length;
             }
-            Texture2D texture = texture2D_19[num4];
-            Texture2D texture2 = texture2D_19[num5];
+            Texture2D texture = _starFlares32Texture[num4];
+            Texture2D texture2 = _starFlares32Texture[num5];
             if (num3 >= 0.0 && num3 < 0.2)
             {
                 color_18 = System.Drawing.Color.FromArgb(Math.Max(0, Math.Min(255, (int)(255.0 * double_16))), color_18);
@@ -3952,7 +3950,7 @@ namespace DistantWorlds.Controls
                     {
                         RectangleF rectangleF = new RectangleF(num2 - num, num3 - num, num * 2f, num * 2f);
                         System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle((int)rectangleF.X, (int)rectangleF.Y, (int)rectangleF.Width, (int)rectangleF.Height);
-                        XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D_17, rectangle, 0f, color);
+                        XnaDrawingHelper.DrawTexture(spriteBatch_2, _longRangeScannerEffectTexture, rectangle, 0f, color);
                         XnaDrawingHelper.DrawCircle(spriteBatch_2, rectangle, 100, color, 1);
                         posturePoints.Add(point);
                     }
@@ -3992,7 +3990,7 @@ namespace DistantWorlds.Controls
                     {
                         RectangleF rectangleF2 = new RectangleF(num5 - num4, num6 - num4, num4 * 2f, num4 * 2f);
                         System.Drawing.Rectangle rectangle2 = new System.Drawing.Rectangle((int)rectangleF2.X, (int)rectangleF2.Y, (int)rectangleF2.Width, (int)rectangleF2.Height);
-                        XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D_17, rectangle2, 0f, color2);
+                        XnaDrawingHelper.DrawTexture(spriteBatch_2, _longRangeScannerEffectTexture, rectangle2, 0f, color2);
                         XnaDrawingHelper.DrawCircle(spriteBatch_2, rectangle2, 100, color2, 1);
                         posturePoints.Add(pointG);
                     }
@@ -5186,7 +5184,7 @@ namespace DistantWorlds.Controls
             }
         }
 
-        private void method_250(SpriteBatch spriteBatch_2, SpriteBatch spriteBatch_3, int int_11, int int_12, int int_13, int int_14, double double_15, int int_15)
+        private void DrawSystems(SpriteBatch spriteBatch_2, SpriteBatch spriteBatch_3, int int_11, int int_12, int int_13, int int_14, double double_15, int int_15)
         {
             int_15 = 255;
             bool flag = false;
@@ -5532,30 +5530,30 @@ namespace DistantWorlds.Controls
                     {
                         tintColor = System.Drawing.Color.FromArgb(alpha2, 255, 255, 255);
                     }
-                    if (texture2D_24 != null && !texture2D_24.IsDisposed)
+                    if (_systemInfluenceEffectTexture != null && !_systemInfluenceEffectTexture.IsDisposed)
                     {
-                        XnaDrawingHelper.DrawTexture(spriteBatch_3, texture2D_24, method_249(rectangle), 0f, 1f, tintColor);
+                        XnaDrawingHelper.DrawTexture(spriteBatch_3, _systemInfluenceEffectTexture, method_249(rectangle), 0f, 1f, tintColor);
                     }
                 }
-                Texture2D texture2D = null;
+                Texture2D starTexture = null;
                 Bitmap bitmap = null;
                 bool flag25 = false;
                 if (systemInfo.SystemStar.Category == HabitatCategoryType.GasCloud)
                 {
-                    texture2D = texture2D_18[0];
+                    starTexture = _starsTexture[0];
                     bitmap = bitmap_1[0];
                 }
                 else if (systemInfo.SystemStar.Type == HabitatType.SuperNova)
                 {
                     bitmap = main_0._supernovaeImg[systemInfo.SystemStar.NovaImageIndexMajor];
-                    texture2D = texture2D_20[systemInfo.SystemStar.NovaImageIndexMajor];
+                    starTexture = _supernovaeTexture[systemInfo.SystemStar.NovaImageIndexMajor];
                 }
                 else
                 {
-                    texture2D = texture2D_18[systemInfo.SystemStar.MapPictureRef];
+                    starTexture = _starsTexture[systemInfo.SystemStar.MapPictureRef];
                     bitmap = bitmap_1[systemInfo.SystemStar.MapPictureRef];
                 }
-                double num34 = (double)texture2D.Height / (double)texture2D.Width;
+                double num34 = (double)starTexture.Height / (double)starTexture.Width;
                 int num35 = val4;
                 int num36 = (int)((double)val4 * num34);
                 System.Drawing.Rectangle rectangle_ = new System.Drawing.Rectangle((int)num25 - num35 / 2, (int)num26 - num36 / 2, num35, num36);
@@ -5610,16 +5608,16 @@ namespace DistantWorlds.Controls
                     {
                         if (systemInfo.SystemStar.Type == HabitatType.BlackHole)
                         {
-                            XnaDrawingHelper.DrawTexture(spriteBatch_3, texture2D, rectangle2, 0f);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_3, starTexture, rectangle2, 0f);
                         }
                         else
                         {
-                            XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D, rectangle2, 0f);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_2, starTexture, rectangle2, 0f);
                         }
                     }
                     if (flag25)
                     {
-                        method_22(texture2D);
+                        FillDisposeTextureList(starTexture);
                     }
                     if (systemInfo.SystemStar.Type != HabitatType.SuperNova && systemInfo.SystemStar.Type != HabitatType.BlackHole)
                     {
@@ -5638,13 +5636,13 @@ namespace DistantWorlds.Controls
                                     double_18 = 1.0 + (double_15 - double_20) / num41 * 1.0;
                                     double_19 = (double_15 - double_20) / num41;
                                 }
-                                method_234(spriteBatch_2, galaxy_0, currentStarDate, systemInfo.SystemStar, color_, rectangle2, double_18, double_19);
+                                DrawStarFlare32(spriteBatch_2, galaxy_0, currentStarDate, systemInfo.SystemStar, color_, rectangle2, double_18, double_19);
                             }
                         }
                         else
                         {
                             double_18 = 1.3;
-                            method_234(spriteBatch_2, galaxy_0, currentStarDate, systemInfo.SystemStar, color_, rectangle2, double_18, double_19);
+                            DrawStarFlare32(spriteBatch_2, galaxy_0, currentStarDate, systemInfo.SystemStar, color_, rectangle2, double_18, double_19);
                         }
                     }
                 }
@@ -5655,11 +5653,11 @@ namespace DistantWorlds.Controls
                     {
                         if ((float)rectangle_.Width > rectangleF_.Width)
                         {
-                            method_212(spriteBatch_2, rectangle_.X - 3, rectangle_.Y - 3, rectangle_.X + rectangle_.Width + 4, rectangle_.Y + rectangle_.Height + 4);
+                            DrawSelectedHabitatCircle(spriteBatch_2, rectangle_.X - 3, rectangle_.Y - 3, rectangle_.X + rectangle_.Width + 4, rectangle_.Y + rectangle_.Height + 4);
                         }
                         else
                         {
-                            method_212(spriteBatch_2, rectangleF_.X - 3f, rectangleF_.Y - 3f, rectangleF_.X + rectangleF_.Width + 4f, rectangleF_.Y + rectangleF_.Height + 4f);
+                            DrawSelectedHabitatCircle(spriteBatch_2, rectangleF_.X - 3f, rectangleF_.Y - 3f, rectangleF_.X + rectangleF_.Width + 4f, rectangleF_.Y + rectangleF_.Height + 4f);
                         }
                     }
                     bool flag26 = false;
@@ -5706,9 +5704,9 @@ namespace DistantWorlds.Controls
                         if (systemInfo.PlagueId >= 0)
                         {
                             Plague plague = Galaxy.PlaguesStatic[systemInfo.PlagueId];
-                            if (plague != null && plague.PictureRef >= 0 && plague.PictureRef < texture2D_26.Length)
+                            if (plague != null && plague.PictureRef >= 0 && plague.PictureRef < _plaguesTexture40.Length)
                             {
-                                Texture2D texture2D2 = ((!flag27) ? texture2D_30[plague.PictureRef] : texture2D_26[plague.PictureRef]);
+                                Texture2D texture2D2 = ((!flag27) ? _plaguesTexture22[plague.PictureRef] : _plaguesTexture40[plague.PictureRef]);
                                 _ = spriteFont.LineSpacing;
                                 System.Drawing.Rectangle destination = new System.Drawing.Rectangle((int)(num25 - (val3 + (float)texture2D2.Width / 2f)), (int)(num26 - (val3 + (float)texture2D2.Width / 2f)), texture2D2.Width, texture2D2.Height);
                                 XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D2, destination, 0f);
@@ -5717,29 +5715,29 @@ namespace DistantWorlds.Controls
                         int num44 = 0;
                         float num45 = 0f;
                         float num46 = 0f;
-                        Texture2D texture2D3;
-                        Texture2D texture2D4;
-                        Texture2D texture2D5;
+                        Texture2D capitalTexture20Or14;
+                        Texture2D fleetLeaderTexture20Or14;
+                        Texture2D _refuelTexture20Or14;
                         if (flag27)
                         {
-                            texture2D3 = texture2D_9;
-                            texture2D4 = texture2D_10;
-                            texture2D5 = texture2D_11;
+                            capitalTexture20Or14 = _capitalTexture20;
+                            fleetLeaderTexture20Or14 = _fleetLeaderTexture20;
+                            _refuelTexture20Or14 = _refuelTexture20;
                         }
                         else
                         {
-                            texture2D3 = texture2D_27;
-                            texture2D4 = texture2D_28;
-                            texture2D5 = texture2D_29;
+                            capitalTexture20Or14 = _capitalTexture14;
+                            fleetLeaderTexture20Or14 = _fleetLeaderTexture14;
+                            _refuelTexture20Or14 = _refuelTexture14;
                         }
                         if (flag23 || flag24)
                         {
-                            num45 = texture2D3.Height;
+                            num45 = capitalTexture20Or14.Height;
                             num44 = (int)num45;
                         }
                         if (empire.SystemVisibility[systemInfo.SystemStar.SystemIndex].IsRefuellingPoint)
                         {
-                            num46 = texture2D5.Height;
+                            num46 = _refuelTexture20Or14.Height;
                             num44 += (int)num46;
                         }
                         string name = systemInfo.SystemStar.Name;
@@ -5748,18 +5746,18 @@ namespace DistantWorlds.Controls
                         XnaDrawingHelper.DrawStringDropShadow(point: new System.Drawing.Point(num47, num48), spriteBatch: spriteBatch_2, text: name, font: spriteFont, foreColor: solidBrush2.Color);
                         if (flag23)
                         {
-                            System.Drawing.Rectangle destination2 = new System.Drawing.Rectangle((int)(num25 + 1f + val3), (int)(num26 - (float)(texture2D3.Height - 1)), texture2D3.Width, texture2D3.Height);
-                            XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D3, destination2, 0f);
+                            System.Drawing.Rectangle destination2 = new System.Drawing.Rectangle((int)(num25 + 1f + val3), (int)(num26 - (float)(capitalTexture20Or14.Height - 1)), capitalTexture20Or14.Width, capitalTexture20Or14.Height);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_2, capitalTexture20Or14, destination2, 0f);
                         }
                         else if (flag24)
                         {
-                            System.Drawing.Rectangle destination3 = new System.Drawing.Rectangle((int)(num25 + 1f + val3), (int)(num26 - (float)(texture2D4.Height - 1)), texture2D4.Width, texture2D4.Height);
-                            XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D4, destination3, 0f);
+                            System.Drawing.Rectangle destination3 = new System.Drawing.Rectangle((int)(num25 + 1f + val3), (int)(num26 - (float)(fleetLeaderTexture20Or14.Height - 1)), fleetLeaderTexture20Or14.Width, fleetLeaderTexture20Or14.Height);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_2, fleetLeaderTexture20Or14, destination3, 0f);
                         }
                         if (empire.SystemVisibility[systemInfo.SystemStar.SystemIndex].IsRefuellingPoint)
                         {
-                            System.Drawing.Rectangle destination4 = new System.Drawing.Rectangle((int)(num25 + 1f + val3 + num45), (int)(num26 - (float)(texture2D5.Height - 1)), texture2D5.Width, texture2D5.Height);
-                            XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D5, destination4, 0f);
+                            System.Drawing.Rectangle destination4 = new System.Drawing.Rectangle((int)(num25 + 1f + val3 + num45), (int)(num26 - (float)(_refuelTexture20Or14.Height - 1)), _refuelTexture20Or14.Width, _refuelTexture20Or14.Height);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_2, _refuelTexture20Or14, destination4, 0f);
                         }
                         float num49 = spriteFont.MeasureString(name).X;
                         if (systemInfo.HasRuins)
@@ -6090,7 +6088,7 @@ namespace DistantWorlds.Controls
                                 if (main_0._Game.SelectedObject == builtObject)
                                 {
                                     num68 = (int)((double)num68 * 1.6);
-                                    method_212(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
+                                    DrawSelectedHabitatCircle(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
                                 }
                                 else if (main_0._Game.SelectedObject is BuiltObjectList)
                                 {
@@ -6098,7 +6096,7 @@ namespace DistantWorlds.Controls
                                     if (builtObjectList.Contains(builtObject))
                                     {
                                         num68 = (int)((double)num68 * 1.6);
-                                        method_212(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
+                                        DrawSelectedHabitatCircle(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
                                     }
                                 }
                             }
@@ -6110,7 +6108,7 @@ namespace DistantWorlds.Controls
                             if (main_0._Game.SelectedObject == builtObject)
                             {
                                 num68 = (int)((double)num68 * 1.6);
-                                method_212(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
+                                DrawSelectedHabitatCircle(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
                             }
                             else if (main_0._Game.SelectedObject is BuiltObjectList)
                             {
@@ -6118,7 +6116,7 @@ namespace DistantWorlds.Controls
                                 if (builtObjectList2.Contains(builtObject))
                                 {
                                     num68 = (int)((double)num68 * 1.6);
-                                    method_212(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
+                                    DrawSelectedHabitatCircle(spriteBatch_2, num66 - num68 / 2, num67 - num68 / 2, num66 + num68 / 2, num67 + num68 / 2);
                                 }
                             }
                         }
@@ -6203,24 +6201,24 @@ namespace DistantWorlds.Controls
                     {
                         if (texture2D_21.Length > builtObject3.Empire.EmpireId)
                         {
-                            Texture2D texture2D6 = texture2D_21[builtObject3.Empire.EmpireId];
-                            if (texture2D6 == null || texture2D6.IsDisposed)
+                            Texture2D mediumFlagPictureTexture = texture2D_21[builtObject3.Empire.EmpireId];
+                            if (mediumFlagPictureTexture == null || mediumFlagPictureTexture.IsDisposed)
                             {
-                                texture2D6 = XnaDrawingHelper.FastBitmapToTexture(class1_0.GraphicsDevice, builtObject3.Empire.MediumFlagPicture);
-                                texture2D_21[builtObject3.Empire.EmpireId] = texture2D6;
+                                mediumFlagPictureTexture = XnaDrawingHelper.FastBitmapToTexture(class1_0.GraphicsDevice, builtObject3.Empire.MediumFlagPicture);
+                                texture2D_21[builtObject3.Empire.EmpireId] = mediumFlagPictureTexture;
                             }
-                            XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D6, rectangle3, 0f);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_2, mediumFlagPictureTexture, rectangle3, 0f);
                         }
                         else
                         {
                             Texture2D texture2D7 = XnaDrawingHelper.FastBitmapToTexture(class1_0.GraphicsDevice, builtObject3.Empire.MediumFlagPicture);
                             XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D7, rectangle3, 0f);
-                            method_22(texture2D7);
+                            FillDisposeTextureList(texture2D7);
                         }
                     }
                     else
                     {
-                        XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D_22, rectangle3, 0f);
+                        XnaDrawingHelper.DrawTexture(spriteBatch_2, _pirateFlagTexture, rectangle3, 0f);
                     }
                     System.Drawing.Color color5 = System.Drawing.Color.FromArgb(80, 80, 80);
                     XnaDrawingHelper.DrawRectangle(spriteBatch_2, rectangle3, color5, 1);
@@ -6504,7 +6502,7 @@ namespace DistantWorlds.Controls
                 method_259(spriteBatch_2, shipGroup, num, num2, int_11);
                 if (main_0._Game.SelectedObject == shipGroup)
                 {
-                    method_212(spriteBatch_2, num - int_11 / 2, num2 - int_11 / 2, num + int_11 / 2, num2 + int_11 / 2);
+                    DrawSelectedHabitatCircle(spriteBatch_2, num - int_11 / 2, num2 - int_11 / 2, num + int_11 / 2, num2 + int_11 / 2);
                 }
                 if (shipGroup_0 != null && shipGroup == shipGroup_0)
                 {
@@ -6553,11 +6551,11 @@ namespace DistantWorlds.Controls
                     System.Drawing.Color.FromArgb(48, 48, 48);
                 }
             }
-            float num = (float)texture2D_52.Width / (float)texture2D_52.Height;
+            float num = (float)_fleetTexture.Width / (float)_fleetTexture.Height;
             int num2 = (int)((float)int_11 * num);
             int num3 = (int)float_0 - num2 / 2;
             int num4 = (int)float_1 - int_11 / 2;
-            XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num3, num4, num2, int_11), spriteBatch: spriteBatch_2, texture: texture2D_52, rotationAngle: 0f, tintColor: color);
+            XnaDrawingHelper.DrawTexture(destination: new System.Drawing.Rectangle(num3, num4, num2, int_11), spriteBatch: spriteBatch_2, texture: _fleetTexture, rotationAngle: 0f, tintColor: color);
             if (main_0._zoomFactor < 6000.0)
             {
                 System.Drawing.Color color2 = method_263(color);
@@ -6664,7 +6662,7 @@ namespace DistantWorlds.Controls
             System.Drawing.Color tintColor = System.Drawing.Color.FromArgb((int)(num2 * 255.0), 255, 255, 255);
             System.Drawing.Rectangle destination = new System.Drawing.Rectangle(num10, num11, bitmap.Width, bitmap.Height);
             XnaDrawingHelper.DrawTexture(spriteBatch_2, texture2D, destination, 0f, tintColor);
-            method_22(texture2D);
+            FillDisposeTextureList(texture2D);
         }
 
         private System.Drawing.Color method_263(System.Drawing.Color color_18)

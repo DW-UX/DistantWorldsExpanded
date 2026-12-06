@@ -2243,7 +2243,7 @@ namespace DistantWorlds
 
         internal Bitmap[][] _creatures2Img;
 
-        internal Texture2D[][] texture2D_0;
+        internal Texture2D[][] _creatures1Texture;
 
         internal Bitmap[] torpedoEffectImg;
 
@@ -2261,11 +2261,11 @@ namespace DistantWorlds
 
         internal Bitmap[] _planetaryShieldEffectImg;
 
-        internal Bitmap[][] bitmap_19;
+        internal Bitmap[][] _explosionEffectImg;
 
-        internal Bitmap[] bitmap_20;
+        internal Bitmap[] _planetDestroyImg;
 
-        internal Texture2D[] texture2D_1;
+        internal Texture2D[] _explosionEffectTexture;
 
         internal Bitmap[] _componentsImg;
 
@@ -2449,39 +2449,39 @@ namespace DistantWorlds
 
         internal Bitmap _playstyle_normalclassicImg;
 
-        internal Bitmap bitmap_110;
+        internal Bitmap _base_galaxyImg;
 
-        internal Bitmap bitmap_111;
+        internal Bitmap _miningstation_galaxyImg;
 
-        internal Bitmap bitmap_112;
+        internal Bitmap _construction_galaxyImg;
 
-        internal Bitmap bitmap_113;
+        internal Bitmap _exploration_galaxyImg;
 
-        internal Bitmap bitmap_114;
+        internal Bitmap _military_galaxyImg;
 
-        internal Bitmap VnciZycUss;
+        internal Bitmap _freighter_galaxyImg;
 
-        internal Bitmap bitmap_115;
+        internal Bitmap _miningship_galaxyImg;
 
-        internal Bitmap bitmap_116;
+        internal Bitmap _passengership_galaxyImg;
 
-        internal Bitmap bitmap_117;
+        internal Bitmap _baseImg;
 
-        internal Bitmap bitmap_118;
+        internal Bitmap _miningstationImg;
 
-        internal Bitmap bitmap_119;
+        internal Bitmap _constructionImgionImg;
 
-        internal Bitmap bitmap_120;
+        internal Bitmap _explorationImg;
 
-        internal Bitmap bitmap_121;
+        internal Bitmap _militaryImg;
 
-        internal Bitmap bitmap_122;
+        internal Bitmap _freighterImg;
 
-        internal Bitmap bitmap_123;
+        internal Bitmap _miningshipImg;
 
-        internal Bitmap bitmap_124;
+        internal Bitmap _passengershipImg;
 
-        internal Bitmap bitmap_125;
+        internal Bitmap _fleetImg;
 
         internal Bitmap _fleetAttackPostureImg;
 
@@ -2589,7 +2589,7 @@ namespace DistantWorlds
 
         internal Bitmap galaxyBackdropImg;
 
-        internal Bitmap bitmap_177;
+        internal Bitmap _galaxyBackDropImg;
 
         internal Bitmap bitmap_178;
 
@@ -2605,11 +2605,11 @@ namespace DistantWorlds
 
         internal Texture2D texture2D_2;
 
-        internal Texture2D texture2D_3;
+        internal Texture2D _galaxyBackDropTexture1;
 
         internal Texture2D texture2D_4;
 
-        internal Texture2D texture2D_5;
+        internal Texture2D _galaxyBackDropTexture2;
 
         internal uint[] uint_0;
 
@@ -3249,7 +3249,7 @@ namespace DistantWorlds
 
         internal bool bool_24;
 
-        internal object object_4;
+        internal Lock _lockObj4;
 
         private Delegate3 delegate3_0;
 

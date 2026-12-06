@@ -99,11 +99,11 @@ namespace DistantWorlds.Controls
 
         private List<System.Drawing.Rectangle> list_4;
 
-        private System.Drawing.Rectangle[] rectangle_0;
+        // private System.Drawing.Rectangle[] rectangle_0;
 
-        internal List<Bitmap> list_5;
+        internal List<Bitmap> _habitatImg;
 
-        internal List<Texture2D> list_6;
+        internal List<Texture2D> _habitatTextures;
 
         internal List<DateTime> list_7;
 
@@ -113,9 +113,9 @@ namespace DistantWorlds.Controls
 
         internal Bitmap[] _asteroidsImg;
 
-        internal Texture2D[] texture2D_0;
+        internal Texture2D[] _asteroidTexture;
 
-        private List<Bitmap> list_9;
+        private List<Bitmap> _builtObjectImagesToDispose;
 
         private List<Bitmap> list_10;
 
@@ -123,7 +123,7 @@ namespace DistantWorlds.Controls
 
         private List<Bitmap> list_12;
 
-        private List<Texture2D> list_13;
+        private List<Texture2D> _engineEgineExhaustTextures;
 
         private List<int> list_14;
 
@@ -151,113 +151,113 @@ namespace DistantWorlds.Controls
 
         private Bitmap[] bitmap_1;
 
-        private Texture2D[] torpedoEffect2dTexture;
+        private Texture2D[] _torpedoEffect2dTexture;
 
-        private Texture2D[] beamEffect2dTexture;
+        private Texture2D[] _beamEffect2dTexture;
 
-        private Texture2D[] areaEffect2dTexture;
+        private Texture2D[] _areaEffect2dTexture;
 
-        private Texture2D[] hyperdenyEffect2dTexture;
+        private Texture2D[] _hyperdenyEffect2dTexture;
 
-        private Texture2D[] assaultEffect2dTexture;
+        private Texture2D[] _assaultEffect2dTexture;
 
-        private Texture2D texture2D_6;
+        private Texture2D _shieldStrikeEffectTexture;
 
-        private Texture2D[] planetaryShieldEffect2dTexture;
+        private Texture2D[] _planetaryShieldEffect2dTexture;
 
-        private Texture2D[][] texture2D_8;
+        private Texture2D[][] _explosionEffectTextures;
 
-        private Texture2D texture2D_9;
+        private Texture2D _capitalTexture20;
 
-        private Texture2D texture2D_10;
+        private Texture2D _fleetLeaderTexture20;
 
-        private Texture2D texture2D_11;
+        private Texture2D _refuelTexture20;
 
-        private Texture2D[] texture2D_12;
+        private Texture2D[] _blackHole1EffectTexture;
 
-        private Texture2D[] texture2D_13;
+        private Texture2D[] _blackHole2EffectTexture;
 
-        private Texture2D[] texture2D_14;
+        private Texture2D[] _starDiscTexture;
 
-        private Texture2D[] texture2D_15;
+        private Texture2D[] _starRayBTexture;
 
-        private Texture2D[] texture2D_16;
+        private Texture2D[] _starRayCTexture;
 
-        private Texture2D texture2D_17;
+        private Texture2D _longRangeScannerEffectTexture;
 
-        private Texture2D[] texture2D_18;
+        private Texture2D[] _starsTexture;
 
-        private Texture2D[] texture2D_19;
+        private Texture2D[] _starFlares32Texture;
 
-        private Texture2D[] texture2D_20;
+        private Texture2D[] _supernovaeTexture;
 
         private Texture2D[] texture2D_21;
 
-        private Texture2D texture2D_22;
+        private Texture2D _pirateFlagTexture;
 
-        private Texture2D texture2D_23;
+        private Texture2D _moneyTexture;
 
-        private Texture2D texture2D_24;
+        private Texture2D _systemInfluenceEffectTexture;
 
-        private Texture2D texture2D_25;
+        private Texture2D _assaultTexture;
 
-        private Texture2D[] texture2D_26;
+        private Texture2D[] _plaguesTexture40;
 
-        private Texture2D texture2D_27;
+        private Texture2D _capitalTexture14;
 
-        private Texture2D texture2D_28;
+        private Texture2D _fleetLeaderTexture14;
 
-        private Texture2D texture2D_29;
+        private Texture2D _refuelTexture14;
 
-        private Texture2D[] texture2D_30;
+        private Texture2D[] _plaguesTexture22;
 
-        private Texture2D[] texture2D_31;
+        private Texture2D[] _miningEffectTexture;
 
-        private Texture2D[] texture2D_32;
+        private Texture2D[] _gasMiningEffectTexture;
 
-        private Texture2D[] texture2D_33;
+        private Texture2D[] _constructionEffectTexture;
 
-        private Texture2D[] texture2D_34;
+        private Texture2D[] _tractorBeamStrikeEffectTexture;
 
-        public List<Texture2D[]> list_26;
+        public List<Texture2D[]> _hyperEnterTexture;
 
-        public List<Texture2D[]> list_27;
+        public List<Texture2D[]> _hyperExitTexture;
 
         public Texture2D texture2D_35;
 
-        private Texture2D texture2D_36;
+        private Texture2D _galaxyShipSymbolBaseTexture;
 
-        private Texture2D texture2D_37;
+        private Texture2D _galaxyShipSymbolMiningStnTexture;
 
-        private Texture2D texture2D_38;
+        private Texture2D _galaxyShipSymbolBuildTexture;
 
-        private Texture2D texture2D_39;
+        private Texture2D _galaxyShipSymbolColOrExpTexture;
 
-        private Texture2D texture2D_40;
+        private Texture2D _galaxyShipSymbolMilitaryTexture;
 
-        private Texture2D texture2D_41;
+        private Texture2D _galaxyShipSymbolFreightTexture;
 
-        private Texture2D texture2D_42;
+        private Texture2D _galaxyShipSymbolResourceTexture;
 
-        private Texture2D texture2D_43;
+        private Texture2D _galaxyShipSymbolPassengerTexture;
 
-        private Texture2D texture2D_44;
+        private Texture2D _shipSymbolBaseTexture;
 
-        private Texture2D texture2D_45;
+        private Texture2D _shipSymbolGasMiningBaseTexture;
 
-        private Texture2D texture2D_46;
+        private Texture2D _shipSymbolBuildTexture;
 
-        private Texture2D texture2D_47;
+        private Texture2D _shipSymbolColOrExpTexture;
 
-        private Texture2D texture2D_48;
+        private Texture2D _shipSymbolMilitaryTexture;
 
-        private Texture2D texture2D_49;
+        private Texture2D _shipSymbolFreightTexture;
 
-        private Texture2D texture2D_50;
+        private Texture2D _shipSymbolResourceTexture;
 
-        private Texture2D texture2D_51;
+        private Texture2D _shipSymbolPassengerTexture;
 
-        private Texture2D texture2D_52;
+        private Texture2D _fleetTexture;
 
         private System.Drawing.Point[] point_0;
 
@@ -301,11 +301,11 @@ namespace DistantWorlds.Controls
 
         private int int_4;
 
-        private Texture2D texture2D_53;
+        private Texture2D _starFieldTexture1;
 
-        private Texture2D texture2D_54;
+        private Texture2D _starFieldTexture2;
 
-        private Texture2D texture2D_55;
+        private Texture2D _starFieldTexture3;
 
         private System.Drawing.Rectangle[] rectangle_1;
 
@@ -413,13 +413,13 @@ namespace DistantWorlds.Controls
 
         private SectorCloudGenerator sectorCloudGenerator_0;
 
-        internal Bitmap bitmap_2;
+        internal Bitmap _nebulaeCloudImage;
 
-        internal Bitmap bitmap_3;
+        internal Bitmap _nebulaeCloudImg3;
 
-        internal Texture2D texture2D_56;
+        internal Texture2D _nebulaeCloudTexture;
 
-        internal Texture2D texture2D_57;
+        internal Texture2D _nebulaeCloudTexture3;
 
         internal RectangleF rectangleF_0;
 
@@ -505,35 +505,35 @@ namespace DistantWorlds.Controls
 
         private System.Drawing.Point point_4;
 
-        internal bool bool_9;
+        internal bool _drawStarFieldXNA;
 
-        private List<Bitmap> list_30;
+        private List<Bitmap> _disposeHabitatImgList;
 
-        private List<Texture2D> list_31;
+        private List<Texture2D> _disposeHabitatTextureList;
 
-        private object object_0;
+        private Lock _lockObj;
 
         internal double _zoomFactor;
 
-        private Texture2D texture2D_58;
+        private Texture2D _itemListCollectionPanelTexture;
 
-        private Texture2D texture2D_59;
+        private Texture2D _hoverPanelTexture;
 
-        private Texture2D texture2D_60;
+        private Texture2D _diplomaticMessageQueueTexture;
 
         public BuiltObjectList SpecialHighlightBuiltObjects;
 
         private bool bool_10;
 
-        internal List<Bitmap> cloudImagesList;
+        internal List<Bitmap> _nebulaeCloudImgList2;
 
-        internal List<Texture2D> list_33;
+        internal List<Texture2D> _nebulaeCloudTextureList;
 
-        internal List<Bitmap> list_34;
+        internal List<Bitmap> _nebulaeCloudImgList1;
 
         internal List<System.Drawing.Point> cloudPositionsList;
 
-        internal bool bool_11;
+        internal bool _drawXNA;
 
         internal volatile bool _isTexturesLoaded;
 
@@ -984,7 +984,7 @@ namespace DistantWorlds.Controls
         {
             int num = Math.Max(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
             int_1 = num + 400;
-            if (bool_9)
+            if (_drawStarFieldXNA)
             {
                 int_11 /= 4;
                 int_2 = num / 2 + 50;
@@ -1001,7 +1001,7 @@ namespace DistantWorlds.Controls
             int_3 = Math.Min(2000, int_3);
             int_4 = Math.Min(2000, int_4);
             double d = 1.0;
-            if (!bool_9)
+            if (!_drawStarFieldXNA)
             {
                 d = Math.Max(1.0, main_0._zoomFactor);
             }
@@ -1010,11 +1010,11 @@ namespace DistantWorlds.Controls
             int num3 = int_11 / 4;
             int num4 = int_11 * 4;
             int num5 = num4 * 4;
-            if (bool_11)
+            if (_drawXNA)
             {
                 starFieldItemList_0 = method_101(int_1, num3, 20);
                 rectangle_1 = method_15(num3, 20);
-                if (bool_9)
+                if (_drawStarFieldXNA)
                 {
                     starFieldItemList_1 = method_101(int_2, int_11, 11);
                     rectangle_2 = method_15(int_11, 11);
@@ -1044,21 +1044,21 @@ namespace DistantWorlds.Controls
                 starFieldItemList_3 = method_101(int_4, num5, 1);
                 rectangle_4 = method_15(num5, 1);
             }
-            if (texture2D_53 != null && !texture2D_53.IsDisposed)
+            if (_starFieldTexture1 != null && !_starFieldTexture1.IsDisposed)
             {
-                method_22(texture2D_53);
+                FillDisposeTextureList(_starFieldTexture1);
             }
-            if (texture2D_54 != null && !texture2D_54.IsDisposed)
+            if (_starFieldTexture2 != null && !_starFieldTexture2.IsDisposed)
             {
-                method_22(texture2D_54);
+                FillDisposeTextureList(_starFieldTexture2);
             }
-            if (texture2D_55 != null && !texture2D_55.IsDisposed)
+            if (_starFieldTexture3 != null && !_starFieldTexture3.IsDisposed)
             {
-                method_22(texture2D_55);
+                FillDisposeTextureList(_starFieldTexture3);
             }
-            if (bool_9)
+            if (_drawStarFieldXNA)
             {
-                method_107(int_2, int_2, out texture2D_53, out texture2D_54, out texture2D_55);
+                GetStarFieldTexture(int_2, int_2, out _starFieldTexture1, out _starFieldTexture2, out _starFieldTexture3);
             }
         }
 
@@ -1120,7 +1120,7 @@ namespace DistantWorlds.Controls
             }
         }
 
-        private void method_18(SpriteBatch spriteBatch_2)
+        private void DrawMoney(SpriteBatch spriteBatch_2)
         {
             if (main_0 == null || !main_0.pnlSystemMap.Visible)
             {
@@ -1142,9 +1142,9 @@ namespace DistantWorlds.Controls
             System.Drawing.Color color = System.Drawing.Color.FromArgb(144, 144, 144);
             if (main_0._Game != null && main_0._Game.PlayerEmpire != null)
             {
-                if (texture2D_23 != null)
+                if (_moneyTexture != null)
                 {
-                    XnaDrawingHelper.DrawTexture(spriteBatch_1, texture2D_23, num2 - (texture2D_23.Width + UiScale.S(73)), UiScale.S(12), 0f, 1f);
+                    XnaDrawingHelper.DrawTexture(spriteBatch_1, _moneyTexture, num2 - (_moneyTexture.Width + UiScale.S(73)), UiScale.S(12), 0f, 1f);
                 }
                 XnaDrawingHelper.DrawString(spriteBatch_2, TextResolver.GetText("Money"), spriteFont_3, color, num2 - UiScale.S(57), UiScale.S(7));
                 if (main_0._Game.PlayerEmpire.StateMoney >= 0.0)
@@ -1228,44 +1228,58 @@ namespace DistantWorlds.Controls
 
         private void method_20()
         {
-            if (list_30.Count <= 0 && list_31.Count <= 0)
+            if (_disposeHabitatImgList.Count <= 0 && _disposeHabitatTextureList.Count <= 0)
             {
                 return;
             }
-            lock (object_0)
+            lock (_lockObj)
             {
-                for (int i = 0; i < list_30.Count; i++)
+                for (int i = 0; i < _disposeHabitatImgList.Count; i++)
                 {
-                    if (list_30[i] != null && list_30[i].PixelFormat != 0)
+                    if (_disposeHabitatImgList[i] != null && _disposeHabitatImgList[i].PixelFormat != 0)
                     {
-                        list_30[i].Dispose();
+                        _disposeHabitatImgList[i].Dispose();
                     }
                 }
-                list_30.Clear();
-                for (int j = 0; j < list_31.Count; j++)
+                _disposeHabitatImgList.Clear();
+                for (int j = 0; j < _disposeHabitatTextureList.Count; j++)
                 {
-                    if (list_31[j] != null && !list_31[j].IsDisposed)
+                    if (_disposeHabitatTextureList[j] != null && !_disposeHabitatTextureList[j].IsDisposed)
                     {
-                        list_31[j].Dispose();
+                        _disposeHabitatTextureList[j].Dispose();
                     }
                 }
-                list_31.Clear();
+                _disposeHabitatTextureList.Clear();
             }
         }
 
-        internal void method_21(Bitmap bitmap_7)
+        internal void FillDisposeImgList(Bitmap bitmap_7)
         {
-            lock (object_0)
+            lock (_lockObj)
             {
-                list_30.Add(bitmap_7);
+                _disposeHabitatImgList.Add(bitmap_7);
+            }
+        }
+        internal void FillDisposeImgList(IEnumerable<Bitmap> bitmap_7)
+        {
+            lock (_lockObj)
+            {
+                _disposeHabitatImgList.AddRange(bitmap_7);
             }
         }
 
-        internal void method_22(Texture2D texture2D_61)
+        internal void FillDisposeTextureList(Texture2D texture2D_61)
         {
-            lock (object_0)
+            lock (_lockObj)
             {
-                list_31.Add(texture2D_61);
+                _disposeHabitatTextureList.Add(texture2D_61);
+            }
+        }
+        internal void FillDisposeTextureList(IEnumerable<Texture2D> texture2D_61)
+        {
+            lock (_lockObj)
+            {
+                _disposeHabitatTextureList.AddRange(texture2D_61);
             }
         }
 
@@ -1279,7 +1293,7 @@ namespace DistantWorlds.Controls
 
         private string method_24()
         {
-            if (bool_11 && _isTexturesLoaded && GraphicsDevice != null)
+            if (_drawXNA && _isTexturesLoaded && GraphicsDevice != null)
             {
                 string text = method_26();
                 if (!string.IsNullOrEmpty(text))
@@ -1375,17 +1389,17 @@ namespace DistantWorlds.Controls
             list_2 = new List<Texture2D>();
             list_3 = new List<System.Drawing.Rectangle>();
             list_4 = new List<System.Drawing.Rectangle>();
-            rectangle_0 = new System.Drawing.Rectangle[2500];
-            list_5 = new List<Bitmap>(600);
-            list_6 = new List<Texture2D>(600);
+            // rectangle_0 = new System.Drawing.Rectangle[2500];
+            _habitatImg = new List<Bitmap>(600);
+            _habitatTextures = new List<Texture2D>(600);
             list_7 = new List<DateTime>();
             list_8 = new List<Bitmap>(600);
             int_0 = 249;
-            list_9 = new List<Bitmap>();
+            _builtObjectImagesToDispose = new List<Bitmap>();
             list_10 = new List<Bitmap>();
             list_11 = new List<Texture2D>();
             list_12 = new List<Bitmap>();
-            list_13 = new List<Texture2D>();
+            _engineEgineExhaustTextures = new List<Texture2D>();
             list_14 = new List<int>();
             list_15 = new List<BuiltObjectImageSize>();
             list_16 = new List<Bitmap>();
@@ -1399,22 +1413,22 @@ namespace DistantWorlds.Controls
             list_24 = new List<int>();
             list_25 = new List<System.Drawing.Rectangle>();
             bitmap_1 = new Bitmap[94];
-            torpedoEffect2dTexture = new Texture2D[8];
-            beamEffect2dTexture = new Texture2D[9];
-            areaEffect2dTexture = new Texture2D[4];
-            hyperdenyEffect2dTexture = new Texture2D[1];
-            assaultEffect2dTexture = new Texture2D[1];
-            planetaryShieldEffect2dTexture = new Texture2D[2];
-            texture2D_8 = new Texture2D[20][];
-            texture2D_12 = new Texture2D[2];
-            texture2D_13 = new Texture2D[100];
-            texture2D_14 = new Texture2D[3];
-            texture2D_15 = new Texture2D[100];
-            texture2D_16 = new Texture2D[100];
-            texture2D_26 = new Texture2D[5];
-            texture2D_30 = new Texture2D[5];
-            list_26 = new List<Texture2D[]>();
-            list_27 = new List<Texture2D[]>();
+            _torpedoEffect2dTexture = new Texture2D[8];
+            _beamEffect2dTexture = new Texture2D[9];
+            _areaEffect2dTexture = new Texture2D[4];
+            _hyperdenyEffect2dTexture = new Texture2D[1];
+            _assaultEffect2dTexture = new Texture2D[1];
+            _planetaryShieldEffect2dTexture = new Texture2D[2];
+            _explosionEffectTextures = new Texture2D[20][];
+            _blackHole1EffectTexture = new Texture2D[2];
+            _blackHole2EffectTexture = new Texture2D[100];
+            _starDiscTexture = new Texture2D[3];
+            _starRayBTexture = new Texture2D[100];
+            _starRayCTexture = new Texture2D[100];
+            _plaguesTexture40 = new Texture2D[5];
+            _plaguesTexture22 = new Texture2D[5];
+            _hyperEnterTexture = new List<Texture2D[]>();
+            _hyperExitTexture = new List<Texture2D[]>();
             pen_0 = new Pen(System.Drawing.Color.FromArgb(20, 20, 20), 1f);
             pen_1 = new Pen(System.Drawing.Color.FromArgb(0, 0, 48), 1f);
             pen_2 = new Pen(System.Drawing.Color.FromArgb(170, 170, 170), 1f);
@@ -1486,21 +1500,21 @@ namespace DistantWorlds.Controls
             double_13 = 2.4;
             color_17 = System.Drawing.Color.FromArgb(96, 64, 255);
             int_10 = 40;
-            bool_9 = true;
-            list_30 = new List<Bitmap>();
-            list_31 = new List<Texture2D>();
-            object_0 = new object();
+            _drawStarFieldXNA = true;
+            _disposeHabitatImgList = new List<Bitmap>();
+            _disposeHabitatTextureList = new List<Texture2D>();
+            _lockObj = new Lock();
             _zoomFactor = 1.0;
             SpecialHighlightBuiltObjects = new BuiltObjectList();
-            bool_11 = true;
+            _drawXNA = true;
             serviceContainer_0 = new ServiceContainer();
         }
 
         public void DrawMainViewXna(int upsCounter)
         {
             DateTime now = DateTime.Now;
-            bool_11 = true;
-            if (bool_11 && !_isTexturesLoaded)
+            _drawXNA = true;
+            if (_drawXNA && !_isTexturesLoaded)
             {
                 ResetGraphicDeviceAndLoadTextures();
             }
@@ -1538,22 +1552,22 @@ namespace DistantWorlds.Controls
                 bool_7 = false;
                 if (main_0._Game != null && main_0._Game.ShowSystemNebulae && habitat != null && habitat.Category == HabitatCategoryType.Star && habitat.Type != HabitatType.BlackHole && habitat.Type != HabitatType.SuperNova && main_0._zoomFactor < 210.0)
                 {
-                    method_42(null, spriteBatch_0, (int)habitat.Xpos, (int)habitat.Ypos, habitat.SystemIndex);
+                    DrawNebulaeCloud(null, spriteBatch_0, (int)habitat.Xpos, (int)habitat.Ypos, habitat.SystemIndex);
                 }
                 if (main_0._zoomFactor > 70.0)
                 {
                     if (main_0.bool_24)
                     {
-                        method_132(null, spriteBatch_0, main_0.texture2D_5);
+                        DrawGalaxyBackDrop(null, spriteBatch_0, main_0._galaxyBackDropTexture2);
                     }
                     else
                     {
-                        method_132(null, spriteBatch_0, main_0.texture2D_3);
+                        DrawGalaxyBackDrop(null, spriteBatch_0, main_0._galaxyBackDropTexture1);
                     }
                 }
                 if (main_0._zoomFactor < 1000.0)
                 {
-                    method_76();
+                    DrawSystemZoom();
                 }
                 if (main_0._zoomFactor > BaconMain.minZoomLevelForWeaponsCircles)
                 {
@@ -1566,7 +1580,7 @@ namespace DistantWorlds.Controls
                     {
                         num = 255;
                     }
-                    method_250(spriteBatch_0, spriteBatch_1, main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor, num);
+                    DrawSystems(spriteBatch_0, spriteBatch_1, main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor, num);
                 }
                 if (bool_0)
                 {
@@ -1584,20 +1598,20 @@ namespace DistantWorlds.Controls
                         }
                         if (main_0.itemListCollectionPanel_0.NeedsRefresh || now.Subtract(main_0.itemListCollectionPanel_0.LastRefresh).TotalSeconds > 0.5)
                         {
-                            Texture2D texture2D_ = texture2D_58;
+                            Texture2D texture2D_ = _itemListCollectionPanelTexture;
                             Bitmap bitmap = main_0.itemListCollectionPanel_0.DrawPanelToImage();
                             if (bitmap != null && bitmap.PixelFormat != 0)
                             {
-                                texture2D_58 = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, bitmap);
-                                method_21(bitmap);
-                                method_22(texture2D_);
+                                _itemListCollectionPanelTexture = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, bitmap);
+                                FillDisposeImgList(bitmap);
+                                FillDisposeTextureList(texture2D_);
                             }
                             main_0.itemListCollectionPanel_0.LastRefresh = now;
                             main_0.itemListCollectionPanel_0.NeedsRefresh = false;
                         }
-                        if (texture2D_58 != null && !texture2D_58.IsDisposed)
+                        if (_itemListCollectionPanelTexture != null && !_itemListCollectionPanelTexture.IsDisposed)
                         {
-                            XnaDrawingHelper.DrawTexture(spriteBatch_0, texture2D_58, main_0.itemListCollectionPanel_0.AreaMaximum.X, main_0.itemListCollectionPanel_0.AreaMaximum.Y, 0f, 1f);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_0, _itemListCollectionPanelTexture, main_0.itemListCollectionPanel_0.AreaMaximum.X, main_0.itemListCollectionPanel_0.AreaMaximum.Y, 0f, 1f);
                         }
                     }
                     if (!main_0.selectionMenu.Visible && !main_0.actionMenu.Visible && !main_0.bool_9)
@@ -1606,14 +1620,14 @@ namespace DistantWorlds.Controls
                         {
                             if (now.Subtract(main_0.hoverPanel_0.LastRefresh).TotalSeconds > 0.5)
                             {
-                                Texture2D texture2D_2 = texture2D_59;
+                                Texture2D texture2D_2 = _hoverPanelTexture;
                                 Bitmap bitmap2 = main_0.hoverPanel_0.DrawHoverInfoToImage(main_0.rectangle_0.Width, main_0.rectangle_0.Height);
-                                texture2D_59 = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, bitmap2);
+                                _hoverPanelTexture = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, bitmap2);
                                 main_0.hoverPanel_0.LastRefresh = now;
-                                method_21(bitmap2);
-                                method_22(texture2D_2);
+                                FillDisposeImgList(bitmap2);
+                                FillDisposeTextureList(texture2D_2);
                             }
-                            XnaDrawingHelper.DrawTexture(spriteBatch_0, texture2D_59, main_0.rectangle_0, 0f);
+                            XnaDrawingHelper.DrawTexture(spriteBatch_0, _hoverPanelTexture, main_0.rectangle_0, 0f);
                         }
                         if (!string.IsNullOrEmpty(main_0.string_17))
                         {
@@ -1633,13 +1647,13 @@ namespace DistantWorlds.Controls
                     {
                         if (main_0.diplomaticMessageQueue_0.NeedsRefresh || now.Subtract(main_0.diplomaticMessageQueue_0.LastRefresh).TotalSeconds > 0.5)
                         {
-                            Texture2D texture2D_3 = texture2D_60;
+                            Texture2D texture2D_3 = _diplomaticMessageQueueTexture;
                             main_0.diplomaticMessageQueue_0.DrawMessagesToImage();
-                            texture2D_60 = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, main_0.diplomaticMessageQueue_0.PanelImage);
-                            method_22(texture2D_3);
+                            _diplomaticMessageQueueTexture = XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, main_0.diplomaticMessageQueue_0.PanelImage);
+                            FillDisposeTextureList(texture2D_3);
                         }
                         System.Drawing.Rectangle destination = new System.Drawing.Rectangle(main_0.diplomaticMessageQueue_0.Area.X, main_0.diplomaticMessageQueue_0.Area.Y, main_0.diplomaticMessageQueue_0.Area.Width, main_0.diplomaticMessageQueue_0.Area.Height + 3);
-                        XnaDrawingHelper.DrawTexture(spriteBatch_0, texture2D_60, destination, 0f);
+                        XnaDrawingHelper.DrawTexture(spriteBatch_0, _diplomaticMessageQueueTexture, destination, 0f);
                     }
                     if (galaxy_0.TimeState == GalaxyTimeState.Paused && !main_0.pnlGameEditor.Visible && !bool_8)
                     {
@@ -1655,7 +1669,7 @@ namespace DistantWorlds.Controls
                         Vector2 vector4 = spriteFont_4.MeasureString(main_0.string_20);
                         XnaDrawingHelper.DrawStringDropShadow(point: new System.Drawing.Point((base.Width - (int)vector4.X) / 2, UiScale.S(260)), spriteBatch: spriteBatch_0, text: main_0.string_20, font: spriteFont_4, foreColor: solidBrush_1.Color);
                     }
-                    method_18(spriteBatch_0);
+                    DrawMoney(spriteBatch_0);
                     DrawUPS(spriteBatch_0, upsCounter);
                     method_32(spriteBatch_0);
                 }
@@ -1672,145 +1686,145 @@ namespace DistantWorlds.Controls
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            if (bool_11)
+            if (_drawXNA)
             {
                 return;
             }
-            method_23();
-            method_1();
-            if (bool_0 && galaxy_0 != null)
-            {
-                Habitat habitat = null;
-                if (main_0.int_28 >= 0)
-                {
-                    habitat = galaxy_0.Habitats[main_0.int_28];
-                }
-                else if (habitat == null)
-                {
-                    habitat = galaxy_0.FastFindNearestSystem(main_0.int_13, main_0.int_14);
-                }
-                e.Graphics.SetClip(base.ClientRectangle, CombineMode.Replace);
-                method_244(main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor);
-                bool_7 = false;
-                if (main_0._Game != null && main_0._Game.ShowSystemNebulae && habitat != null && habitat.Category == HabitatCategoryType.Star && habitat.Type != HabitatType.BlackHole && habitat.Type != HabitatType.SuperNova && main_0._zoomFactor < 210.0)
-                {
-                    method_42(e.Graphics, null, (int)habitat.Xpos, (int)habitat.Ypos, habitat.SystemIndex);
-                }
-                if (main_0._zoomFactor > 70.0)
-                {
-                    method_132(e.Graphics, null, null);
-                }
-                if (main_0._zoomFactor < 1000.0)
-                {
-                    method_74(e.Graphics);
-                }
-                if (main_0._zoomFactor > 5.0)
-                {
-                    int num = (int)((main_0._zoomFactor - 70.0) * 1.2);
-                    if (num < 0)
-                    {
-                        num = 0;
-                    }
-                    if (num > 255)
-                    {
-                        num = 255;
-                    }
-                    method_248(main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor, e.Graphics, num);
-                }
-                if (bool_0)
-                {
-                    if (main_0.diplomaticMessageQueue_0 != null)
-                    {
-                        main_0.diplomaticMessageQueue_0.DrawMessages(e.Graphics);
-                    }
-                    if (main_0.itemListCollectionPanel_0 != null)
-                    {
-                        if (bool_5)
-                        {
-                            using Pen pen = new Pen(color_2, 4f);
-                            int num2 = main_0.itemListCollectionPanel_0.SelectionButtonHeight * main_0.itemListCollectionPanel_0.Panels.Count;
-                            System.Drawing.Rectangle rect = new System.Drawing.Rectangle(main_0.itemListCollectionPanel_0.AreaMaximum.X - 2, main_0.itemListCollectionPanel_0.AreaMaximum.Y + (main_0.itemListCollectionPanel_0.AreaMaximum.Height - num2) / 2 - 2, main_0.itemListCollectionPanel_0.SelectionButtonWidth + 4, num2 + 4);
-                            if (main_0.itemListCollectionPanel_0.ActivePanel != null)
-                            {
-                                rect = main_0.itemListCollectionPanel_0.ActivePanelArea;
-                            }
-                            e.Graphics.DrawRectangle(pen, rect);
-                        }
-                        main_0.itemListCollectionPanel_0.DrawPanel(e.Graphics);
-                    }
-                    if (!main_0.selectionMenu.Visible && !main_0.actionMenu.Visible && !main_0.bool_9)
-                    {
-                        if (!main_0.bool_10)
-                        {
-                            main_0.hoverPanel_0.DrawHoverInfo(e.Graphics, main_0.rectangle_0);
-                        }
-                        if (!string.IsNullOrEmpty(main_0.string_17))
-                        {
-                            System.Drawing.Point point = new System.Drawing.Point(point_2.X + 1, point_2.Y + 1);
-                            e.Graphics.DrawString(main_0.string_17, main_0.font_6, solidBrush_2, point);
-                            e.Graphics.DrawString(main_0.string_17, main_0.font_6, solidBrush_1, point_2);
-                        }
-                        if (!string.IsNullOrEmpty(main_0.string_18))
-                        {
-                            System.Drawing.Point point2 = new System.Drawing.Point(point_3.X + 1, point_3.Y + 1);
-                            e.Graphics.DrawString(main_0.string_18, main_0.font_6, solidBrush_2, point2);
-                            e.Graphics.DrawString(main_0.string_18, main_0.font_6, solidBrush_1, point_3);
-                        }
-                        if (!string.IsNullOrEmpty(main_0.string_19))
-                        {
-                            using StringFormat format = StringFormat.GenericTypographic;
-                            SizeF sizeF = e.Graphics.MeasureString(main_0.string_19, main_0.font_6, 600, format);
-                            System.Drawing.Point point3 = new System.Drawing.Point(point_4.X - (int)(sizeF.Width / 2f), point_4.Y);
-                            System.Drawing.Point point4 = new System.Drawing.Point(point3.X + 1, point3.Y + 1);
-                            e.Graphics.DrawString(main_0.string_19, main_0.font_6, solidBrush_2, point4);
-                            e.Graphics.DrawString(main_0.string_19, main_0.font_6, solidBrush_1, point3);
-                        }
-                    }
-                    if (galaxy_0.TimeState == GalaxyTimeState.Paused && !main_0.pnlGameEditor.Visible && !bool_8)
-                    {
-                        using StringFormat format = StringFormat.GenericTypographic;
-                        e.Graphics.TextRenderingHint = TextRenderingHint.AntiAlias;
-                        string s = TextResolver.GetText("Game Paused");
-                        SizeF sizeF2 = e.Graphics.MeasureString(s, main_0.font_1, 600, format);
-                        System.Drawing.Point point5 = new System.Drawing.Point((base.Width - (int)sizeF2.Width) / 2, 205);
-                        System.Drawing.Point point6 = new System.Drawing.Point(point5.X + 1, point5.Y + 1);
-                        e.Graphics.DrawString(s, main_0.font_1, solidBrush_2, point6);
-                        e.Graphics.DrawString(s, main_0.font_1, solidBrush_1, point5);
-                        string s2 = "(" + TextResolver.GetText("Press Spacebar or Pause key to resume") + ")";
-                        SizeF sizeF3 = e.Graphics.MeasureString(s2, main_0.font_6, 600, format);
-                        System.Drawing.Point point7 = new System.Drawing.Point((base.Width - (int)sizeF3.Width) / 2, 230);
-                        System.Drawing.Point point8 = new System.Drawing.Point(point7.X + 1, point7.Y + 1);
-                        e.Graphics.DrawString(s2, main_0.font_6, solidBrush_2, point8);
-                        e.Graphics.DrawString(s2, main_0.font_6, solidBrush_1, point7);
-                        e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-                    }
-                    if (!string.IsNullOrEmpty(main_0.string_20))
-                    {
-                        using StringFormat format = StringFormat.GenericTypographic;
-                        e.Graphics.TextRenderingHint = TextRenderingHint.AntiAlias;
-                        SizeF sizeF4 = e.Graphics.MeasureString(main_0.string_20, main_0.font_1, 600, format);
-                        System.Drawing.Point point9 = new System.Drawing.Point((base.Width - (int)sizeF4.Width) / 2, 260);
-                        System.Drawing.Point point10 = new System.Drawing.Point(point9.X + 1, point9.Y + 1);
-                        e.Graphics.DrawString(main_0.string_20, main_0.font_1, solidBrush_2, point10);
-                        e.Graphics.DrawString(main_0.string_20, main_0.font_1, solidBrush_1, point9);
-                        e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-                    }
-                }
-                switch (main_0.ZoomStatus)
-                {
-                    case ZoomStatus.Zooming:
-                        main_0.ZoomStatus = ZoomStatus.Stabilizing;
-                        break;
-                    case ZoomStatus.Stabilizing:
-                        main_0.ZoomStatus = ZoomStatus.Stable;
-                        main_0.method_5();
-                        bool_0 = true;
-                        break;
-                }
-            }
-            method_19(e.Graphics);
-            method_31(e.Graphics);
-            method_20();
+            // method_23();
+            // method_1();
+            // if (bool_0 && galaxy_0 != null)
+            // {
+            //     Habitat habitat = null;
+            //     if (main_0.int_28 >= 0)
+            //     {
+            //         habitat = galaxy_0.Habitats[main_0.int_28];
+            //     }
+            //     else if (habitat == null)
+            //     {
+            //         habitat = galaxy_0.FastFindNearestSystem(main_0.int_13, main_0.int_14);
+            //     }
+            //     e.Graphics.SetClip(base.ClientRectangle, CombineMode.Replace);
+            //     method_244(main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor);
+            //     bool_7 = false;
+            //     if (main_0._Game != null && main_0._Game.ShowSystemNebulae && habitat != null && habitat.Category == HabitatCategoryType.Star && habitat.Type != HabitatType.BlackHole && habitat.Type != HabitatType.SuperNova && main_0._zoomFactor < 210.0)
+            //     {
+            //         method_42(e.Graphics, null, (int)habitat.Xpos, (int)habitat.Ypos, habitat.SystemIndex);
+            //     }
+            //     if (main_0._zoomFactor > 70.0)
+            //     {
+            //         method_132(e.Graphics, null, null);
+            //     }
+            //     if (main_0._zoomFactor < 1000.0)
+            //     {
+            //         method_74(e.Graphics);
+            //     }
+            //     if (main_0._zoomFactor > 5.0)
+            //     {
+            //         int num = (int)((main_0._zoomFactor - 70.0) * 1.2);
+            //         if (num < 0)
+            //         {
+            //             num = 0;
+            //         }
+            //         if (num > 255)
+            //         {
+            //             num = 255;
+            //         }
+            //         method_248(main_0.int_13, main_0.int_14, base.Width, base.Height, main_0._zoomFactor, e.Graphics, num);
+            //     }
+            //     if (bool_0)
+            //     {
+            //         if (main_0.diplomaticMessageQueue_0 != null)
+            //         {
+            //             main_0.diplomaticMessageQueue_0.DrawMessages(e.Graphics);
+            //         }
+            //         if (main_0.itemListCollectionPanel_0 != null)
+            //         {
+            //             if (bool_5)
+            //             {
+            //                 using Pen pen = new Pen(color_2, 4f);
+            //                 int num2 = main_0.itemListCollectionPanel_0.SelectionButtonHeight * main_0.itemListCollectionPanel_0.Panels.Count;
+            //                 System.Drawing.Rectangle rect = new System.Drawing.Rectangle(main_0.itemListCollectionPanel_0.AreaMaximum.X - 2, main_0.itemListCollectionPanel_0.AreaMaximum.Y + (main_0.itemListCollectionPanel_0.AreaMaximum.Height - num2) / 2 - 2, main_0.itemListCollectionPanel_0.SelectionButtonWidth + 4, num2 + 4);
+            //                 if (main_0.itemListCollectionPanel_0.ActivePanel != null)
+            //                 {
+            //                     rect = main_0.itemListCollectionPanel_0.ActivePanelArea;
+            //                 }
+            //                 e.Graphics.DrawRectangle(pen, rect);
+            //             }
+            //             main_0.itemListCollectionPanel_0.DrawPanel(e.Graphics);
+            //         }
+            //         if (!main_0.selectionMenu.Visible && !main_0.actionMenu.Visible && !main_0.bool_9)
+            //         {
+            //             if (!main_0.bool_10)
+            //             {
+            //                 main_0.hoverPanel_0.DrawHoverInfo(e.Graphics, main_0.rectangle_0);
+            //             }
+            //             if (!string.IsNullOrEmpty(main_0.string_17))
+            //             {
+            //                 System.Drawing.Point point = new System.Drawing.Point(point_2.X + 1, point_2.Y + 1);
+            //                 e.Graphics.DrawString(main_0.string_17, main_0.font_6, solidBrush_2, point);
+            //                 e.Graphics.DrawString(main_0.string_17, main_0.font_6, solidBrush_1, point_2);
+            //             }
+            //             if (!string.IsNullOrEmpty(main_0.string_18))
+            //             {
+            //                 System.Drawing.Point point2 = new System.Drawing.Point(point_3.X + 1, point_3.Y + 1);
+            //                 e.Graphics.DrawString(main_0.string_18, main_0.font_6, solidBrush_2, point2);
+            //                 e.Graphics.DrawString(main_0.string_18, main_0.font_6, solidBrush_1, point_3);
+            //             }
+            //             if (!string.IsNullOrEmpty(main_0.string_19))
+            //             {
+            //                 using StringFormat format = StringFormat.GenericTypographic;
+            //                 SizeF sizeF = e.Graphics.MeasureString(main_0.string_19, main_0.font_6, 600, format);
+            //                 System.Drawing.Point point3 = new System.Drawing.Point(point_4.X - (int)(sizeF.Width / 2f), point_4.Y);
+            //                 System.Drawing.Point point4 = new System.Drawing.Point(point3.X + 1, point3.Y + 1);
+            //                 e.Graphics.DrawString(main_0.string_19, main_0.font_6, solidBrush_2, point4);
+            //                 e.Graphics.DrawString(main_0.string_19, main_0.font_6, solidBrush_1, point3);
+            //             }
+            //         }
+            //         if (galaxy_0.TimeState == GalaxyTimeState.Paused && !main_0.pnlGameEditor.Visible && !bool_8)
+            //         {
+            //             using StringFormat format = StringFormat.GenericTypographic;
+            //             e.Graphics.TextRenderingHint = TextRenderingHint.AntiAlias;
+            //             string s = TextResolver.GetText("Game Paused");
+            //             SizeF sizeF2 = e.Graphics.MeasureString(s, main_0.font_1, 600, format);
+            //             System.Drawing.Point point5 = new System.Drawing.Point((base.Width - (int)sizeF2.Width) / 2, 205);
+            //             System.Drawing.Point point6 = new System.Drawing.Point(point5.X + 1, point5.Y + 1);
+            //             e.Graphics.DrawString(s, main_0.font_1, solidBrush_2, point6);
+            //             e.Graphics.DrawString(s, main_0.font_1, solidBrush_1, point5);
+            //             string s2 = "(" + TextResolver.GetText("Press Spacebar or Pause key to resume") + ")";
+            //             SizeF sizeF3 = e.Graphics.MeasureString(s2, main_0.font_6, 600, format);
+            //             System.Drawing.Point point7 = new System.Drawing.Point((base.Width - (int)sizeF3.Width) / 2, 230);
+            //             System.Drawing.Point point8 = new System.Drawing.Point(point7.X + 1, point7.Y + 1);
+            //             e.Graphics.DrawString(s2, main_0.font_6, solidBrush_2, point8);
+            //             e.Graphics.DrawString(s2, main_0.font_6, solidBrush_1, point7);
+            //             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            //         }
+            //         if (!string.IsNullOrEmpty(main_0.string_20))
+            //         {
+            //             using StringFormat format = StringFormat.GenericTypographic;
+            //             e.Graphics.TextRenderingHint = TextRenderingHint.AntiAlias;
+            //             SizeF sizeF4 = e.Graphics.MeasureString(main_0.string_20, main_0.font_1, 600, format);
+            //             System.Drawing.Point point9 = new System.Drawing.Point((base.Width - (int)sizeF4.Width) / 2, 260);
+            //             System.Drawing.Point point10 = new System.Drawing.Point(point9.X + 1, point9.Y + 1);
+            //             e.Graphics.DrawString(main_0.string_20, main_0.font_1, solidBrush_2, point10);
+            //             e.Graphics.DrawString(main_0.string_20, main_0.font_1, solidBrush_1, point9);
+            //             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            //         }
+            //     }
+            //     switch (main_0.ZoomStatus)
+            //     {
+            //         case ZoomStatus.Zooming:
+            //             main_0.ZoomStatus = ZoomStatus.Stabilizing;
+            //             break;
+            //         case ZoomStatus.Stabilizing:
+            //             main_0.ZoomStatus = ZoomStatus.Stable;
+            //             main_0.method_5();
+            //             bool_0 = true;
+            //             break;
+            //     }
+            // }
+            // method_19(e.Graphics);
+            // method_31(e.Graphics);
+            // method_20();
         }
 
         private System.Drawing.Color method_28(DateTime dateTime_5)
@@ -1945,11 +1959,11 @@ namespace DistantWorlds.Controls
                 {
                     continue;
                 }
+                FillDisposeImgList(list_22[i]);
                 for (int j = 0; j < list_22[i].Length; j++)
                 {
                     if (list_22[i][j] != null)
                     {
-                        method_21(list_22[i][j]);
                         list_22[i][j] = null;
                     }
                 }
@@ -1961,11 +1975,11 @@ namespace DistantWorlds.Controls
                 {
                     continue;
                 }
+                FillDisposeImgList(list_23[k]);
                 for (int l = 0; l < list_23[k].Length; l++)
                 {
                     if (list_23[k][l] != null)
                     {
-                        method_21(list_23[k][l]);
                         list_23[k][l] = null;
                     }
                 }
@@ -1976,98 +1990,108 @@ namespace DistantWorlds.Controls
 
         public void ClearPreprocessedBuiltObjectImages()
         {
-            for (int i = 0; i < list_9.Count; i++)
+            if (_builtObjectImagesToDispose.Count > 0)
+            { FillDisposeImgList(_builtObjectImagesToDispose); }
+            for (int i = 0; i < _builtObjectImagesToDispose.Count; i++)
             {
-                if (list_9[i] != null)
+                if (_builtObjectImagesToDispose[i] != null)
                 {
-                    method_21(list_9[i]);
-                    list_9[i] = null;
+                    _builtObjectImagesToDispose[i] = null;
                 }
             }
-            list_9.Clear();
+            _builtObjectImagesToDispose.Clear();
+            if (list_10.Count > 0)
+            { FillDisposeImgList(list_10); }
             for (int j = 0; j < list_10.Count; j++)
             {
                 if (list_10[j] != null)
                 {
-                    method_21(list_10[j]);
                     list_10[j] = null;
                 }
             }
             list_10.Clear();
+            if (list_11.Count > 0)
+            { FillDisposeTextureList(list_11); }
             for (int k = 0; k < list_11.Count; k++)
             {
                 if (list_11[k] != null)
                 {
-                    method_22(list_11[k]);
                     list_11[k] = null;
                 }
             }
             list_11.Clear();
+            if (list_12.Count > 0)
+            { FillDisposeImgList(list_12); }
             for (int l = 0; l < list_12.Count; l++)
             {
                 if (list_12[l] != null)
                 {
-                    method_21(list_12[l]);
                     list_12[l] = null;
                 }
             }
             list_12.Clear();
-            for (int m = 0; m < list_13.Count; m++)
+            if (_engineEgineExhaustTextures.Count > 0)
+            { FillDisposeTextureList(_engineEgineExhaustTextures); }
+            for (int m = 0; m < _engineEgineExhaustTextures.Count; m++)
             {
-                if (list_13[m] != null)
+                if (_engineEgineExhaustTextures[m] != null)
                 {
-                    method_22(list_13[m]);
-                    list_13[m] = null;
+                    _engineEgineExhaustTextures[m] = null;
                 }
             }
-            list_13.Clear();
+            _engineEgineExhaustTextures.Clear();
             list_14.Clear();
             list_15.Clear();
         }
 
         public void ClearPreprocessedFighterImages()
         {
+            if (list_16.Count > 0)
+            { FillDisposeImgList(list_16); }
             for (int i = 0; i < list_16.Count; i++)
             {
                 if (list_16[i] != null)
                 {
-                    method_21(list_16[i]);
                     list_16[i] = null;
                 }
             }
             list_16.Clear();
+            if (list_17.Count > 0)
+            { FillDisposeImgList(list_17); }
             for (int j = 0; j < list_17.Count; j++)
             {
                 if (list_17[j] != null)
                 {
-                    method_21(list_17[j]);
                     list_17[j] = null;
                 }
             }
             list_17.Clear();
+            if (list_18.Count > 0)
+            { FillDisposeTextureList(list_18); }
             for (int k = 0; k < list_18.Count; k++)
             {
                 if (list_18[k] != null)
                 {
-                    method_22(list_18[k]);
                     list_18[k] = null;
                 }
             }
             list_18.Clear();
+            if (list_19.Count > 0)
+            { FillDisposeImgList(list_19); }
             for (int l = 0; l < list_19.Count; l++)
             {
                 if (list_19[l] != null)
                 {
-                    method_21(list_19[l]);
                     list_19[l] = null;
                 }
             }
             list_19.Clear();
+            if (list_20.Count > 0)
+            { FillDisposeTextureList(list_20); }
             for (int m = 0; m < list_20.Count; m++)
             {
                 if (list_20[m] != null)
                 {
-                    method_22(list_20[m]);
                     list_20[m] = null;
                 }
             }
@@ -2077,69 +2101,74 @@ namespace DistantWorlds.Controls
 
         public void ClearNebulaeImages()
         {
-            if (cloudImagesList != null)
+            if (_nebulaeCloudImgList2 != null)
             {
-                for (int i = 0; i < cloudImagesList.Count; i++)
+                if (_nebulaeCloudImgList2.Count > 0)
+                { FillDisposeImgList(_nebulaeCloudImgList2); }
+                for (int i = 0; i < _nebulaeCloudImgList2.Count; i++)
                 {
-                    if (cloudImagesList[i] != null)
+                    if (_nebulaeCloudImgList2[i] != null)
                     {
-                        method_21(cloudImagesList[i]);
-                        cloudImagesList[i] = null;
+                        _nebulaeCloudImgList2[i] = null;
                     }
                 }
-                cloudImagesList.Clear();
-                cloudImagesList = null;
+                _nebulaeCloudImgList2.Clear();
+                _nebulaeCloudImgList2 = null;
             }
-            if (list_33 == null)
+            if (_nebulaeCloudTextureList == null)
             {
                 return;
             }
-            for (int j = 0; j < list_33.Count; j++)
+            if (_nebulaeCloudTextureList.Count > 0)
+            { FillDisposeTextureList(_nebulaeCloudTextureList); }
+            for (int j = 0; j < _nebulaeCloudTextureList.Count; j++)
             {
-                if (list_33[j] != null)
+                if (_nebulaeCloudTextureList[j] != null)
                 {
-                    method_22(list_33[j]);
-                    list_33[j] = null;
+                    _nebulaeCloudTextureList[j] = null;
                 }
             }
-            list_33.Clear();
-            list_33 = null;
+            _nebulaeCloudTextureList.Clear();
+            _nebulaeCloudTextureList = null;
         }
 
         public void ClearNebulaeImagesScaled()
         {
-            if (list_34 == null)
+            if (_nebulaeCloudImgList1 == null)
             {
                 return;
             }
-            for (int i = 0; i < list_34.Count; i++)
+            if (_nebulaeCloudImgList1.Count > 0)
+            { FillDisposeImgList(_nebulaeCloudImgList1); }
+            for (int i = 0; i < _nebulaeCloudImgList1.Count; i++)
             {
-                if (list_34[i] != null)
+                if (_nebulaeCloudImgList1[i] != null)
                 {
-                    method_21(list_34[i]);
-                    list_34[i] = null;
+                    _nebulaeCloudImgList1[i] = null;
                 }
             }
-            list_34.Clear();
-            list_34 = null;
+            _nebulaeCloudImgList1.Clear();
+            _nebulaeCloudImgList1 = null;
         }
 
         public void ClearPrecachedColonyBars()
         {
+            if (list_1.Count > 0)
+            { FillDisposeImgList(list_1); }
             for (int i = 0; i < list_1.Count; i++)
             {
                 if (list_1[i] != null)
                 {
-                    method_21(list_1[i]);
                     list_1[i] = null;
                 }
             }
             list_1.Clear();
+            if (list_2.Count > 0)
+            { FillDisposeTextureList(list_2); }
             for (int j = 0; j < list_2.Count; j++)
             {
                 if (list_2[j] != null)
                 {
-                    method_22(list_2[j]);
                     list_2[j] = null;
                 }
             }
@@ -2161,27 +2190,30 @@ namespace DistantWorlds.Controls
                 PrepareGalaxyBackdrop();
             }
             ClearBackdropImages();
-            for (int i = 0; i < list_5.Count; i++)
+            if (_habitatImg.Count > 0)
+            { FillDisposeImgList(_habitatImg); }
+            for (int i = 0; i < _habitatImg.Count; i++)
             {
-                if (list_5[i] != null)
+                if (_habitatImg[i] != null)
                 {
-                    method_21(list_5[i]);
-                    list_5[i] = null;
+                    _habitatImg[i] = null;
                 }
             }
-            for (int j = 0; j < list_6.Count; j++)
+            if (_habitatTextures.Count > 0)
+            { FillDisposeTextureList(_habitatTextures); }
+            for (int j = 0; j < _habitatTextures.Count; j++)
             {
-                if (list_6[j] != null)
+                if (_habitatTextures[j] != null)
                 {
-                    method_22(list_6[j]);
-                    list_6[j] = null;
+                    _habitatTextures[j] = null;
                 }
             }
+            if (list_8.Count > 0)
+            { FillDisposeImgList(list_8); }
             for (int k = 0; k < list_8.Count; k++)
             {
                 if (list_8[k] != null)
                 {
-                    method_21(list_8[k]);
                     list_8[k] = null;
                 }
             }
@@ -2253,7 +2285,7 @@ namespace DistantWorlds.Controls
             graphics_0.ReleaseHdc((IntPtr)num);
         }
 
-        private Bitmap method_39(Bitmap bitmap_7, int int_11, int int_12)
+        private Bitmap CreateNebulaeCloudImgList1(Bitmap bitmap_7, int int_11, int int_12)
         {
             try
             {
@@ -2302,17 +2334,17 @@ namespace DistantWorlds.Controls
             }
             nebulaCloudGenerator_0.GenerateNebulaBackdrop(seed, out var cloudImages, out var cloudPositions, double_2, useLowQuality);
             ClearNebulaeImages();
-            if (bool_11 && _isTexturesLoaded)
+            if (_drawXNA && _isTexturesLoaded)
             {
-                list_33 = XnaDrawingHelper.ConvertBitmapsToTextures(GraphicsDevice, cloudImages, useAlternateBuffer: true);
+                _nebulaeCloudTextureList = XnaDrawingHelper.ConvertBitmapsToTextures(GraphicsDevice, cloudImages, useAlternateBuffer: true);
             }
-            cloudImagesList = cloudImages;
+            _nebulaeCloudImgList2 = cloudImages;
             cloudPositionsList = cloudPositions;
             ClearNebulaeImagesScaled();
             bool_10 = false;
         }
 
-        private void method_42(Graphics graphics_0, SpriteBatch spriteBatch_2, int int_11, int int_12, int int_13)
+        private void DrawNebulaeCloud(Graphics graphics_0, SpriteBatch spriteBatch_2, int int_11, int int_12, int int_13)
         {
             int num = 25;
             double num2 = 1.0 + (main_0._zoomFactor - 1.0) / 50.0;
@@ -2321,7 +2353,7 @@ namespace DistantWorlds.Controls
                 num2 = 1.0;
             }
             num2 = Math.Max(1.0, Math.Min(num2, 5.0));
-            if (cloudImagesList == null && !bool_10)
+            if (_nebulaeCloudImgList2 == null && !bool_10)
             {
                 bool_10 = true;
                 method_40(int_13);
@@ -2330,48 +2362,48 @@ namespace DistantWorlds.Controls
             {
                 return;
             }
-            if (!bool_11 && list_34 == null && cloudImagesList != null)
+            if (!_drawXNA && _nebulaeCloudImgList1 == null && _nebulaeCloudImgList2 != null)
             {
                 ClearNebulaeImagesScaled();
-                list_34 = new List<Bitmap>();
-                for (int i = 0; i < cloudImagesList.Count; i++)
+                _nebulaeCloudImgList1 = new List<Bitmap>();
+                for (int i = 0; i < _nebulaeCloudImgList2.Count; i++)
                 {
-                    int int_14 = (int)((double)cloudImagesList[i].Width / (num2 / double_2));
-                    int int_15 = (int)((double)cloudImagesList[i].Height / (num2 / double_2));
-                    list_34.Add(method_39(cloudImagesList[i], int_14, int_15));
+                    int int_14 = (int)((double)_nebulaeCloudImgList2[i].Width / (num2 / double_2));
+                    int int_15 = (int)((double)_nebulaeCloudImgList2[i].Height / (num2 / double_2));
+                    _nebulaeCloudImgList1.Add(CreateNebulaeCloudImgList1(_nebulaeCloudImgList2[i], int_14, int_15));
                 }
             }
-            if ((list_34 == null && !bool_11) || cloudImagesList == null || cloudPositionsList == null)
+            if ((_nebulaeCloudImgList1 == null && !_drawXNA) || _nebulaeCloudImgList2 == null || cloudPositionsList == null)
             {
                 return;
             }
-            int count = cloudImagesList.Count;
+            int count = _nebulaeCloudImgList2.Count;
             for (int j = 0; j < count; j++)
             {
-                if (cloudImagesList == null || cloudImagesList.Count <= j)
+                if (_nebulaeCloudImgList2 == null || _nebulaeCloudImgList2.Count <= j)
                 {
                     continue;
                 }
-                int int_16 = (int)((double)(int_11 - main_0.int_13) / (double)num + (double)(cloudPositionsList[j].X - (int)((double)cloudImagesList[j].Width / 2.0 * double_2)));
-                int int_17 = (int)((double)(int_12 - main_0.int_14) / (double)num + (double)(cloudPositionsList[j].Y - (int)((double)cloudImagesList[j].Width / 2.0 * double_2)));
-                System.Drawing.Rectangle rectangle = method_33(int_16, int_17, (int)((double)cloudImagesList[j].Width * double_2), (int)((double)cloudImagesList[j].Height * double_2), num2);
+                int int_16 = (int)((double)(int_11 - main_0.int_13) / (double)num + (double)(cloudPositionsList[j].X - (int)((double)_nebulaeCloudImgList2[j].Width / 2.0 * double_2)));
+                int int_17 = (int)((double)(int_12 - main_0.int_14) / (double)num + (double)(cloudPositionsList[j].Y - (int)((double)_nebulaeCloudImgList2[j].Width / 2.0 * double_2)));
+                System.Drawing.Rectangle rectangle = method_33(int_16, int_17, (int)((double)_nebulaeCloudImgList2[j].Width * double_2), (int)((double)_nebulaeCloudImgList2[j].Height * double_2), num2);
                 if (!rectangle.IntersectsWith(base.ClientRectangle))
                 {
                     continue;
                 }
                 bool_7 = true;
-                if (bool_11)
+                if (_drawXNA)
                 {
-                    if (_isTexturesLoaded && spriteBatch_2 != null && list_33 != null && list_33.Count > j && list_33[j] != null && !list_33[j].IsDisposed)
+                    if (_isTexturesLoaded && spriteBatch_2 != null && _nebulaeCloudTextureList != null && _nebulaeCloudTextureList.Count > j && _nebulaeCloudTextureList[j] != null && !_nebulaeCloudTextureList[j].IsDisposed)
                     {
-                        XnaDrawingHelper.DrawTexture(spriteBatch_2, list_33[j], rectangle, 0f);
+                        XnaDrawingHelper.DrawTexture(spriteBatch_2, _nebulaeCloudTextureList[j], rectangle, 0f);
                     }
                 }
                 else
                 {
                     method_175(graphics_0);
-                    new System.Drawing.Rectangle(0, 0, list_34[j].Width, list_34[j].Height);
-                    graphics_0.DrawImageUnscaledAndClipped(list_34[j], rectangle);
+                    new System.Drawing.Rectangle(0, 0, _nebulaeCloudImgList1[j].Width, _nebulaeCloudImgList1[j].Height);
+                    graphics_0.DrawImageUnscaledAndClipped(_nebulaeCloudImgList1[j], rectangle);
                     method_177(graphics_0);
                 }
             }
@@ -2415,9 +2447,9 @@ namespace DistantWorlds.Controls
             return Math.Max(0f, Math.Min(1f, 1f / (float)Math.Sqrt(Math.Sqrt(main_0._zoomFactor))));
         }
 
-        private void method_46()
+        private void DisposeBrushInXNA()
         {
-            if (bool_9)
+            if (_drawStarFieldXNA)
             {
                 solidBrush_6?.Dispose();
                 solidBrush_7?.Dispose();
@@ -3004,35 +3036,36 @@ namespace DistantWorlds.Controls
             int num = int_11 + main_0.int_28;
             if (galaxy_0.Habitats.Count > num && galaxy_0.Habitats[num].Category == HabitatCategoryType.GasCloud)
             {
-                return bitmap_2;
+                return _nebulaeCloudImage;
             }
-            if (int_11 >= 0 && int_11 < list_5.Count)
+            if (int_11 >= 0 && int_11 < _habitatImg.Count)
             {
-                return GetBitmapAtIndexSafely(list_5, int_11);
+                return GetBitmapAtIndexSafely(_habitatImg, int_11);
             }
             return null;
         }
 
-        internal Texture2D method_58(int int_11)
+        internal int GetTextureHeight(int int_11)
         {
             int num = int_11 + main_0.int_28;
-            if (galaxy_0.Habitats.Count > num && galaxy_0.Habitats[num].Category == HabitatCategoryType.GasCloud && bitmap_2 != null && bitmap_2.PixelFormat != 0)
+            if (galaxy_0.Habitats.Count > num && galaxy_0.Habitats[num].Category == HabitatCategoryType.GasCloud && _nebulaeCloudImage != null && _nebulaeCloudImage.PixelFormat != 0)
             {
-                return XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, bitmap_2);
+                // return XnaDrawingHelper.FastBitmapToTexture(GraphicsDevice, _nebulaeCloudImage);
+                return  _nebulaeCloudImage.Height;
             }
-            if (int_11 >= 0 && int_11 < list_6.Count)
+            if (int_11 >= 0 && int_11 < _habitatTextures.Count)
             {
-                return list_6[int_11];
+                return _habitatTextures[int_11]?.Height ?? 0;
             }
-            return null;
+            return 0;
         }
 
-        private float lVxRufUsger(Texture2D texture2D_61, int int_11, double double_15)
+        private float lVxRufUsger(int textureHeight, int int_11, double double_15)
         {
             float result = 1f;
-            if (texture2D_61 != null)
+            if (textureHeight <= 0)
             {
-                result = (float)int_11 / (float)texture2D_61.Height / (float)double_15;
+                result = (float)int_11 / (float)textureHeight / (float)double_15;
             }
             return result;
         }
@@ -3216,11 +3249,11 @@ namespace DistantWorlds.Controls
             int num = list_14.IndexOf(builtObject_1.BuiltObjectID);
             if (num >= 0)
             {
-                list_9.RemoveAt(num);
+                _builtObjectImagesToDispose.RemoveAt(num);
                 list_10.RemoveAt(num);
                 list_11.RemoveAt(num);
                 list_12.RemoveAt(num);
-                list_13.RemoveAt(num);
+                _engineEgineExhaustTextures.RemoveAt(num);
                 list_14.RemoveAt(num);
                 list_15.RemoveAt(num);
             }
@@ -3256,7 +3289,7 @@ namespace DistantWorlds.Controls
             {
                 Bitmap bitmap_8 = bitmap;
                 bitmap = main_0.method_107(fighter_0, bitmap, main_0._fighterBomber2Img[fighter_0.PictureRef]);
-                method_21(bitmap_8);
+                FillDisposeImgList(bitmap_8);
             }
             fighter_0.OverlayChanged = false;
             if (bool_13)
@@ -3297,13 +3330,13 @@ namespace DistantWorlds.Controls
             {
                 Bitmap bitmap_9 = bitmap;
                 bitmap = main_0.method_106(builtObject_1, bitmap, bitmap_8);
-                method_21(bitmap_9);
+                FillDisposeImgList(bitmap_9);
             }
             if (builtObject_1.UnbuiltComponentCount > 0)
             {
                 Bitmap bitmap_10 = bitmap;
                 bitmap = main_0.method_115(builtObject_1, bitmap);
-                method_21(bitmap_10);
+                FillDisposeImgList(bitmap_10);
             }
             builtObject_1.OverlayChanged = false;
             if (builtObject_1.BuiltAt == null && builtObject_1.Empire != null)
@@ -3314,7 +3347,7 @@ namespace DistantWorlds.Controls
                 bitmap = main_0.vBqtbUygo3(builtObject_1, bitmap, size_0, bitmap_11, lightPoints, graphicsQuality_, out bool_14);
                 if (bool_14)
                 {
-                    method_21(bitmap_12);
+                    FillDisposeImgList(bitmap_12);
                 }
             }
             builtObject_1.LightChanged = false;
@@ -3664,7 +3697,7 @@ namespace DistantWorlds.Controls
                 }
                 if (main_0._zoomFactor < 300.0)
                 {
-                    method_46();
+                    DisposeBrushInXNA();
                     method_175(graphics_0);
                     method_104(solidBrush_9, starFieldItemList_3, rectangle_4, this.int_4, 38, graphics_0);
                     method_104(solidBrush_8, starFieldItemList_2, rectangle_3, this.int_3, 20, graphics_0);
@@ -3759,7 +3792,7 @@ namespace DistantWorlds.Controls
                         int_2 = rectangle_.Height;
                         if (num37 + int_ >= -20 && num37 <= base.Width + 20 && num38 + int_2 >= -20 && num38 <= base.Height + 20)
                         {
-                            if ((habitat2.Category == HabitatCategoryType.Moon || habitat2.Category == HabitatCategoryType.Planet) && list_5.Count > num34 - main_0.int_28 && list_5[num34 - main_0.int_28] != null)
+                            if ((habitat2.Category == HabitatCategoryType.Moon || habitat2.Category == HabitatCategoryType.Planet) && _habitatImg.Count > num34 - main_0.int_28 && _habitatImg[num34 - main_0.int_28] != null)
                             {
                                 DateTime value = list_7[num34 - main_0.int_28];
                                 double num39 = (double)habitat2.OrbitDistance / 100.0;
@@ -3773,28 +3806,28 @@ namespace DistantWorlds.Controls
                                 }
                                 if (currentDateTime.Subtract(value).TotalSeconds > num39)
                                 {
-                                    if (list_5[num34 - main_0.int_28] != null)
+                                    if (_habitatImg[num34 - main_0.int_28] != null)
                                     {
-                                        method_21(list_5[num34 - main_0.int_28]);
+                                        FillDisposeImgList(_habitatImg[num34 - main_0.int_28]);
                                     }
                                     if (list_8[num34 - main_0.int_28] != null)
                                     {
-                                        method_21(list_8[num34 - main_0.int_28]);
+                                        FillDisposeImgList(list_8[num34 - main_0.int_28]);
                                     }
-                                    list_5[num34 - main_0.int_28] = null;
+                                    _habitatImg[num34 - main_0.int_28] = null;
                                     list_8[num34 - main_0.int_28] = null;
                                     list_7[num34 - main_0.int_28] = DateTime.MinValue;
                                 }
                             }
                             if (habitat2.Category != HabitatCategoryType.GasCloud)
                             {
-                                if (list_5.Count <= num34 - main_0.int_28)
+                                if (_habitatImg.Count <= num34 - main_0.int_28)
                                 {
                                     method_59(habitat2, num35, num36, out int_, out int_2);
-                                    int num40 = num34 - main_0.int_28 - list_5.Count;
+                                    int num40 = num34 - main_0.int_28 - _habitatImg.Count;
                                     for (int num41 = 0; num41 < num40; num41++)
                                     {
-                                        list_5.Add(null);
+                                        _habitatImg.Add(null);
                                         list_8.Add(null);
                                         list_7.Add(DateTime.MinValue);
                                     }
@@ -3827,7 +3860,7 @@ namespace DistantWorlds.Controls
                                         }
                                         if (habitat2.Category != HabitatCategoryType.Planet && habitat2.Category != HabitatCategoryType.Moon)
                                         {
-                                            list_5.Add(bitmap2);
+                                            _habitatImg.Add(bitmap2);
                                         }
                                         else
                                         {
@@ -3841,17 +3874,17 @@ namespace DistantWorlds.Controls
                                             bitmap_ = method_51(habitat2, bitmap_);
                                             bitmap_ = GetPlanetShadow(habitat2, bitmap_);
                                             bitmap_ = method_50(habitat2, bitmap_);
-                                            list_5.Add(bitmap_);
+                                            _habitatImg.Add(bitmap_);
                                         }
                                         list_8.Add(item);
                                         if (habitat2.Category != HabitatCategoryType.GasCloud && habitat2.Category != HabitatCategoryType.Asteroid && habitat2.Type != HabitatType.BlackHole && habitat2.Type != HabitatType.SuperNova)
                                         {
-                                            list_5[list_5.Count - 1] = CombinePlaneWithRings(habitat2, list_5[list_5.Count - 1], list_8[list_8.Count - 1]);
+                                            _habitatImg[_habitatImg.Count - 1] = CombinePlaneWithRings(habitat2, _habitatImg[_habitatImg.Count - 1], list_8[list_8.Count - 1]);
                                         }
                                         list_7.Add(currentDateTime);
                                     }
                                 }
-                                else if (list_5[num34 - main_0.int_28] == null)
+                                else if (_habitatImg[num34 - main_0.int_28] == null)
                                 {
                                     method_59(habitat2, num35, num36, out int_, out int_2);
                                     if (habitat2.Explosion == null || !habitat2.Explosion.ExplosionWillDestroy)
@@ -3881,17 +3914,17 @@ namespace DistantWorlds.Controls
                                         {
                                             value2 = GetRescaledGasGiantRigns(habitat2, int_);
                                         }
-                                        if (list_5[num34 - main_0.int_28] != null)
+                                        if (_habitatImg[num34 - main_0.int_28] != null)
                                         {
-                                            method_21(list_5[num34 - main_0.int_28]);
+                                            FillDisposeImgList(_habitatImg[num34 - main_0.int_28]);
                                         }
                                         if (list_8[num34 - main_0.int_28] != null)
                                         {
-                                            method_21(list_8[num34 - main_0.int_28]);
+                                            FillDisposeImgList(list_8[num34 - main_0.int_28]);
                                         }
                                         if (habitat2.Category != HabitatCategoryType.Planet && habitat2.Category != HabitatCategoryType.Moon)
                                         {
-                                            list_5[num34 - main_0.int_28] = bitmap4;
+                                            _habitatImg[num34 - main_0.int_28] = bitmap4;
                                             list_8[num34 - main_0.int_28] = value2;
                                         }
                                         else
@@ -3906,12 +3939,12 @@ namespace DistantWorlds.Controls
                                             bitmap_2 = method_51(habitat2, bitmap_2);
                                             bitmap_2 = GetPlanetShadow(habitat2, bitmap_2);
                                             bitmap_2 = method_50(habitat2, bitmap_2);
-                                            list_5[num34 - main_0.int_28] = bitmap_2;
+                                            _habitatImg[num34 - main_0.int_28] = bitmap_2;
                                             list_8[num34 - main_0.int_28] = value2;
                                         }
                                         if (habitat2.Category != HabitatCategoryType.GasCloud && habitat2.Category != HabitatCategoryType.Asteroid && habitat2.Type != HabitatType.BlackHole && habitat2.Type != HabitatType.SuperNova)
                                         {
-                                            list_5[num34 - main_0.int_28] = CombinePlaneWithRings(habitat2, list_5[num34 - main_0.int_28], list_8[num34 - main_0.int_28]);
+                                            _habitatImg[num34 - main_0.int_28] = CombinePlaneWithRings(habitat2, _habitatImg[num34 - main_0.int_28], list_8[num34 - main_0.int_28]);
                                         }
                                         list_7[num34 - main_0.int_28] = currentDateTime;
                                     }
@@ -3926,7 +3959,7 @@ namespace DistantWorlds.Controls
                                 }
                                 else
                                 {
-                                    bitmap = list_5[num34 - main_0.int_28];
+                                    bitmap = _habitatImg[num34 - main_0.int_28];
                                     int_ = (int)((double)bitmap.Width * num35);
                                     int_2 = (int)((double)bitmap.Height * num35);
                                 }
@@ -4015,7 +4048,7 @@ namespace DistantWorlds.Controls
                             }
                             else if (habitat2.Category == HabitatCategoryType.GasCloud)
                             {
-                                DrawGasCloudToMain(this.bitmap_2, habitat2, num37, num38, int_, int_2, graphics_0);
+                                DrawGasCloudToMain(this._nebulaeCloudImage, habitat2, num37, num38, int_, int_2, graphics_0);
                             }
                             else if (habitat2.Type != HabitatType.MainSequence && habitat2.Type != HabitatType.RedGiant && habitat2.Type != HabitatType.SuperGiant && habitat2.Type != HabitatType.WhiteDwarf && habitat2.Type != HabitatType.Neutron)
                             {
@@ -4026,7 +4059,7 @@ namespace DistantWorlds.Controls
                                 else
                                 {
                                     method_175(graphics_0);
-                                    DrawHabToMain(list_5[num34 - main_0.int_28], list_8[num34 - main_0.int_28], num37, num38, int_, int_2, graphics_0, galaxy_0.Habitats[num34]);
+                                    DrawHabToMain(_habitatImg[num34 - main_0.int_28], list_8[num34 - main_0.int_28], num37, num38, int_, int_2, graphics_0, galaxy_0.Habitats[num34]);
                                     method_177(graphics_0);
                                 }
                             }
@@ -4102,7 +4135,7 @@ namespace DistantWorlds.Controls
                             }
                             else
                             {
-                                DrawHabToMain(list_5[num34 - main_0.int_28], list_8[num34 - main_0.int_28], num37, num38, int_, int_2, graphics_0, galaxy_0.Habitats[num34]);
+                                DrawHabToMain(_habitatImg[num34 - main_0.int_28], list_8[num34 - main_0.int_28], num37, num38, int_, int_2, graphics_0, galaxy_0.Habitats[num34]);
                             }
                             if (habitat2.IsBlockaded)
                             {
@@ -4147,16 +4180,16 @@ namespace DistantWorlds.Controls
                             {
                                 method_196(rectangle_, graphics_0);
                             }
-                            method_92(habitat2, num37 + int_ / 2, num38 + int_2 / 2, bool_13: false);
+                            PlayHabitatSounds(habitat2, num37 + int_ / 2, num38 + int_2 / 2, bool_13: false);
                         }
-                        else if ((num37 + int_ < -800 || num37 > base.Width + 800 || num38 + int_2 < -800 || num38 > base.Height + 800) && list_5.Count > num34 - main_0.int_28)
+                        else if ((num37 + int_ < -800 || num37 > base.Width + 800 || num38 + int_2 < -800 || num38 > base.Height + 800) && _habitatImg.Count > num34 - main_0.int_28)
                         {
-                            list_5[num34 - main_0.int_28] = null;
+                            _habitatImg[num34 - main_0.int_28] = null;
                             list_8[num34 - main_0.int_28] = null;
                             list_7[num34 - main_0.int_28] = DateTime.MinValue;
                         }
-                        ref System.Drawing.Rectangle reference = ref rectangle_0[num34 - main_0.int_28];
-                        reference = new System.Drawing.Rectangle(num37 - 2, num38 - 2, int_ + 4, int_2 + 4);
+                        // ref System.Drawing.Rectangle reference = ref rectangle_0[num34 - main_0.int_28];
+                        // reference = new System.Drawing.Rectangle(num37 - 2, num38 - 2, int_ + 4, int_2 + 4);
                         method_172(graphics_0, habitat2, num37, num38, int_, int_2, currentDateTime);
                         method_168(habitat2, currentDateTime, num37 + int_ / 2, num38 + int_2 / 2, graphics_0);
                         if (habitat2.Explosions != null && habitat2.Explosions.Count > 0)
@@ -4230,26 +4263,26 @@ namespace DistantWorlds.Controls
                                 bitmap8 = main_0.PrepareBuiltObjectImage(builtObject4, builtObjectImageData.Image, System.Drawing.Color.Gray, System.Drawing.Color.Gray, size, builtObject4.Size, allowPreRotate: false, main_0._zoomFactor);
                                 bitmap9 = main_0.PrepareEngineExhaust(builtObject4, bitmap8);
                             }
-                            list_9[num60] = bitmap8;
+                            _builtObjectImagesToDispose[num60] = bitmap8;
                         }
                         list_15[num60] = builtObjectImageData.ImageSize;
                         if (method_72(builtObject4))
                         {
                             if (list_10[num60] != null)
                             {
-                                method_21(list_10[num60]);
+                                FillDisposeImgList(list_10[num60]);
                             }
-                            list_10[num60] = method_73(builtObject4, list_9[num60], builtObjectImageData.Image.Size, builtObjectImageData.MaskImage, builtObjectImageData.LightPoints, bool_13: true);
+                            list_10[num60] = method_73(builtObject4, _builtObjectImagesToDispose[num60], builtObjectImageData.Image.Size, builtObjectImageData.MaskImage, builtObjectImageData.LightPoints, bool_13: true);
                         }
                         bitmap8 = list_10[num60];
-                        _ = list_9[num60];
+                        _ = _builtObjectImagesToDispose[num60];
                         bitmap9 = list_12[num60];
                         if (flag5)
                         {
-                            bitmap9 = main_0.PrepareEngineExhaust(builtObject4, list_9[num60]);
+                            bitmap9 = main_0.PrepareEngineExhaust(builtObject4, _builtObjectImagesToDispose[num60]);
                             if (list_12[num60] != null)
                             {
-                                method_21(list_12[num60]);
+                                FillDisposeImgList(list_12[num60]);
                             }
                             list_12[num60] = bitmap9;
                             flag5 = false;
@@ -4269,7 +4302,7 @@ namespace DistantWorlds.Controls
                             bitmap9 = main_0.PrepareEngineExhaust(builtObject4, bitmap8);
                         }
                         list_14.Add(builtObject4.BuiltObjectID);
-                        list_9.Add(bitmap8);
+                        _builtObjectImagesToDispose.Add(bitmap8);
                         bitmap8 = method_73(builtObject4, bitmap8, builtObjectImageData.Image.Size, builtObjectImageData.MaskImage, builtObjectImageData.LightPoints, bool_13: true);
                         list_10.Add(bitmap8);
                         list_12.Add(bitmap9);
@@ -4316,19 +4349,19 @@ namespace DistantWorlds.Controls
                                 bitmap10 = main_0.PrepareBuiltObjectImage(builtObject5, builtObjectImageData2.Image, System.Drawing.Color.Gray, System.Drawing.Color.Gray, size3, builtObject5.Size, allowPreRotate: false, main_0._zoomFactor);
                                 bitmap12 = main_0.PrepareEngineExhaust(builtObject5, bitmap10);
                             }
-                            list_9[num62] = bitmap10;
+                            _builtObjectImagesToDispose[num62] = bitmap10;
                         }
                         list_15[num62] = builtObjectImageData2.ImageSize;
                         if (method_72(builtObject5))
                         {
                             if (list_10[num62] != null)
                             {
-                                method_21(list_10[num62]);
+                                FillDisposeImgList(list_10[num62]);
                             }
-                            list_10[num62] = method_73(builtObject5, list_9[num62], builtObjectImageData2.Image.Size, builtObjectImageData2.MaskImage, builtObjectImageData2.LightPoints, bool_13: true);
+                            list_10[num62] = method_73(builtObject5, _builtObjectImagesToDispose[num62], builtObjectImageData2.Image.Size, builtObjectImageData2.MaskImage, builtObjectImageData2.LightPoints, bool_13: true);
                         }
                         bitmap10 = list_10[num62];
-                        bitmap11 = list_9[num62];
+                        bitmap11 = _builtObjectImagesToDispose[num62];
                         bitmap12 = list_12[num62];
                     }
                     else
@@ -4337,7 +4370,7 @@ namespace DistantWorlds.Controls
                         bitmap10 = main_0.PrepareBuiltObjectImage(builtObject5, builtObjectImageData2.Image, builtObject5.Empire.MainColor, builtObject5.Empire.SecondaryColor, size4, builtObject5.Size, allowPreRotate: false, main_0._zoomFactor);
                         bitmap12 = main_0.PrepareEngineExhaust(builtObject5, bitmap10);
                         list_14.Add(builtObject5.BuiltObjectID);
-                        list_9.Add(bitmap10);
+                        _builtObjectImagesToDispose.Add(bitmap10);
                         bitmap11 = bitmap10;
                         bitmap10 = method_73(builtObject5, bitmap10, builtObjectImageData2.Image.Size, builtObjectImageData2.MaskImage, builtObjectImageData2.LightPoints, bool_13: true);
                         list_10.Add(bitmap10);
@@ -4625,7 +4658,7 @@ namespace DistantWorlds.Controls
                         {
                             if (list_17[num107] != null)
                             {
-                                method_21(list_17[num107]);
+                                FillDisposeImgList(list_17[num107]);
                             }
                             list_17[num107] = method_70(fighter, list_16[num107], bool_13: true);
                         }
@@ -4637,7 +4670,7 @@ namespace DistantWorlds.Controls
                             bitmap17 = main_0.PrepareEngineExhaust(fighter, list_16[num107]);
                             if (list_19[num107] != null)
                             {
-                                method_21(list_19[num107]);
+                                FillDisposeImgList(list_19[num107]);
                             }
                             list_19[num107] = bitmap17;
                             flag7 = false;
@@ -4685,7 +4718,7 @@ namespace DistantWorlds.Controls
                         {
                             if (list_17[num109] != null)
                             {
-                                method_21(list_17[num109]);
+                                FillDisposeImgList(list_17[num109]);
                             }
                             list_17[num109] = method_70(fighter2, list_16[num109], bool_13: true);
                         }
@@ -4953,7 +4986,7 @@ namespace DistantWorlds.Controls
                     Bitmap bitmap24 = method_57(num158 - main_0.int_28);
                     if (habitat3.Category == HabitatCategoryType.GasCloud)
                     {
-                        bitmap24 = this.bitmap_2;
+                        bitmap24 = this._nebulaeCloudImage;
                         method_59(habitat3, double_4, 0, out int_, out int_2);
                     }
                     if (bitmap24 == null)

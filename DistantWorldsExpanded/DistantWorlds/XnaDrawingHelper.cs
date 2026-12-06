@@ -17,19 +17,19 @@ namespace DistantWorlds
 {
   public static class XnaDrawingHelper
   {
-    private static Texture2D texture2D_0;
+    private static Texture2D _defaultWhiteTexture;
     private static uint[] uint_0;
     private static uint[] uint_1;
     private static uint[] uint_2;
 
     public static void Initialize(GraphicsDevice graphics)
     {
-      XnaDrawingHelper.texture2D_0 = new Texture2D(graphics, 1, 1, false, SurfaceFormat.Color);
+      XnaDrawingHelper._defaultWhiteTexture = new Texture2D(graphics, 1, 1, false, SurfaceFormat.Color);
       Microsoft.Xna.Framework.Color[] data = new Microsoft.Xna.Framework.Color[1]
       {
         Microsoft.Xna.Framework.Color.White
       };
-      XnaDrawingHelper.texture2D_0.SetData<Microsoft.Xna.Framework.Color>(data);
+      XnaDrawingHelper._defaultWhiteTexture.SetData<Microsoft.Xna.Framework.Color>(data);
     }
 
     public static void DrawTexture(
@@ -438,7 +438,7 @@ namespace DistantWorlds
       Microsoft.Xna.Framework.Color color1 = XnaDrawingHelper.ResolveXnaColor(color);
       Vector2 position = new Vector2((float) rectangle.X, (float) rectangle.Y);
       Vector2 scale = new Vector2((float) rectangle.Width, (float) rectangle.Height);
-      spriteBatch.Draw(XnaDrawingHelper.texture2D_0, position, new Microsoft.Xna.Framework.Rectangle?(), color1, 0.0f, Vector2.Zero, scale, SpriteEffects.None, 0.0f);
+      spriteBatch.Draw(XnaDrawingHelper._defaultWhiteTexture, position, new Microsoft.Xna.Framework.Rectangle?(), color1, 0.0f, Vector2.Zero, scale, SpriteEffects.None, 0.0f);
     }
 
     public static void DrawLine(
@@ -604,7 +604,7 @@ namespace DistantWorlds
           {
             Vector2 vector2_2 = new Vector2(vector2_1.X + (float) num2 * x2, vector2_1.Y + (float) num3 * x2);
             if (index % 2 == 0)
-              spriteBatch.Draw(XnaDrawingHelper.texture2D_0, vector2_1, new Microsoft.Xna.Framework.Rectangle?(), color1, num1, Vector2.Zero, new Vector2(x2, (float) lineThickness), SpriteEffects.None, 0.0f);
+              spriteBatch.Draw(XnaDrawingHelper._defaultWhiteTexture, vector2_1, new Microsoft.Xna.Framework.Rectangle?(), color1, num1, Vector2.Zero, new Vector2(x2, (float) lineThickness), SpriteEffects.None, 0.0f);
             vector2_1 = vector2_2;
           }
         }
@@ -612,7 +612,7 @@ namespace DistantWorlds
       else
       {
         Vector2 origin = new Vector2(0.0f, 0.5f);
-        spriteBatch.Draw(XnaDrawingHelper.texture2D_0, vector1, new Microsoft.Xna.Framework.Rectangle?(), color1, num1, origin, new Vector2(x1, (float) lineThickness), SpriteEffects.None, 0.0f);
+        spriteBatch.Draw(XnaDrawingHelper._defaultWhiteTexture, vector1, new Microsoft.Xna.Framework.Rectangle?(), color1, num1, origin, new Vector2(x1, (float) lineThickness), SpriteEffects.None, 0.0f);
       }
     }
 
@@ -902,7 +902,7 @@ namespace DistantWorlds
           {
             Vector2 vector2_2 = new Vector2(vector2_1.X + (float) num1 * x2, vector2_1.Y + (float) num2 * x2);
             if (index % 2 == 0)
-              spriteBatch.Draw(XnaDrawingHelper.texture2D_0, vector2_1, new Microsoft.Xna.Framework.Rectangle?(), xnaColor, angle, Vector2.Zero, new Vector2(x2, (float) lineThickness), SpriteEffects.None, 0.0f);
+              spriteBatch.Draw(XnaDrawingHelper._defaultWhiteTexture, vector2_1, new Microsoft.Xna.Framework.Rectangle?(), xnaColor, angle, Vector2.Zero, new Vector2(x2, (float) lineThickness), SpriteEffects.None, 0.0f);
             vector2_1 = vector2_2;
           }
         }
@@ -910,7 +910,7 @@ namespace DistantWorlds
       else
       {
         Vector2 origin = new Vector2(0.0f, 0.5f);
-        spriteBatch.Draw(XnaDrawingHelper.texture2D_0, vector1, new Microsoft.Xna.Framework.Rectangle?(), xnaColor, angle, origin, new Vector2(x1, (float) lineThickness), SpriteEffects.None, 0.0f);
+        spriteBatch.Draw(XnaDrawingHelper._defaultWhiteTexture, vector1, new Microsoft.Xna.Framework.Rectangle?(), xnaColor, angle, origin, new Vector2(x1, (float) lineThickness), SpriteEffects.None, 0.0f);
       }
     }
 

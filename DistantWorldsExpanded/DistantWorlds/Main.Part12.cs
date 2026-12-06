@@ -148,8 +148,8 @@ namespace DistantWorlds
             for (int i = 0; i < directories2.Length; i++)
             {
                 string[] files = Directory.GetFiles(directories2[i], "*.png");
-                GraphicsHelper.DisposeImageArray(bitmap_19[i]);
-                bitmap_19[i] = new Bitmap[files.Length];
+                GraphicsHelper.DisposeImageArray(_explosionEffectImg[i]);
+                _explosionEffectImg[i] = new Bitmap[files.Length];
                 List<string> list = new List<string>();
                 list.AddRange(files);
                 list.Sort();
@@ -157,7 +157,7 @@ namespace DistantWorlds
                 {
                     int localI = i;
                     int localJ = j;
-                    taskList.Add(Task.Run(() => bitmap_19[localI][localJ] = method_13(list[localJ], bool_28: true, double_8))); ;
+                    taskList.Add(Task.Run(() => _explosionEffectImg[localI][localJ] = method_13(list[localJ], bool_28: true, double_8))); ;
                 }
             }
             bool flag = true;
@@ -178,8 +178,8 @@ namespace DistantWorlds
                 }
             }
             string[] files3 = Directory.GetFiles(path2, "*.png");
-            GraphicsHelper.DisposeImageArray(bitmap_20);
-            bitmap_20 = new Bitmap[files3.Length];
+            GraphicsHelper.DisposeImageArray(_planetDestroyImg);
+            _planetDestroyImg = new Bitmap[files3.Length];
             List<string> list2 = new List<string>();
             list2.AddRange(files3);
             list2.Sort();
@@ -188,11 +188,11 @@ namespace DistantWorlds
                 int localK = k;
                 taskList.Add(Task.Run(() =>
                 {
-                    bitmap_20[localK] = method_13(list2[localK], bool_28: true, double_9);
+                    _planetDestroyImg[localK] = method_13(list2[localK], bool_28: true, double_9);
                     if (flag && double_7 >= 1.0)
                     {
-                        Bitmap bitmap = bitmap_20[localK];
-                        bitmap_20[localK] = PrecacheScaledBitmap(bitmap_20[localK], bitmap_20[localK].Width / 2, bitmap_20[localK].Height / 2);
+                        Bitmap bitmap = _planetDestroyImg[localK];
+                        _planetDestroyImg[localK] = PrecacheScaledBitmap(_planetDestroyImg[localK], _planetDestroyImg[localK].Width / 2, _planetDestroyImg[localK].Height / 2);
                         bitmap.Dispose();
                     }
                 }));
@@ -320,23 +320,23 @@ namespace DistantWorlds
             string string_32 = string_30 + "ui\\shipsymbols\\";
             string string_33 = string_31 + "ui\\shipsymbols\\";
             Parallel.Invoke(
-                () => bitmap_110 = method_10(string_33, string_32, "base_galaxy.png", bool_28: true),
-                () => bitmap_117 = method_10(string_33, string_32, "base.png", bool_28: true),
-                () => bitmap_112 = method_10(string_33, string_32, "construction_galaxy.png", bool_28: true),
-                () => bitmap_119 = method_10(string_33, string_32, "construction.png", bool_28: true),
-                () => bitmap_113 = method_10(string_33, string_32, "exploration_galaxy.png", bool_28: true),
-                () => bitmap_120 = method_10(string_33, string_32, "exploration.png", bool_28: true),
-                () => bitmap_125 = method_10(string_33, string_32, "fleet.png", bool_28: true),
-                () => VnciZycUss = method_10(string_33, string_32, "freighter_galaxy.png", bool_28: true),
-                () => bitmap_122 = method_10(string_33, string_32, "freighter.png", bool_28: true),
-                () => bitmap_114 = method_10(string_33, string_32, "military_galaxy.png", bool_28: true),
-                () => bitmap_121 = method_10(string_33, string_32, "military.png", bool_28: true),
-                () => bitmap_115 = method_10(string_33, string_32, "miningship_galaxy.png", bool_28: true),
-                () => bitmap_123 = method_10(string_33, string_32, "miningship.png", bool_28: true),
-                () => bitmap_111 = method_10(string_33, string_32, "miningstation_galaxy.png", bool_28: true),
-                () => bitmap_118 = method_10(string_33, string_32, "miningstation.png", bool_28: true),
-                () => bitmap_116 = method_10(string_33, string_32, "passengership_galaxy.png", bool_28: true),
-                () => bitmap_124 = method_10(string_33, string_32, "passengership.png", bool_28: true)
+                () => _base_galaxyImg = method_10(string_33, string_32, "base_galaxy.png", bool_28: true),
+                () => _baseImg = method_10(string_33, string_32, "base.png", bool_28: true),
+                () => _construction_galaxyImg = method_10(string_33, string_32, "construction_galaxy.png", bool_28: true),
+                () => _constructionImgionImg = method_10(string_33, string_32, "construction.png", bool_28: true),
+                () => _exploration_galaxyImg = method_10(string_33, string_32, "exploration_galaxy.png", bool_28: true),
+                () => _explorationImg = method_10(string_33, string_32, "exploration.png", bool_28: true),
+                () => _fleetImg = method_10(string_33, string_32, "fleet.png", bool_28: true),
+                () => _freighter_galaxyImg = method_10(string_33, string_32, "freighter_galaxy.png", bool_28: true),
+                () => _freighterImg = method_10(string_33, string_32, "freighter.png", bool_28: true),
+                () => _military_galaxyImg = method_10(string_33, string_32, "military_galaxy.png", bool_28: true),
+                () => _militaryImg = method_10(string_33, string_32, "military.png", bool_28: true),
+                () => _miningship_galaxyImg = method_10(string_33, string_32, "miningship_galaxy.png", bool_28: true),
+                () => _miningshipImg = method_10(string_33, string_32, "miningship.png", bool_28: true),
+                () => _miningstation_galaxyImg = method_10(string_33, string_32, "miningstation_galaxy.png", bool_28: true),
+                () => _miningstationImg = method_10(string_33, string_32, "miningstation.png", bool_28: true),
+                () => _passengership_galaxyImg = method_10(string_33, string_32, "passengership_galaxy.png", bool_28: true),
+                () => _passengershipImg = method_10(string_33, string_32, "passengership.png", bool_28: true)
             );
         }
 
@@ -1123,7 +1123,7 @@ namespace DistantWorlds
             gmapMessageHistory.ClearData();
             gmapExpansionPlanner.ClearData();
             mainView.bool_0 = false;
-            mainView.list_34 = null;
+            mainView._nebulaeCloudImgList1 = null;
             mainView.ClearPrecachedHabitatBitmaps();
             mainView.ClearPreprocessedBuiltObjectImages();
             mainView.ClearPreprocessedFighterImages();
@@ -1512,7 +1512,7 @@ namespace DistantWorlds
             pnlEmpireDetailInfo.Kickstart(base.ClientSize);
             ctlBuiltObjectComponents.InitializeImages(_componentsImg, bitmap_22);
             ctlColonyPopulation.InitializeImages(raceImageCache_0.GetRaceImages());
-            pnlColonyInvasionContainer.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _planetaryFacilitiesImg, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, _SpaceImg, _assaultpod_landingImg, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, gameOptions_0.CustomizationSetName);
+            pnlColonyInvasionContainer.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _planetaryFacilitiesImg, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), _explosionEffectImg, _SpaceImg, _assaultpod_landingImg, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, gameOptions_0.CustomizationSetName);
             LoadUiChromeButtons(string_30, string_31);
         }
 
@@ -2019,7 +2019,7 @@ namespace DistantWorlds
             ctlCharacterSummary.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
             cmbEditBuiltObjectFleet.InitializeImages(builtObjectImageCache_0.GetImagesSmall());
             cmbTroopFilter.InitializeImages(builtObjectImageCache_0.GetImagesSmall(), habitatImageCache_0.GetImagesSmall());
-            pnlColonyInvasionContainer.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _planetaryFacilitiesImg, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), bitmap_19, _SpaceImg, _assaultpod_landingImg, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, string.Empty);
+            pnlColonyInvasionContainer.InitializeImages(_troopCommonImg, _troopArmoredImg, _troopArtileryImg, _troopSpecialForcesImg, _troopPirateRaiderImg, _planetaryFacilitiesImg, builtObjectImageCache_0, characterImageCache_0, raceImageCache_0.GetRaceImages(), _explosionEffectImg, _SpaceImg, _assaultpod_landingImg, troopWeaponEffectImg[0], troopWeaponEffectImg[1], troopWeaponEffectImg[2], troopWeaponEffectImg[3], Application.StartupPath, string.Empty);
             int num6 = mainView.Size.Height - (pnlDetailInfo.Height + UiScale.S(45)) + UiScale.S(1);
             btnCycleColoniesBack.Location = new Point(UiScale.S(10), num6 + UiScale.S(30));
             btnCycleColoniesBack.BringToFront();
@@ -3238,16 +3238,16 @@ namespace DistantWorlds
         {
             try
             {
-                lock (object_4)
+                lock (_lockObj4)
                 {
                     bool_23 = true;
-                    if (bitmap_177 == null || bitmap_177.PixelFormat == PixelFormat.Undefined || bitmap_177.Width != bitmap_178.Width || bitmap_177.Height != bitmap_178.Height)
+                    if (_galaxyBackDropImg == null || _galaxyBackDropImg.PixelFormat == PixelFormat.Undefined || _galaxyBackDropImg.Width != bitmap_178.Width || _galaxyBackDropImg.Height != bitmap_178.Height)
                     {
-                        bitmap_177 = PrecacheScaledBitmap(bitmap_178, bitmap_178.Width, bitmap_178.Height, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
+                        _galaxyBackDropImg = PrecacheScaledBitmap(bitmap_178, bitmap_178.Width, bitmap_178.Height, InterpolationMode.HighQualityBicubic, CompositingQuality.HighQuality, SmoothingMode.AntiAlias);
                     }
                     try
                     {
-                        using Graphics graphics = Graphics.FromImage(bitmap_177);
+                        using Graphics graphics = Graphics.FromImage(_galaxyBackDropImg);
                         GraphicsHelper.SetGraphicsQualityToLow(graphics);
                         graphics.DrawImageUnscaled(bitmap_178, 0, 0);
                     }
@@ -3256,54 +3256,54 @@ namespace DistantWorlds
                     }
                     if (gameOptions_0.MapOverlayLongRangeScanners)
                     {
-                        mainView.method_149(bitmap_177, ref bitmap_180, _longRangeScannerEffectImg);
+                        mainView.method_149(_galaxyBackDropImg, ref bitmap_180, _longRangeScannerEffectImg);
                     }
                     double num = Math.Max(10000.0, _zoomFactor);
                     double double_ = 1.0 + num / 10000.0;
                     if (!gameOptions_0.CleanGalaxyView)
                     {
-                        mainView.method_148(ref bitmap_177, ref bitmap_181, _Game.Galaxy, double_);
+                        mainView.method_148(ref _galaxyBackDropImg, ref bitmap_181, _Game.Galaxy, double_);
                     }
-                    if (mainView.bool_11 && mainView._isTexturesLoaded)
+                    if (mainView._drawXNA && mainView._isTexturesLoaded)
                     {
-                        if (texture2D_3 == null || texture2D_3.IsDisposed)
+                        if (_galaxyBackDropTexture1 == null || _galaxyBackDropTexture1.IsDisposed)
                         {
-                            texture2D_3 = new Texture2D(mainView.GraphicsDevice, bitmap_177.Width, bitmap_177.Height, false, SurfaceFormat.Color);
+                            _galaxyBackDropTexture1 = new Texture2D(mainView.GraphicsDevice, _galaxyBackDropImg.Width, _galaxyBackDropImg.Height, false, SurfaceFormat.Color);
                         }
-                        if (texture2D_3.Width != bitmap_177.Width || texture2D_3.Height != bitmap_177.Height)
+                        if (_galaxyBackDropTexture1.Width != _galaxyBackDropImg.Width || _galaxyBackDropTexture1.Height != _galaxyBackDropImg.Height)
                         {
-                            mainView.method_22(texture2D_3);
-                            texture2D_3 = new Texture2D(mainView.GraphicsDevice, bitmap_177.Width, bitmap_177.Height, false, SurfaceFormat.Color);
+                            mainView.FillDisposeTextureList(_galaxyBackDropTexture1);
+                            _galaxyBackDropTexture1 = new Texture2D(mainView.GraphicsDevice, _galaxyBackDropImg.Width, _galaxyBackDropImg.Height, false, SurfaceFormat.Color);
                         }
                         if (uint_0 == null)
                         {
-                            int num2 = bitmap_177.Width * bitmap_177.Height;
+                            int num2 = _galaxyBackDropImg.Width * _galaxyBackDropImg.Height;
                             uint_0 = new uint[num2];
                         }
-                        texture2D_5 = texture2D_3;
+                        _galaxyBackDropTexture2 = _galaxyBackDropTexture1;
                         bool_24 = true;
-                        XnaDrawingHelper.FastBitmapToTexture(mainView.GraphicsDevice, bitmap_177, ref texture2D_3, uint_0);
+                        XnaDrawingHelper.FastBitmapToTexture(mainView.GraphicsDevice, _galaxyBackDropImg, ref _galaxyBackDropTexture1, uint_0);
                         bool_24 = false;
-                        mainView.method_22(texture2D_5);
+                        mainView.FillDisposeTextureList(_galaxyBackDropTexture2);
                     }
                     if (bitmap_179 != null)
                     {
-                        mainView.method_21(bitmap_179);
+                        mainView.FillDisposeImgList(bitmap_179);
                     }
                     bitmap_179 = null;
                     if (FyKcynWgNv != null)
                     {
-                        mainView.method_21(FyKcynWgNv);
+                        mainView.FillDisposeImgList(FyKcynWgNv);
                     }
                     FyKcynWgNv = null;
                     if (bitmap_185 != null)
                     {
-                        mainView.method_21(bitmap_185);
+                        mainView.FillDisposeImgList(bitmap_185);
                     }
                     bitmap_185 = null;
                     if (bitmap_186 != null)
                     {
-                        mainView.method_21(bitmap_186);
+                        mainView.FillDisposeImgList(bitmap_186);
                     }
                     bitmap_186 = null;
                     bool_23 = false;
@@ -3394,13 +3394,13 @@ namespace DistantWorlds
             graphics.PageUnit = GraphicsUnit.Pixel;
             graphics.DrawImage(galaxyBackdropImg, new Rectangle(0, 0, galaxyBackdropImg.Width, galaxyBackdropImg.Height), new Rectangle(0, 0, galaxyBackdropImg.Width, galaxyBackdropImg.Height), GraphicsUnit.Pixel);
             graphics.DrawImage(nebulaeImg, 0, 0);
-            if (bitmap_177 != null)
+            if (_galaxyBackDropImg != null)
             {
-                bitmap_177.Dispose();
+                _galaxyBackDropImg.Dispose();
             }
-            if (texture2D_3 != null)
+            if (_galaxyBackDropTexture1 != null)
             {
-                texture2D_3.Dispose();
+                _galaxyBackDropTexture1.Dispose();
             }
             ResetGalaxyBackdrops();
             gmapMain.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 0, 0, showNebulae: true);
@@ -3411,14 +3411,14 @@ namespace DistantWorlds
             gmapEmpireDetail.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 0, 1);
             gmapMessageHistory.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
             gmapExpansionPlanner.Ignite(this, _Game.Galaxy, _systemInfluenceEffectImg, 1, 1);
-            if (mainView.list_34 != null)
+            if (mainView._nebulaeCloudImgList1 != null)
             {
-                for (int j = 0; j < mainView.list_34.Count; j++)
+                for (int j = 0; j < mainView._nebulaeCloudImgList1.Count; j++)
                 {
-                    mainView.list_34[j]?.Dispose();
+                    mainView._nebulaeCloudImgList1[j]?.Dispose();
                 }
             }
-            mainView.list_34 = null;
+            mainView._nebulaeCloudImgList1 = null;
             mainView.bool_0 = false;
             mainView.ClearPrecachedHabitatBitmaps();
             mainView.ClearPreprocessedBuiltObjectImages();
@@ -3518,8 +3518,8 @@ namespace DistantWorlds
                         {
                             for (int i = 0; i < refreshViewEventArgs.NewHabitats.Count; i++)
                             {
-                                mainView.list_5.Add(null);
-                                mainView.list_6.Add(null);
+                                mainView._habitatImg.Add(null);
+                                mainView._habitatTextures.Add(null);
                                 mainView.list_7.Add(DateTime.MinValue);
                                 mainView.list_8.Add(null);
                             }
@@ -4253,7 +4253,7 @@ namespace DistantWorlds
                         Thread.Sleep(500);
                         Cursor.Current = Cursors.WaitCursor;
                     }
-                    if (mainView.bool_11)
+                    if (mainView._drawXNA)
                     {
                         mainView.DrawMainViewXna(ups);
                     }
@@ -4284,7 +4284,7 @@ namespace DistantWorlds
                     }
                     if (pnlIntroduction.Visible)
                     {
-                        if (mainView.bool_11)
+                        if (mainView._drawXNA)
                         {
                             mainView.DrawMainViewXna(ups);
                         }
@@ -4311,7 +4311,7 @@ namespace DistantWorlds
                         method_88();
                         value2 = now;
                     }
-                    if (!mainView.bool_11 && gameOptions_0 != null && gameOptions_0.MaximumFramerate > 0)
+                    if (!mainView._drawXNA && gameOptions_0 != null && gameOptions_0.MaximumFramerate > 0)
                     {
                         num++;
                         DateTime now2 = DateTime.Now;
@@ -5058,29 +5058,39 @@ namespace DistantWorlds
                 int num2 = bitmap_225.Width * bitmap_225.Height;
                 int int_ = (int)((double)num2 * 0.3 * num);
                 Random random_ = new Random(creature_2.CreatureID);
-                
-                    if(creature_2.Type== CreatureType.Kaltor)
-                      { using SolidBrush brush_ = new SolidBrush(Color.FromArgb(110, 32, 80));
-                        return method_113(bitmap_225, bitmap_226, brush_, int_, random_);}
-                    else if(creature_2.Type==  CreatureType.RockSpaceSlug)
-                       {using SolidBrush brush_ = new SolidBrush(Color.FromArgb(64, 32, 36));
-                        return method_113(bitmap_225, bitmap_226, brush_, int_, random_);}
-                   else if(creature_2.Type==   CreatureType.DesertSpaceSlug)
-                       { using SolidBrush brush_ = new SolidBrush(Color.FromArgb(160, 56, 0));
-                        return method_113(bitmap_225, bitmap_226, brush_, int_, random_);}
-                    else if(creature_2.Type==   CreatureType.Ardilus)
-                        {using SolidBrush brush_ = new SolidBrush(Color.FromArgb(48, 8, 20));
-                        return method_113(bitmap_225, bitmap_226, brush_, int_, random_);}
-                    else if(creature_2.Type==   CreatureType.SilverMist)
-                        {
-                            float val = 1f - 0.95f * ((float)creature_2.Damage / (float)creature_2.DamageKillThreshhold);
-                            val = Math.Min(1f, Math.Max(0f, val));
-                            return method_376(bitmap_225, val);
-                        }
-                    else 
-                       { using SolidBrush brush_ = new SolidBrush(Color.FromArgb(1, 1, 1));
-                        return method_113(bitmap_225, bitmap_226, brush_, int_, random_);}
-                
+
+                if (creature_2.Type == CreatureType.Kaltor)
+                {
+                    using SolidBrush brush_ = new SolidBrush(Color.FromArgb(110, 32, 80));
+                    return method_113(bitmap_225, bitmap_226, brush_, int_, random_);
+                }
+                else if (creature_2.Type == CreatureType.RockSpaceSlug)
+                {
+                    using SolidBrush brush_ = new SolidBrush(Color.FromArgb(64, 32, 36));
+                    return method_113(bitmap_225, bitmap_226, brush_, int_, random_);
+                }
+                else if (creature_2.Type == CreatureType.DesertSpaceSlug)
+                {
+                    using SolidBrush brush_ = new SolidBrush(Color.FromArgb(160, 56, 0));
+                    return method_113(bitmap_225, bitmap_226, brush_, int_, random_);
+                }
+                else if (creature_2.Type == CreatureType.Ardilus)
+                {
+                    using SolidBrush brush_ = new SolidBrush(Color.FromArgb(48, 8, 20));
+                    return method_113(bitmap_225, bitmap_226, brush_, int_, random_);
+                }
+                else if (creature_2.Type == CreatureType.SilverMist)
+                {
+                    float val = 1f - 0.95f * ((float)creature_2.Damage / (float)creature_2.DamageKillThreshhold);
+                    val = Math.Min(1f, Math.Max(0f, val));
+                    return method_376(bitmap_225, val);
+                }
+                else
+                {
+                    using SolidBrush brush_ = new SolidBrush(Color.FromArgb(1, 1, 1));
+                    return method_113(bitmap_225, bitmap_226, brush_, int_, random_);
+                }
+
             }
             return bitmap_225;
         }

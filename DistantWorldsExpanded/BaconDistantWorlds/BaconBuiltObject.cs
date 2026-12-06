@@ -4679,7 +4679,7 @@ namespace BaconDistantWorlds
           int framesPersecond = 30)
         {
             int num = (int)Math.Sqrt((double)(ship.Size * 30));
-            DistantWorlds.Animation animation = new DistantWorlds.Animation(main.mainView.list_26[0], main._Game.Galaxy.CurrentDateTime, framesPersecond, ship.Xpos, ship.Ypos, num * sizeMultiplier, num * sizeMultiplier, (double)ship.TargetHeading * -1.0, Color.Empty)
+            DistantWorlds.Animation animation = new DistantWorlds.Animation(main.mainView._hyperEnterTexture[0], main._Game.Galaxy.CurrentDateTime, framesPersecond, ship.Xpos, ship.Ypos, num * sizeMultiplier, num * sizeMultiplier, (double)ship.TargetHeading * -1.0, Color.Empty)
             {
                 DisposeTexturesWhenComplete = false
             };
@@ -5135,7 +5135,7 @@ namespace BaconDistantWorlds
                                             weapon2.Fire(ship._Galaxy, (StellarObject)ship, weapon1, (double)weapon1.DistanceFromTarget, time, willHit, hitRangeChance);
                                             if (weapon1 != null && !flag && BaconBuiltObject.myMain != null)
                                             {
-                                                DistantWorlds.Animation animation = new DistantWorlds.Animation(BaconBuiltObject.myMain.mainView.list_26[0], BaconBuiltObject.myMain._Game.Galaxy.CurrentDateTime, 60, weapon1.X, weapon1.Y, 24, 24, -1.0, Color.Empty)
+                                                DistantWorlds.Animation animation = new DistantWorlds.Animation(BaconBuiltObject.myMain.mainView._hyperEnterTexture[0], BaconBuiltObject.myMain._Game.Galaxy.CurrentDateTime, 60, weapon1.X, weapon1.Y, 24, 24, -1.0, Color.Empty)
                                                 {
                                                     DisposeTexturesWhenComplete = false
                                                 };

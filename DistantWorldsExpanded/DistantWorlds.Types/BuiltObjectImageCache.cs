@@ -23,7 +23,7 @@ namespace DistantWorlds.Types
 {
     public class BuiltObjectImageCache
     {
-        private object _LockObject = new object();
+        private Lock _LockObject = new Lock();
 
         public List<string> _Filepaths = new List<string>();
 
@@ -616,8 +616,6 @@ namespace DistantWorlds.Types
         private int DetermineImageContentSize(Bitmap image)
         {
             int num = 0;
-            _ = image.Width;
-            _ = image.Height;
             int num2 = Color.Black.ToArgb();
             int num3 = Color.FromArgb(0, 0, 0, 0).ToArgb();
             int num4 = Color.FromArgb(0, 255, 255, 255).ToArgb();

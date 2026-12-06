@@ -3261,7 +3261,7 @@ namespace DistantWorlds {
                     mainView.ClearPreprocessedBuiltObjectImages();
                     mainView.ClearPreprocessedFighterImages();
                     mainView.ClearPreprocessedCreatureImages();
-                    mainView.list_34 = null;
+                    mainView._nebulaeCloudImgList1 = null;
                     if (method_149() != habitat_6)
                     {
                         bool_19 = true;

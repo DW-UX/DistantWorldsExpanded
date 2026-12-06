@@ -565,8 +565,8 @@ namespace DistantWorlds {
                 picSystem.ShowBuiltObjects = true;
                 mainView.animationSystem_0.ClearAnimations();
                 mainView.animationSystem_1.ClearAnimations();
-                mainView.bitmap_2 = null;
-                mainView.bitmap_3 = null;
+                mainView._nebulaeCloudImage = null;
+                mainView._nebulaeCloudImg3 = null;
                 mainView.rectangleF_0 = Rectangle.Empty;
                 mainView.ClearNebulaeImages();
                 mainView.cloudPositionsList = null;
